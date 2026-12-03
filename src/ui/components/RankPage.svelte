@@ -141,6 +141,9 @@
       <h2><span class="slab"><span class="no">09</span>RANKING</span>DPS 排行</h2>
       <div class="cond micro">
         TARGET // {boss?.name ?? '—'} · {mode?.name ?? '—'} · 盟约 {activeBonds.length} 项激活 · 不带装备
+        {#if displayedInput.flatAtk || displayedInput.flatAttackSpeed}
+          · 手动攻击力 +{displayedInput.flatAtk ?? 0} · 攻速 +{displayedInput.flatAttackSpeed ?? 0}
+        {/if}
       </div>
       {#if assumed}<p class="assumed">{assumed}</p>{/if}
     </header>

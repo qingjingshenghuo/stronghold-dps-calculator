@@ -21,3 +21,7 @@ it('其他全场盟约档位不变', () => {
     expect(teamTiers(b)).toEqual(bondTiers(b));
   }
 });
+
+it('非炎成员也可配置六人炎的全场元素恢复效果', () => {
+  expect(teamTiers(byId.get('yanShip')!).map(t => t.value)).toEqual([0, 6]);
+});

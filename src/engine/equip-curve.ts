@@ -126,7 +126,7 @@ export function equipCurve({ external, boss, model, cycle, raw, durationSec, ope
   let at = memo(raw);
   if (external.timedDamageScale.length) at = memo(scaledCurve(at, external.timedDamageScale));
   if (burning) {
-    const profile = burningProfile(boss);
+    const profile = burningProfile(boss, external);
     const share = artsShare(model, cycle);
     // 锁条期间法术抗性 -20：同一目标参数下减抗前后的法术伤害之比，与攻击力无关。
     const artsHit = (extra: number) => damage({ attack: 1000, type: 'arts', target: boss,

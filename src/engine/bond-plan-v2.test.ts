@@ -138,18 +138,18 @@ describe('逐盟约', () => {
     ]));
   });
 
-  it('贝洛内吃叙拉古 6 人：默认敌人有 2 种以上异常状态，每秒 800 真伤计入本成员', () => {
-    // 0 层每秒 800+10×0 = 800 真实伤害，从部署起第 1 秒开始结算：180 秒共 180 次 = 144000。
+  it('贝洛内吃叙拉古 6 人搭配裁度：默认敌人有 2 种以上异常状态，每秒 1400 真伤计入本成员', () => {
+    // 0 层每秒 1400+12×0 = 1400 真实伤害，从部署起第 1 秒开始结算：180 秒共 180 次 = 252000。
     const three = run('char_4037_demetr', 'skchr_demetr_1', [bond('siracusaShip', 3, 0)]);
-    const six = run('char_4037_demetr', 'skchr_demetr_1', [bond('siracusaShip', 6, 0)]);
-    expect(six.totalDamage.value - three.totalDamage.value).toBeCloseTo(144000, 6);
+    const six = run('char_4037_demetr', 'skchr_demetr_1', [{ ...bond('siracusaShip', 6, 0), bandId: 'band_siracusa' }]);
+    expect(six.totalDamage.value - three.totalDamage.value).toBeCloseTo(252000, 6);
     // 首次开技前有四个17帧普攻间隔。2.267秒只有两跳，非技能期均值来自实际累计曲线。
     const firstCast = 4 * 17 / 30;
-    expect(six.normal.dps - three.normal.dps).toBeCloseTo(2 * 800 / firstCast, 6);
-    expect(six.normal.components.find(c => c.source === 'bond:siracusaShip:abnormal')?.dps).toBe(800);
+    expect(six.normal.dps - three.normal.dps).toBeCloseTo(2 * 1400 / firstCast, 6);
+    expect(six.normal.components.find(c => c.source === 'bond:siracusaShip:abnormal')?.dps).toBe(1400);
     expect(six.assumptions).toContain('【叙拉古】默认敌人始终处于 2 种以上异常状态');
-    // 裁度策略替换默认 6 人效果，不再计异常真伤。
-    const band = run('char_4037_demetr', 'skchr_demetr_1', [{ ...bond('siracusaShip', 6, 0), bandId: 'band_siracusa' }]);
+    // 默认 6 人仅走隐匿攻击触发。
+    const band = run('char_4037_demetr', 'skchr_demetr_1', [bond('siracusaShip', 6, 0)]);
     expect(band.normal.components.some(c => c.source === 'bond:siracusaShip:abnormal')).toBe(false);
   });
 
@@ -159,8 +159,8 @@ describe('逐盟约', () => {
     const at = (n: number, d: number) => run('char_4064_mlynar', 'skchr_mlynar_3', [bond('kazimierzShip', n, 0)], d);
     expect(at(6, 25).totalDamage.value - at(3, 25).totalDamage.value).toBeCloseTo(0, 6);
     const kaz = at(6, 180).skill!.components.find(c => c.source === 'bond:kazimierzShip')!;
-    // 真伤 = 攻击力 × 0.65，每次本体攻击一次。
-    expect(kaz.perHit).toBeCloseTo(at(6, 180).skill!.stats.atk * 0.65, 6);
+    // 真伤 = 攻击力 × 0.55，每次本体攻击一次。
+    expect(kaz.perHit).toBeCloseTo(at(6, 180).skill!.stats.atk * 0.55, 6);
     expect(at(6, 51).totalDamage.value - at(3, 51).totalDamage.value).toBeCloseTo(kaz.dps * 26, 4);
   });
 

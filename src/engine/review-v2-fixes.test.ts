@@ -100,21 +100,21 @@ describe('伊比利亚持续法伤保留独立时钟', () => {
   });
 });
 
-describe('六人叙拉古按当时层数与在场状态结算', () => {
-  it('贝洛内带多功能补剂：每跳按当时有效层数，叠满后每秒 800 + 10 × 24', () => {
+describe('六人叙拉古裁度按当时层数与在场状态结算', () => {
+  it('贝洛内带多功能补剂：每跳按当时有效层数，叠满后每秒 1400 + 12 × 24', () => {
     const max = (equipsJson as EquipData[]).find(e => e.chessId === tonic)!.buffs[0]!.blackboard.nums.temp_stack_count_max!;
-    const diff = (t: number) => total('char_4037_demetr', 'skchr_demetr_1', [tonic], [bond('siracusaShip', 6, 0)], t)
+    const diff = (t: number) => total('char_4037_demetr', 'skchr_demetr_1', [tonic], [{ ...bond('siracusaShip', 6, 0), bandId: 'band_siracusa' }], t)
       - total('char_4037_demetr', 'skchr_demetr_1', [tonic], [bond('siracusaShip', 3, 0)], t);
-    // 修复前 180 秒恰为 800 × 180 = 144000（固定读部署层数 0）。
-    expect(diff(180)).toBeGreaterThan(144000);
-    expect(diff(120) - diff(60)).toBeCloseTo(60 * (800 + 10 * max), 6);
+    // 修复前 180 秒恰为 1400 × 180 = 252000（固定读部署层数 0）。
+    expect(diff(180)).toBeGreaterThan(252000);
+    expect(diff(120) - diff(60)).toBeCloseTo(60 * (1400 + 12 * max), 6);
   });
   it('史尔特尔 S3 经同构体与正装取得身份：余烬结束退场后真伤停止，也不会因此击杀', () => {
-    const six = run('char_350_surtr', 'skchr_surtr_3', [isomorph, suit], [bond('siracusaShip', 6, 0)]);
-    const diff = (t: number) => total('char_350_surtr', 'skchr_surtr_3', [isomorph, suit], [bond('siracusaShip', 6, 0)], t)
+    const six = run('char_350_surtr', 'skchr_surtr_3', [isomorph, suit], [{ ...bond('siracusaShip', 6, 0), bandId: 'band_siracusa' }]);
+    const diff = (t: number) => total('char_350_surtr', 'skchr_surtr_3', [isomorph, suit], [{ ...bond('siracusaShip', 6, 0), bandId: 'band_siracusa' }], t)
       - total('char_350_surtr', 'skchr_surtr_3', [isomorph, suit], [bond('siracusaShip', 3, 0)], t);
-    // 退场在第 42~43 秒之间：只结算 42 跳 = 33600。修复前全程 180 跳 = 144000，并在约 1607 秒“击杀”。
-    expect(diff(180)).toBeCloseTo(42 * 800, 6);
+    // 退场在第 42~43 秒之间：只结算 42 跳 = 58800。修复前全程 180 跳 = 252000。
+    expect(diff(180)).toBeCloseTo(42 * 1400, 6);
     expect(diff(60)).toBeCloseTo(diff(180), 6);
     expect(six.killTimeSec).toBe(Infinity);
   });

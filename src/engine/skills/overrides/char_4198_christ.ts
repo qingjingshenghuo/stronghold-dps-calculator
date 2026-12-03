@@ -3,7 +3,7 @@ import { duelClock } from './duel-clock.ts';
 import { actionDamage } from './shared.ts';
 import { artsFraction, damage } from '../../damage.ts';
 import { bossAttackInterval } from '../../effects/boss-attack.ts';
-import { necrosisProfile } from '../../effects/elemental.ts';
+import { elementCooldown, necrosisProfile } from '../../effects/elemental.ts';
 
 // https://prts.wiki/w/Miss.Christine ：每次麻痹实际打断普攻时才产生天赋元素伤害。
 export const override = actionModel(['只计自身造成的神经损伤；麻痹在 Boss 下一次普攻时消耗，二技能的感知灵体单独按秒命中。'],(ctx,model)=>{
@@ -25,7 +25,7 @@ export const override = actionModel(['只计自身造成的神经损伤；麻痹
       if(one&&st.active){
         const hit=p.components[0]!;
         gauge+=hit.perHit*artsFraction(hit)*b['attack@ep_damage_ratio']!*profile.buildupMultiplier;
-        if(gauge>=profile.threshold){gauge=0;unlock=st.time+10;stacks=ctx.boss.attributes?.immunities.palsyImmune?0:3;return value+elemental(6000);}
+        if(gauge>=profile.threshold){gauge=0;unlock=st.time+elementCooldown(10, e);stacks=ctx.boss.attributes?.immunities.palsyImmune?0:3;return value+elemental(6000);}
       }
       return value;
     }});

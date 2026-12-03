@@ -1,3 +1,4 @@
+import { activityVersion } from '../fetch-gamedata.ts';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import type { Blackboard, BondData, EquipData, GameDataMeta, GarrisonData } from '../../src/engine/types.ts';
@@ -12,6 +13,7 @@ interface RawActivity {
   }>;
   effectInfoDataDict: Record<string, { effectName: string; effectDesc: string; effectType: string }>;
   effectBuffInfoDataDict: Record<string, RawBuff[]>;
+  effectDescParamDataDict: Record<string, { descParamInfos: { descParamBase: string; descParamPerStack: string }[] }>;
   trapChessDataDict: Record<string, {
     chessId: string; charId: string; isGolden: boolean; itemType: string;
     effectId: string; giveBondId: string | null;
@@ -48,7 +50,7 @@ export async function extractEffects(cache: string, garrisonIds: string[]): Prom
     readTable('activity_table.json'),
     readTable('character_table.json') as Promise<Record<string, { name: string }>>,
   ]);
-  const activity: RawActivity = table.activity.AUTOCHESS.act3autochess.V3_1;
+  const activity: RawActivity = table.activity.AUTOCHESS.act3autochess[activityVersion];
   const cultivation: GameDataMeta['cultivation'] = {};
   for (const { cultivateNum, effectId } of table.autoChessData.cultivateEffectList) {
     const buff = activity.effectBuffInfoDataDict[effectId]?.find(b => b.key === 'char_attribute_mul');
@@ -85,12 +87,20 @@ export async function extractEffects(cache: string, garrisonIds: string[]): Prom
       if (buff.key !== 'auto_chess_effect_replace') continue;
       for (const replacement of buff.blackboard) {
         const bond = bonds.find(b => b.effectId === replacement.key);
-        if (bond?.bondId !== 'siracusaShip' || band.bandId !== 'band_siracusa') continue;
-        const effectId = replacement.valueStr!;
+        if (!bond || !replacement.valueStr) continue;
+        // 只导出引擎支持切换的策略，原表还有其他用途的替换效果。
+        if (band.bandId !== 'band_siracusa' && band.bandId !== 'band_kjerag2') continue;
+        const effectId = replacement.valueStr;
         const buffs = buffsFor(effectId, 'bonds');
-        const n = buffs[0].blackboard.nums;
+        const nums = Object.assign({}, ...buffs.map(b => b.blackboard.nums));
+        const desc = activity.effectInfoDataDict[effectId]!.effectDesc.split('\n')
+          .filter(line => line.startsWith('<在场')).join('\n')
+          .replace(/\{(\d+):[^}]+\}/g, (_, index: string) => {
+            const param = activity.effectDescParamDataDict[effectId]!.descParamInfos[Number(index)]!;
+            return `${nums[param.descParamBase]}+${nums[param.descParamPerStack]}×层`;
+          });
         bond.variants = [{ bandId: band.bandId, bandName: table.autoChessData.bandDataDict[band.bandId].bandName,
-          effectId, buffs, desc: `部署后进入隐匿（时长同攻速加成），隐匿期间及脱离后 <@ba.vup>${n.end_duration}</> 秒内，每次攻击有 <@ba.vup>${n.prob * 100}%</> 概率造成 <@ba.vup>${n.base_damage}+${n.damage_per_stack}×层</> 点真实伤害并恐惧目标 <@ba.vup>${n.fear}</> 秒` }];
+          effectId, buffs, desc }];
       }
     }
   }

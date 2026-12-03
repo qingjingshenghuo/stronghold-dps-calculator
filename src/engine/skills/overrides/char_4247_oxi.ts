@@ -15,7 +15,7 @@ export const oxiOverride: SkillOverride = (context, generic) => {
   const external = generic.battle ?? battleEffects();
   const bb = level.blackboard.nums;
   const talent = tier.talents[0]!.blackboard.nums;
-  const profile = burningProfile(boss);
+  const profile = burningProfile(boss, external);
   const buildupRatio = talent.ep_damage_ratio! + (external.burning?.ratio ?? 0);
   const s3 = skill.skillId === 'skchr_oxi_3';
   const s2 = skill.skillId === 'skchr_oxi_2';
@@ -180,7 +180,7 @@ export const oxiOverride: SkillOverride = (context, generic) => {
   }
   return { ...base, normal, skill: active, lifecycle: s2 ? 'permanent' : s3 ? 'timed' : 'instant', duration: s3 ? level.duration : 0,
     burst: !s3 && !s2, passive: s2, notes, caveats,
-    elemental: { perSec: accumulation, note: '非技能期、未爆发时的灼燃积累速率；爆发冷却10秒内不积累。' },
+    elemental: { perSec: accumulation, note: '非技能期、未爆发时的灼燃积累速率；爆发冷却期间不积累。' },
     customTimeline: (duration, hp) => {
       const swiftNotes:string[]=[];
       if (swift) swiftNotes.push(swiftNote);

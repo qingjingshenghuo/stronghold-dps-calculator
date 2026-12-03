@@ -7,7 +7,6 @@ import { override as zumama } from '../char_416_zumama.ts';
 import { override as vigil } from '../char_427_vigil.ts';
 import { override as cathy } from '../char_4162_cathy.ts';
 import { override as halo } from '../char_135_halo.ts';
-import { override as ju } from '../char_4221_ju.ts';
 import { override as utage } from '../char_337_utage.ts';
 import { override as branch } from '../char_4207_branch.ts';
 
@@ -20,7 +19,6 @@ export const batch: Record<string, SkillOverride> = {
   char_427_vigil: vigil,
   char_4162_cathy: cathy,
   char_135_halo: halo,
-  char_4221_ju: ju,
   char_337_utage: utage,
   char_4207_branch: branch,
 };

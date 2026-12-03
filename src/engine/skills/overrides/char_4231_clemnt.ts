@@ -1,3 +1,4 @@
+import { elementCooldown } from '../../effects/elemental.ts';
 import { damage } from '../../damage.ts';
 import { swiftSucceeds } from '../../swift.ts';
 import type { DamageComponent, PhaseResult } from '../../types.ts';
@@ -56,7 +57,7 @@ export const override = actionModel([
     gauge += addition * buildup;
     if (gauge < threshold - 1e-8) return 0;
     gauge = 0;
-    unlock = time + 8 / (1 + (e.erosionRecoverySpeed ?? 0));
+    unlock = time + elementCooldown(8, e, e.erosionRecoverySpeed);
     reduction = Math.min(baseDef,reduction + 120);
     if (active && slot === 3 && ammo > 0) {
       ammo--;

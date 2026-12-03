@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount, untrack } from 'svelte';
-  import { calculate, dataLabel } from './data';
+  import { activityVersion, calculate, dataLabel } from './data';
   import { configSnapshot, currentInput, scheduleConfigSave } from './state.svelte';
   import { headlineOf } from './lib/headline';
   import CompareBar from './components/CompareBar.svelte';
@@ -64,7 +64,7 @@
       <span class="logo" aria-hidden="true"><i></i></span>
       <span class="brand-text">
         <span class="t1">卫戍协议<b>DPS 计算器</b></span>
-        <span class="t2 micro">Rhodes Island · Garrison Protocol // V3_1</span>
+        <span class="t2 micro">Rhodes Island · Garrison Protocol // {activityVersion}</span>
       </span>
     </button>
     <nav class="tabs" aria-label="页面">

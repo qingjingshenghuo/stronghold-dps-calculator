@@ -87,9 +87,9 @@ function kazimierzDegen(skill: number, durationSec: number, activeChars: number,
     bossId: 'boss_1', modeId: 'mode_single_10', durationSec, bonds });
 }
 it('锏六人卡西米尔：普攻双段及S2同次三斩都只附带一次', () => {
-  // 普通阶0层面板495×1.5；每次动作附带65%。S2在(15−2)×1.3=16.9秒三斩一次。
+  // 普通阶0层面板495×1.5；每次动作附带55%。S2在(15−2)×1.3=16.9秒三斩一次。
   // 17秒共17/1.3次连续普攻、1次瞬发技能；暴击和多段均不增加触发次数。
-  const hit = 495 * 1.5 * .65;
+  const hit = 495 * 1.5 * .55;
   const six = kazimierzDegen(2, 17, 6);
   expect(six.normal.components.find(c => c.source === 'bond:kazimierzShip')?.dps).toBeCloseTo(hit / 1.3, 8);
   expect(six.totalDamage.value - kazimierzDegen(2, 17, 3).totalDamage.value).toBeCloseTo(hit * (17 / 1.3 + 1), 8);
@@ -98,7 +98,7 @@ it('锏S3每次斩击附带真伤，部署与开技后30秒窗口内的普攻也
   // 第一轮25~28秒共11次斩击，第二轮63秒重开。其余时间每1.3秒一次普攻。
   // 窗口 [0,30) ∪ [25,55) ∪ [63,93)：55~63秒的普攻不附带；第二轮首0.3秒沿专属时间轴的斩击节拍积分：
   // 十连斩每 0.3 秒一斩（终结斩在末端单独结算），0.3 秒内为 1 斩。
-  const hit = 495 * 1.5 * .65;
+  const hit = 495 * 1.5 * .55;
   const extras = kazimierzDegen(3, 30, 6).skill!.components.filter(c => c.source === 'bond:kazimierzShip');
   expect(extras).toHaveLength(1);
   expect(extras[0]!.dps).toBeCloseTo(11 * hit / 3, 8);
@@ -113,7 +113,7 @@ it('锏S3迅捷分别计入两条施放轨迹的卡西米尔附伤', () => {
   // 40层迅捷的非成员概率.34，28秒第0次判定。成功返15SP：48秒再次开技、51秒结束，
   // 窗口 [0,30)∪[25,55)∪[48,78) 覆盖到60秒，共22斩+54/1.3次普攻。
   // 失败则63秒才开第二轮，窗口 [0,55)，60秒只有11斩+52/1.3次普攻。
-  const hit = 495 * 1.5 * .65;
+  const hit = 495 * 1.5 * .55;
   const six = kazimierzDegen(3, 60, 6, true), three = kazimierzDegen(3, 60, 3, true);
   const actions = .34 * (22 + 54 / 1.3) + .66 * (11 + 52 / 1.3);
   expect(six.totalDamage.value - three.totalDamage.value).toBeCloseTo(hit * actions, 8);

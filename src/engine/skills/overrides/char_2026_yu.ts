@@ -9,7 +9,7 @@ import { extra } from './single-boss.ts';
 // 礼尚往来的法伤与灼燃损伤逐秒独立结算。爆发产生一次元素伤害，锁条十秒并降低法抗。
 export const yuOverride=actionModel(['余自行阻挡 Boss，按每秒阻挡效果及 Boss 普攻时钟积累灼燃。技能三由其他友方穿墙产生的损伤不计入单人输出。'],(ctx,model)=>{
   const b=ctx.level.blackboard.nums,e=model.battle!,s=ctx.operator.skillIds.indexOf(ctx.skill.skillId)+1;
-  const t=ctx.tier.talents[0]!.blackboard.nums, blocked=isBlocked(ctx.boss), profile=burningProfile(ctx.boss);
+  const t=ctx.tier.talents[0]!.blackboard.nums, blocked=isBlocked(ctx.boss), profile=burningProfile(ctx.boss, e);
   const base=(active:boolean,burn:boolean)=>{
     const effects=burn?{...e,resReductionFixed:e.resReductionFixed+profile.resistanceReduction}:e;
     const shot=duelAttack(ctx,effects,active,active&&s===2?'arts':'physical',active?b.atk:0);

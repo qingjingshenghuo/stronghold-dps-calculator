@@ -1,3 +1,4 @@
+import { activityVersion } from '../fetch-gamedata.ts';
 import { mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -12,12 +13,12 @@ async function fixture(options: { different?: boolean; hpOnly?: boolean; rune?: 
   const cache = await mkdtemp(join(tmpdir(), 'boss-extract-'));
   temporary.push(cache);
   const enemy = { levelType: field('BOSS'), name: field('测试敌人'), description: field('机制描述'), attributes: {
-    def: field(100), magicResistance: field(10), maxHp: field(1000),
+    atk: field(100), def: field(100), magicResistance: field(10), maxHp: field(1000),
     epResistance: field(0), epDamageResistance: field(0), stunImmune: field(true),
   }, talentBlackboard: [{ key: 'damage_resistance', value: 0.2, valueStr: null }],
   skills: [{ prefabKey: 'shield', cooldown: 10, blackboard: [{ key: 'target', value: 0, valueStr: 'enemy_test' }] }] };
   const activity = { autoChessData: { bossInfoDict: { boss_test: { enemyId: 'enemy_test' } } },
-    activity: { AUTOCHESS: { act3autochess: { V3_1: {
+    activity: { AUTOCHESS: { act3autochess: { [activityVersion]: {
       bossInfoDict: { boss_test: { bossId: 'boss_test', sortId: 1, isHidingBoss: false, bloodDataDict: { mode_single_1: 1234 } } },
       modeDataDict: Object.fromEntries(['mode_training_1', 'mode_single_1', 'mode_multi_normal'].map((modeId, sortId) => [modeId, { modeId, name: modeId, sortId, modeDifficulty: 'NORMAL', difficulty: 2 }])),
       battleDataDict: { mode_single_1: { 14: [{ bossId: 'boss_test', levelId: 'Activities/TEST/level_single' }] },
@@ -27,10 +28,10 @@ async function fixture(options: { different?: boolean; hpOnly?: boolean; rune?: 
   await write('excel/activity_table.json', activity);
   await write('excel/enemy_handbook_table.json', { enemyData: {} });
   await write('levels/enemydata/enemy_database.json', { enemies: [{ Key: 'enemy_test', Value: [{ level: 0, enemyData: enemy }, { level: 1, enemyData: { levelType: field('NORMAL', false), attributes: { def: field(200), magicResistance: field(0, false) } } }] }] });
-  const level = { enemyDbRefs: [{ useDb: true, id: 'enemy_test', level: 1, overwrittenData: { attributes: { def: field(0, false), magicResistance: field(35) } } }],
+  const level = { enemyDbRefs: [{ useDb: true, id: 'enemy_test', level: 1, overwrittenData: { attributes: { atk: field(170), def: field(0, false), magicResistance: field(35) } } }],
     runes: options.rune ? [{ key: 'unknown_def_buff', blackboard: [{ key: 'def', value: 2 }] }] : null, optionalRunes: null, globalBuffs: null };
   if (!options.missing) await write('levels/activities/test/level_single.json', level);
-  if (options.hpOnly) await write('levels/activities/test/level_multi.json', { ...level, enemyDbRefs: [{ ...level.enemyDbRefs[0], overwrittenData: { attributes: { magicResistance: field(35), maxHp: field(2000) } } }] });
+  if (options.hpOnly) await write('levels/activities/test/level_multi.json', { ...level, enemyDbRefs: [{ ...level.enemyDbRefs[0], overwrittenData: { attributes: { ...level.enemyDbRefs[0]!.overwrittenData.attributes, maxHp: field(2000) } } }] });
   if (options.different) await write('levels/activities/test/level_multi.json', { ...level, enemyDbRefs: [{ ...level.enemyDbRefs[0], level: 0 }] });
   return cache;
 }
@@ -40,7 +41,7 @@ describe('Boss 数据提取', () => {
     const { bosses, modes } = await extractBosses(await fixture());
     expect(modes.map(mode => mode.modeId)).toEqual(['mode_single_1', 'mode_multi_normal']);
     expect(modes[0]!.difficulty).toBe('NORMAL');
-    expect(bosses[0]!.attributes).toEqual({ def: 200, magicResistance: 35, maxHp: 1000, level: 1, epResistance: 0, epDamageResistance: 0, immunities: { stunImmune: true } });
+    expect(bosses[0]!.attributes).toEqual({ atk: 170, def: 200, magicResistance: 35, maxHp: 1000, level: 1, epResistance: 0, epDamageResistance: 0, immunities: { stunImmune: true } });
     expect(bosses[0]!.abilities.some(ability => ability.blackboard?.nums.damage_resistance === 0.2)).toBe(true);
     expect(bosses[0]!.abilities.some(ability => ability.blackboard?.strs?.target === 'enemy_test')).toBe(true);
     expect(bosses[0]!.attributeSource.join('\n')).toContain('overwrittenData');
@@ -89,6 +90,11 @@ describe('Boss 数据提取', () => {
         expect(m.source).toContain('enemy_handbook_table.json');
       }
     }
+    expect(bosses.every(b => (b.attributes?.atk ?? 0) > 0)).toBe(true);
+    expect(bosses.filter(b => b.normalAttackType === 'arts').map(b => b.bossId))
+      .toEqual(['boss_1', 'boss_3', 'boss_8', 'boss_10', 'boss_13', 'boss_16']);
+    expect(bosses.filter(b => b.normalAttackType === 'physical')).toHaveLength(9);
+    expect(bosses.find(b => b.bossId === 'boss_17')?.normalAttackType).toBeUndefined();
     const hiddenGun = bosses.find(b => b.bossId === 'boss_9')!;
     expect(hiddenGun.mechanics).toContainEqual(expect.objectContaining({
       id: 'core_damage_scale', defaultOn: true, effect: { damageTakenScale: 0.2, damageTypes: ['physical', 'arts'] },
@@ -107,7 +113,7 @@ describe('Boss 数据提取', () => {
     for (const boss of bosses) for (let level = 1; level <= 20; level++) expect(boss.hpByMode[`mode_single_${level}`]).toBeGreaterThan(0);
     const deer = bosses.find(boss => boss.bossId === 'boss_7')!;
     expect(deer.mechanics?.find(m => m.id === 'madness')?.effect?.damageTakenScale).toBeCloseTo(0.7);
-    if (deer.attributes) expect(deer.attributes).toMatchObject({ def: 500, magicResistance: 35 });
+    if (deer.attributes) expect(deer.attributes).toMatchObject({ atk: 650, def: 500, magicResistance: 35 });
     expect(deer.attributeSource.join('\n')).toContain('enemy_9033_acdeer');
     expect(deer.abilities.some(ability => ability.blackboard?.nums['Madness.damage_resistance'] === 0.3)).toBe(true);
   }, 120_000);

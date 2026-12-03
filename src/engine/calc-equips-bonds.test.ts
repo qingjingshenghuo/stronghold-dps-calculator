@@ -4,6 +4,25 @@ import { calculate } from './calc.ts';
 import type { CalcInput } from './types.ts';
 const op = operators.find(o=>o.name==='蓝毒')!;
 const input: CalcInput = {charId:op.charId,tier:'b',skillId:op.skillIds[1],equips:[],bonds:[],bossId:'boss_1',modeId:'mode_single_10',durationSec:30};
+it('手动加成作用于两阶段，固定攻击力在百分比加攻后结算，攻速参与整帧间隔', () => {
+  const config = { ...input, equips: ['chess_item_1_01_e_a'], cultivation: 2060, durationSec: 180 };
+  const base = calculate(config);
+  const boosted = calculate({ ...config, flatAtk: 123, flatAttackSpeed: 30 });
+  for (const [before, after] of [[base.normal, boosted.normal], [base.skill!, boosted.skill!]]) {
+    expect(after.stats.atk).toBeCloseTo(before.stats.atk + 123);
+    expect(after.stats.attackSpeed).toBe(before.stats.attackSpeed + 30);
+    expect(after.stats.attackInterval).toBe(Math.round(op.tiers.b.attributes.baseAttackTime * 3000 / after.stats.attackSpeed) / 30);
+    expect(after.stats.derivation.atk).toContainEqual(expect.objectContaining({ source: 'input:flatAtk', value: 123, op: 'add' }));
+    expect(after.stats.derivation.attackSpeed).toContainEqual(expect.objectContaining({ source: 'input:flatAttackSpeed', value: 30, op: 'add' }));
+  }
+  expect(boosted.totalDamage.value).toBeGreaterThan(base.totalDamage.value);
+  expect(calculate({ ...config, flatAttackSpeed: 700 }).normal.stats.attackSpeed).toBe(600);
+  const zero = calculate({ ...config, flatAtk: 0, flatAttackSpeed: 0 });
+  expect(zero.normal).toEqual(base.normal);
+  expect(zero.totalDamage).toEqual(base.totalDamage);
+  expect(() => calculate({ ...config, flatAtk: -1 })).toThrow(RangeError);
+  expect(() => calculate({ ...config, flatAttackSpeed: Infinity })).toThrow(RangeError);
+});
 it('无条件装备接入calculate面板和来源，超槽只取前N件', () => {
   const equip = 'chess_item_1_01_e_a';
   const base = calculate(input);
@@ -31,8 +50,8 @@ it('夕由装备取得卡西米尔，部署与开技后30秒窗口内真伤仅�
   const config = { ...input, charId: 'char_2015_dusk', skillId: 'skchr_dusk_3', equips: ['chess_item_6_03_e_a', 'chess_item_4_04_e_a'] };
   const at = (activeChars: number, durationSec: number) => calculate({ ...config, durationSec, bonds: [{ bondId: 'kazimierzShip', stacks: 0, activeChars }] });
   const before = at(3, 40), after = at(6, 40);
-  // S3在49秒开启。尽管开场的小自在参与攻击，只有夕的本体攻击附带65%真伤，且只在部署后30秒窗口内。
-  const normal = before.normal.stats.atk * .65 / before.normal.stats.attackInterval;
+  // S3在49秒开启。尽管开场的小自在参与攻击，只有夕的本体攻击附带55%真伤，且只在部署后30秒窗口内。
+  const normal = before.normal.stats.atk * .55 / before.normal.stats.attackInterval;
   // 竞技旗（普通）同时放大前 19 秒的伤害：15×0.35 + 0.5×Σ_{k=1..8}(0.35−0.04k) = 5.25 + 0.68 = 5.93 秒等效。
   const flag = 5.93;
   expect(after.totalDamage.value - before.totalDamage.value).toBeCloseTo((30 + flag) * normal);
@@ -40,7 +59,7 @@ it('夕由装备取得卡西米尔，部署与开技后30秒窗口内真伤仅�
   expect(summon).toBeDefined();
   expect(after.skill!.components.find(c => c.source.startsWith('token:'))).toEqual(summon);
   expect(after.normal.components.find(c => c.source === 'bond:kazimierzShip')?.dps).toBeCloseTo(normal);
-  const skill = before.skill!.stats.atk * .65 / before.skill!.stats.attackInterval;
+  const skill = before.skill!.stats.atk * .55 / before.skill!.stats.attackInterval;
   // 49秒开技再开30秒窗口：[49,79) 技能攻击附带真伤，79秒后技能仍在持续但窗口已关。
   expect(at(6, 82).totalDamage.value - at(3, 82).totalDamage.value).toBeCloseTo((30 + flag) * normal + 30 * skill);
 });
@@ -49,8 +68,8 @@ it('史尔特尔获授萨尔贡，黄昏退场后流沙地面继续跳伤，技�
   const at = (activeChars: number, durationSec: number) => calculate({ ...config, durationSec, bonds: [{ bondId: 'sargonShip', stacks: 0, activeChars }] });
   const after = at(6, 65), before = at(3, 65);
   // 黄昏6.957秒开技（8/1.15），存活sqrt(600)+9秒，共33次技能秒伤。65秒内流沙已跳11次。
-  expect(after.skill!.components.find(c => c.source === 'bond:sargonShip:mag_damage_2')?.dps).toBe(600);
-  expect(after.totalDamage.value - before.totalDamage.value).toBeCloseTo(33 * 600 + 11 * 3750);
+  expect(after.skill!.components.find(c => c.source === 'bond:sargonShip:mag_damage_2')?.dps).toBe(900);
+  expect(after.totalDamage.value - before.totalDamage.value).toBeCloseTo(33 * 900 + 11 * 3750);
   expect(at(6, 70).totalDamage.value - after.totalDamage.value).toBeCloseTo(3750);
   expect(before.killTimeSec).toBe(Infinity);
   expect(Number.isFinite(after.killTimeSec)).toBe(true);
@@ -65,7 +84,7 @@ it('六卡西米尔玛恩纳再由装备取得萨尔贡，原真伤与技能分�
   // 25/1.15秒开技。到30秒经过8个整秒和1个5秒周期，卡西米尔两种真伤保持原值。
   expect(after.skill!.components.filter(c => !c.source.startsWith('bond:sargonShip:')).map(c => [c.source, c.dps]))
     .toEqual(before.skill!.components.map(c => [c.source, c.dps]));
-  expect(after.totalDamage.value - before.totalDamage.value).toBeCloseTo(8 * 600 + 3750);
+  expect(after.totalDamage.value - before.totalDamage.value).toBeCloseTo(8 * 900 + 3750);
 });
 it.each([
   ['char_293_thorns', 'skchr_thorns_3', 'uniequip_003_thorns'],
@@ -85,7 +104,8 @@ it.each([
 });
 it('多功能补剂按实际伤害逐层增加已激活盟约，不在开场叠满', () => {
   const o=operators.find(x=>x.charId==='char_4133_logos')!;
-  const config={...input,charId:o.charId,skillId:o.skillIds[o.defaultSkillIndex],bonds:[{bondId:'arcaneShip',stacks:0,activeChars:2}]};
+  const config = { ...input, charId: o.charId, skillId: o.skillIds[o.defaultSkillIndex],
+    flatAtk: 240, flatAttackSpeed: 35, bonds: [{ bondId: 'arcaneShip', stacks: 0, activeChars: 2 }] };
   const base=calculate(config);
   const ramp=calculate({...config,equips:['chess_item_3_13_e_a']});
   const full=calculate({...config,bonds:[{bondId:'arcaneShip',stacks:12,activeChars:2}]});
@@ -94,6 +114,9 @@ it('多功能补剂按实际伤害逐层增加已激活盟约，不在开场叠�
   expect(calculate({ ...opening, equips: ['chess_item_3_13_e_a'] }).totalDamage.value).toBeCloseTo(calculate(opening).totalDamage.value, 8);
   // 非技能期 DPS 包括首次开技前的整个区间，逐步叠层后应高于零层阶段。
   expect(ramp.normal.dps).toBeGreaterThan(base.normal.dps);
+  // 补剂重建盟约效果时仍保留手动加成；这个盟约只改变附伤。
+  expect(ramp.skill!.stats.atk).toBeCloseTo(base.skill!.stats.atk);
+  expect(ramp.skill!.stats.attackSpeed).toBe(base.skill!.stats.attackSpeed);
   expect(ramp.totalDamage.value).toBeGreaterThan(base.totalDamage.value);
   expect(ramp.totalDamage.value).toBeLessThan(full.totalDamage.value);
   expect(ramp.accuracy).toBe('approx');

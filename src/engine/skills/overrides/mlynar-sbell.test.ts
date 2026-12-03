@@ -6,9 +6,9 @@ it.each([0, 507])('玛恩纳进阶满潜S3，卡西米尔%d层的首轮、100秒
   const config = { ...input('char_4064_mlynar', 'mlynar_3'), cultivation: 2060, potential: 5,
     bonds: stacks ? [{ bondId: 'kazimierzShip', stacks, activeChars: 6 }] : [] };
   // 网页默认基础攻击为 (354.79775…+25)×1.1。507层另给 floor(507/5)×20 基础攻击及 50%+507% 百分比加攻。
-  // S3仅翻倍特性，满蓄力贡献+400%。物理主击吃单敌满潜游侠1.13，11%技能真伤和65%盟约真伤各算一次。
+  // S3仅翻倍特性，满蓄力贡献+400%。物理主击吃单敌满潜游侠1.13，11%技能真伤和55%盟约真伤各算一次。
   const atk = ((354.7977528089888 + 25) * 1.1 + Math.floor(stacks / 5) * 20) * (5 + (stacks ? .5 + .01 * stacks : 0));
-  const dps = (atk * 1.5 * 1.13 - 1000 + atk * (.11 + (stacks ? .65 : 0))) / (34 / 30);
+  const dps = (atk * 1.5 * 1.13 - 1000 + atk * (.11 + (stacks ? .55 : 0))) / (34 / 30);
   const result = calculate(config);
   expect(result.normal.dps).toBe(0);
   expect(result.skill!.stats.atk).toBeCloseTo(atk, 8);
@@ -36,13 +36,13 @@ it('玛恩纳六人卡西米尔开技后30秒窗口覆盖整段技能，停攻�
     bonds: [{ bondId: 'kazimierzShip', activeChars, stacks: 0 }],
   });
   // 0层部署加攻+50%，进阶首轮特性满额后，S3面板为基础攻击的1+.5+2×2=5.5倍。
-  // [25,51)和[96,122)两轮每次攻击附带面板×.65（开技窗口30秒 ≥ 技能26秒）。30秒只有5秒附伤，51~96秒停攻。
+  // [25,51)和[96,122)两轮每次攻击附带面板×.55（开技窗口30秒 ≥ 技能26秒）。30秒只有5秒附伤，51~96秒停攻。
   const atk = 354.7977528089888 * 5.5;
-  const bondDps = atk * .65 / (34 / 30);
+  const bondDps = atk * .55 / (34 / 30);
   const at30 = sample(30, 6);
   expect(at30.normal.dps).toBe(0);
   expect(at30.skill!.components.find(c => c.source === 'bond:kazimierzShip')?.dps).toBeCloseTo(bondDps, 8);
-  expect(at30.totalDamage.value).toBeCloseTo(5 * (atk * 1.5 * 1.1 - 1000 + atk * (.11 + .65)) / (34 / 30), 8);
+  expect(at30.totalDamage.value).toBeCloseTo(5 * (atk * 1.5 * 1.1 - 1000 + atk * (.11 + .55)) / (34 / 30), 8);
   for (const [seconds, attacked] of [[25, 0], [51, 26], [96, 26], [101, 31]]) {
     expect(sample(seconds, 6).totalDamage.value - sample(seconds, 3).totalDamage.value).toBeCloseTo(attacked * bondDps, 8);
   }
@@ -68,7 +68,7 @@ it('玛恩纳补剂从首轮伤害叠满，第二轮与稳态保留层数并沿�
   // 首轮前三个攻击间隔开始时临时层数为0、2、4；六人盟约自身的附伤不重复触发补剂。
   const third = 20 + 3 * 43 / 30;
   expect(sample(third, 6).totalDamage.value - sample(third).totalDamage.value)
-    .toBeCloseTo(354.7977528089888 * .65 * (3.54 + 3.56 + 3.58), 8);
+    .toBeCloseTo(354.7977528089888 * .55 * (3.54 + 3.56 + 3.58), 8);
 });
 it('圣聆初雪进阶S3：无普攻、10点穿透、3%模组增伤，18秒首次开启', () => {
   // A=846.2247191011236×1.7；单击A×2.1×(1-(25-10)/100)×1.03；间隔2/1.3。

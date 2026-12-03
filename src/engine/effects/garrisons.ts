@@ -22,7 +22,9 @@ export function applyGarrisons(e: BattleEffects, ids: string[], bonds: BondSetti
       record(e, source, '卫戍特质：战斗中造成的物理和法术伤害转为弱点伤害（逐段按物理、法术各结算一遍，取较高者）', 1);
     }
     if (g.effectType === 'ADD_BOND' || g.effectType.startsWith('SERVER_') || g.eventType.startsWith('SERVER_')) {
-      e.caveats.push('卫戍特质中的叠层效果请直接体现在盟约层数输入里');
+      if (g.effectType === 'ADD_BOND' || g.desc?.includes('层')) {
+        e.caveats.push('卫戍特质中的叠层效果请直接体现在盟约层数输入里');
+      }
       if (!/^garrison_92_[ab]$/.test(id)) continue;
     }
     if (g.eventType !== 'IN_BATTLE' || (g.effectType !== 'GAIN_BUFF' && !/^garrison_92_[ab]$/.test(id))) continue;
@@ -52,8 +54,8 @@ export function applyGarrisons(e: BattleEffects, ids: string[], bonds: BondSetti
       if (n.sp_recovery_per_sec !== undefined) { e.spRecovery += n.sp_recovery_per_sec * count; record(e, source, '技力自然回复加算/秒', n.sp_recovery_per_sec * count); }
       if (id !== 'garrison_92_b' && layers.length > 1 && layers.some(value => value > 0)) e.notes.push(`近似：${source} 多盟约层数按各自整除后相加；来源：描述“每叠加”及divide_num的解释，待游戏验证`);
       if (n.max_hp !== undefined) e.ignoredKeys.push(`${source}:max_hp`);
-    } else if (/^garrison_(149|195)_[ab]$/.test(id)) {
-      // 原文“攻击力和生命上限+20%/40%/60%/120%”，board atk=1.2/1.4/1.6/2.2表示含基数倍率。
+    } else if (g.battleRuneKey === 'char_attribute_mul' && n.atk !== undefined) {
+      // char_attribute_mul 给出包含基础值的倍率，卫戍属性修饰器接收增量。
       e.stats.push({ stat: 'atk', bucket: 'pct', value: n.atk - 1, source });
       e.ignoredKeys.push(`${source}:max_hp`);
     } else if (key === 'act3autochess_gar_effect_block_eprecoverspeed_inrange' && strings.ep_type === 'WATER') {
@@ -63,6 +65,9 @@ export function applyGarrisons(e: BattleEffects, ids: string[], bonds: BondSetti
         e.erosionRecoverySpeed = (e.erosionRecoverySpeed ?? 0) + bonus;
         record(e, source, '阿戈尔每满一档层数，提高侵蚀爆发后的冷却恢复速度', bonus);
       }
+    } else if (key === 'act3autochess_gar_effect_firstdamgecold') {
+      record(e, source, '首次命中目标时施加寒冷（秒）', n.cold);
+      e.caveats.push(`首次命中施加 ${n.cold} 秒寒冷，寒冷自身只降低敌人攻速；冻结状态沿用技能模型的目标假设。`);
     } else if (/attackslow|eprecoverspeed|minus_respawn/.test(key ?? '') || /^garrison_(70|59|171|150)_/.test(id)) {
       e.ignoredKeys.push(...Object.keys(n).map(k => `${source}:${k}`));
     } else if (/^garrison_(44|233)_/.test(id)) {

@@ -8,6 +8,28 @@ import { battleEffects } from './common.ts';
 const operators = operatorsJson as unknown as OperatorData[];
 
 it.each([
+  ['哈洛德', ['victoriaShip', 'kjeragShip'], .02, .04],
+  ['艾丽妮', ['iberiaShip'], .02, .05],
+  ['贝洛内', ['siracusaShip', 'raidShip'], .04, .08],
+  ['蕾缪安', ['preciShip', 'swiftShip'], .02, .04],
+] as const)('%s 的两阶战斗加攻按本版本盟约逐项取满档', (name, ids, ordinary, elite) => {
+  const operator = operators.find(o => o.name === name)!;
+  for (const [tier, bonus] of [['a', ordinary], ['b', elite]] as const) {
+    const effects = battleEffects();
+    applyGarrisons(effects, operator.tiers[tier].garrisonIds, ids.map(bondId => ({ bondId, activeChars: 1, stacks: 5 })));
+    expect(effects.stats).toEqual([expect.objectContaining({ stat: 'atk', bucket: 'pct', value: bonus })]);
+  }
+});
+
+it('获得道具与改变售价的特质不出现叠层说明', () => {
+  for (const name of ['诗怀雅', '宴', '铸铁']) {
+    const effects = battleEffects();
+    applyGarrisons(effects, operators.find(op => op.name === name)!.tiers.a.garrisonIds, []);
+    expect(effects.caveats).toEqual([]);
+  }
+});
+
+it.each([
   ['a', 19, 1, 0], ['a', 20, 1, .01], ['b', 29, 1, .02], ['b', 30, 0, 0],
 ] as const)('克莱门莎%s阶，阿戈尔%d层、%d人在场时侵蚀冷却速度增量为%s', (tier, stacks, activeChars, bonus) => {
   const effects = battleEffects();

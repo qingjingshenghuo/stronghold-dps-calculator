@@ -17,7 +17,7 @@ export const nymphOverride: SkillOverride = (context, generic) => {
   const base = overrideBase(generic), e = generic.battle ?? battleEffects();
   const bb = level.blackboard.nums, talent = tier.talents[0]!.blackboard.nums, stacksTalent = tier.talents[1]!.blackboard.nums;
   const s1 = skill.skillId.endsWith('_1'), s2 = skill.skillId.endsWith('_2');
-  const profile = necrosisProfile(boss), source = `skill:${skill.skillId}`;
+  const profile = necrosisProfile(boss, e), source = `skill:${skill.skillId}`;
   // 笞心击、怵然震爆的黑板均按实际法术伤害积累。机械臂的概率分支可分别打出物理、法术伤害。
   const buildupRatio = (hit: DamageComponent) => artsFraction(hit) * (bb['attack@ep_damage_ratio'] ?? bb.ep_damage_ratio ?? 0);
   const cost = Math.max(e.spCostMin, level.spCost * e.spCostScale);

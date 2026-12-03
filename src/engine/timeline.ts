@@ -587,7 +587,7 @@ function dynamicTimeline(model: GenericModel, rawLevel: SkillLevelData, level: S
       const delta = Math.min(toAttack,toSkill,toSecond,expiry-time,toGround,toSkillTick);
       if (!Number.isFinite(delta)) { tail = stationary({ ...current, skill: null }, level, deployed); break; }
       const part = phaseSegment(current, active, delta, age);
-      // 瞬发已在开技处结算，裁度仍按完整攻击动作离散结算。
+      // 瞬发已在开技处结算，叙拉古隐匿真伤仍按完整攻击动作离散结算。
       prefix.push({ ...part, burst: 0, dps: current.burst && active ? 0 : part.dps - (proc?.dps ?? 0) });
       if (attacks) attackProgress += delta / phase.stats.attackInterval;
       if (active) remainingSkill -= delta;

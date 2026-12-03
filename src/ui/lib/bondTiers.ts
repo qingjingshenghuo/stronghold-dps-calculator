@@ -38,7 +38,7 @@ export function bondTiers(b: BondData): BondTier[] {
  * 奥术、精准的 2 人效果只有成员吃得到，对其他干员只有「不激活 / 3 人」两档（玩家口径）。
  * 已存的 2 人设置在这里按「不激活」显示，与引擎对非成员的结算一致。
  */
-const TEAM_POWER_ONLY = new Set(['arcaneShip', 'preciShip']);
+const TEAM_POWER_ONLY = new Set(['arcaneShip', 'preciShip', 'yanShip']);
 export function teamTiers(b: BondData): BondTier[] {
   const all = bondTiers(b);
   if (!TEAM_POWER_ONLY.has(b.bondId) || b.powerCount === null) return all;

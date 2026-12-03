@@ -8,6 +8,7 @@ export interface StatModifier {
   bucket: 'direct' | 'pct' | 'finalAdd' | 'mul';
   value: number;
   source: string;
+  label?: string;
 }
 export function stats(base: Pick<AttributeSet, 'atk' | 'attackSpeed' | 'baseAttackTime'>, modifiers: StatModifier[] = []): StatResult {
   const derivation = {} as StatResult['derivation'];
@@ -18,7 +19,7 @@ export function stats(base: Pick<AttributeSet, 'atk' | 'attackSpeed' | 'baseAtta
       let total = bucket === 'mul' ? 1 : 0;
       for (const item of modifiers) {
         if (item.stat !== stat || item.bucket !== bucket) continue;
-        steps.push({ label: `${stat}:${bucket}`, value: item.value, op: bucket === 'pct' ? 'pct' : bucket === 'mul' ? 'mul' : 'add', source: item.source });
+        steps.push({ label: item.label ?? `${stat}:${bucket}`, value: item.value, op: bucket === 'pct' ? 'pct' : bucket === 'mul' ? 'mul' : 'add', source: item.source });
         total = bucket === 'mul' ? total * item.value : total + item.value;
       }
       if (bucket === 'mul') value *= total;

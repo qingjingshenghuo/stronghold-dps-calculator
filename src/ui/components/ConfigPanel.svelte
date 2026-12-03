@@ -46,10 +46,11 @@
   const memberIds = $derived(memberBondIds(op, cfg.equips));
   /** 盟约区显示的成员盟约（去掉与 DPS 无关的；调和干员加上全部核心盟约） */
   const shownIds = $derived(shownMemberBonds(op, cfg.equips));
-  const teamIds = $derived(TEAM_BONDS.filter((id) => !memberIds.includes(id)));
+  const teamIds = $derived(TEAM_BONDS.filter((id) => !shownIds.includes(id)));
 
   /** 全场盟约：非成员时生效的部分（只计全场部分，见引擎 effects/bonds.ts） */
   const TEAM_NOTE: Record<string, string> = {
+    yanShip: '在场 6 名【炎】：全场敌人的元素损伤恢复速度提升，缩短元素爆发后的冷却时间。',
     arcaneShip: '在场 3 名【奥术】：敌人法术抗性降低，按减抗上限计（上限随层数提高）',
     steadShip: '在场 3 名【坚守】：Boss 攻击坚守干员后受到 40% 脆弱，按 Boss 持续攻击坚守干员计',
     swiftShip: '40 层起，所有干员技能结束时有概率额外回复 15 技力。180 秒内开技不超过 10 次按分支概率算总伤，超过 10 次按均匀序列逐次判定。',

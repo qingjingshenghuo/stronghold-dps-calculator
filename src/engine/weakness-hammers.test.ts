@@ -70,12 +70,12 @@ describe('弱点伤害：干员与装备（boss_1：1000 防 / 25 法抗）', ()
     expect(attack.derivation.find(s => s.label === '弱点伤害：按法术伤害结算的单段伤害')!.value, name).toBeCloseTo(0.75 * A, 8);
     return attack;
   };
-  it('杰克（进阶 S1）：A = 519.72，法术 389.79，攻击间隔 0.7667 秒 → 普攻 DPS 508.43', () => {
-    const r = run('char_347_jaksel', 'skchr_jaksel_1', 'b');
-    expect(r.normal.stats.atk).toBeCloseTo(519.7246, 3);
-    const attack = check('杰克', r);
-    expect(attack.perHit).toBeCloseTo(389.7935, 3);
-    expect(r.normal.dps).toBeCloseTo(389.7935 / 0.766667, 1);
+  it.each([['a', 418.93220338983053, 1.25], ['b', 519.7246376811595, 1.5]] as const)('杰克%s阶的卫戍加攻先计入面板，再按弱点结算', (tier, base, factor) => {
+    const r = run('char_347_jaksel', 'skchr_jaksel_1', tier);
+    const atk = base * factor;
+    expect(r.normal.stats.atk).toBeCloseTo(atk, 8);
+    expect(check('杰克', r).perHit).toBeCloseTo(atk * .75, 8);
+    expect(r.normal.dps).toBeCloseTo(atk * .75 / r.normal.stats.attackInterval, 6);
   });
   it('伺夜（进阶 S1）：攻击狼群阻挡的 Boss 为 150%，狼群独立走物理防御', () => {
     const r = run('char_427_vigil', 'skchr_vigil_1', 'b');

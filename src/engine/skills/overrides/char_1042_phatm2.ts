@@ -1,7 +1,7 @@
 import { actionModel, duelAttack } from './duel-attack.ts';
 import { duelClock } from './duel-clock.ts';
 import { actionDamage } from './shared.ts';
-import { necrosisProfile } from '../../effects/elemental.ts';
+import { elementCooldown, necrosisProfile } from '../../effects/elemental.ts';
 import { damage } from '../../damage.ts';
 import { bossAttackInterval } from '../../effects/boss-attack.ts';
 
@@ -24,7 +24,7 @@ export const phatm2Override = actionModel(['酒神的神经条在每次伤害、
     gauge+=amount*multiplier*(time<rootUntil?b.ep_damage_scale??1:1);
     if(gauge<profile.threshold-1e-8)return 0;
     gauge=0;marked=false;
-    unlock=time+10/(active&&s===3?1+b['talent@ep_break_recover_speed']:1);
+    unlock=time+elementCooldown(10, e, active && s === 3 ? b['talent@ep_break_recover_speed'] : 0);
     return burst;
   };
   model.elemental={ perSec:normal.stats.atk*ratio*multiplier/normal.stats.attackInterval,note:'首次普通攻击阶段的损伤积累率，另有敌人普攻触发的独立损伤。' };

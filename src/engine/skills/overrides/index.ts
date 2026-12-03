@@ -35,6 +35,9 @@ import { wangOverride } from './char_2027_wang.ts';
 import { oblvnsOverride } from './char_4182_oblvns.ts';
 import { amiya3Override } from './char_1037_amiya3.ts';
 import { monstrOverride } from './char_4179_monstr.ts';
+import { swireOverride } from './char_308_swire.ts';
+import { bdhkgtOverride } from './char_4078_bdhkgt.ts';
+import { caledoOverride } from './char_4169_caledo.ts';
 import { batch as b01 } from './batches/b01.ts';
 import { batch as b02 } from './batches/b02.ts';
 import { batch as b03 } from './batches/b03.ts';
@@ -47,6 +50,7 @@ import { batch as b09 } from './batches/b09.ts';
 import { batch as b10 } from './batches/b10.ts';
 /** charId → 两阶全部技能精建。 */
 export const overrides: Readonly<Record<string, SkillOverride | undefined>> = {
+  char_308_swire: swireOverride, char_4078_bdhkgt: bdhkgtOverride, char_4169_caledo: caledoOverride,
   ...b01, ...b02, ...b03, ...b04, ...b05, ...b06, ...b07, ...b08, ...b09, ...b10,
   char_1050_chen3: chen3Override, char_1035_wisdel: wisdelOverride,
   char_2027_wang: wangOverride, char_4182_oblvns: oblvnsOverride,

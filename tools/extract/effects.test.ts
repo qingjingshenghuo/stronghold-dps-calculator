@@ -1,3 +1,4 @@
+import { activityVersion } from '../fetch-gamedata.ts';
 import { readFileSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
@@ -13,7 +14,7 @@ let referencedIds: string[];
 
 beforeAll(async () => {
   const table = JSON.parse(await readFile(resolve(cache, 'excel/activity_table.json'), 'utf8'));
-  const mode = table.activity.AUTOCHESS.act3autochess.V3_1;
+  const mode = table.activity.AUTOCHESS.act3autochess[activityVersion];
   const fixedIds = new Set(Object.values(mode.charShopChessDatas)
     .filter((shop: any) => shop.chessType !== 'DIY' && shop.charId)
     .flatMap((shop: any) => [shop.chessId, shop.goldenChessId]));
@@ -31,7 +32,7 @@ describe('真实卫戍协议效果数据', () => {
     expect(yan?.powerCount).toBe(6);
     // 锁定版本 bondeffect_yan_2 的首个 buff，不从描述推算。
     expect(yan?.buffs[0]?.blackboard).toEqual({
-      nums: { atk_base: 0.23, atk_per_stack: 0.009, ex_atk_scale_base: 0.06,
+      nums: { atk_base: 0.23, atk_per_stack: 0.009, ex_atk_scale_base: 0.2,
         ex_atk_scale_per_stack: 0, ex_atk_scale_max: 10, power_bond_char_cnt: 6 },
       strs: { key: 'act3autochess_bond_eff_yan' },
     });
@@ -74,14 +75,19 @@ describe('真实卫戍协议效果数据', () => {
   }, 60_000);
 });
 
-it('仅叙拉古提取裁度替换效果与原始黑板', () => {
+it('本期默认盟约和策略变体从实际替换关系取效果和描述', () => {
   const variants = result.bonds.filter(b => b.variants);
-  expect(variants.map(b => b.bondId)).toEqual(['siracusaShip']);
-  expect(variants[0].variants).toHaveLength(1);
-  const v = variants[0].variants![0];
-  expect(v).toMatchObject({ bandId: 'band_siracusa', bandName: '裁度', effectId: 'bondeffect_siracusa' });
-  expect(v.desc).not.toMatch(/[{}]/);
-  expect(v.buffs[0].blackboard.nums).toEqual({ base_duration: 32, duration_per_stack: .4,
-    base_attack_speed: 25, attack_speed_per_stack: .8, power_bond_char_cnt: 6, ex_bond_char_cnt: 6,
-    end_duration: 10, prob: .03, base_damage: 5000, damage_per_stack: 50, fear: 3 });
+  expect(variants.map(b => b.bondId)).toEqual(['kjeragShip', 'siracusaShip']);
+  const [kjerag, siracusa] = variants;
+  expect(kjerag!.effectId).toBe('bondeffect_kjerag');
+  expect(kjerag!.variants![0]).toMatchObject({
+    bandId: 'band_kjerag2', bandName: '耶拉', effectId: 'bondeffect_kjerag_2', desc: expect.stringContaining('不眠雪山'),
+  });
+  expect(siracusa!.effectId).toBe('bondeffect_siracusa');
+  const cut = siracusa!.variants![0]!;
+  expect(cut).toMatchObject({ bandId: 'band_siracusa', bandName: '裁度', effectId: 'bondeffect_siracusa_2' });
+  expect(cut.buffs[0]!.blackboard.nums).toMatchObject({ prob: 0.65, abnormal_buff_count_limit: 2,
+    ab_buff_duration_base: 1.5, ab_buff_duration_per_stack: 0.003, damage_value_base: 1400, damage_value_per_stack: 12 });
+  expect(cut.desc).toContain('1400+12×层');
+  for (const bond of variants) expect(bond.variants![0]!.desc).not.toMatch(/[{}]|undefined/);
 });

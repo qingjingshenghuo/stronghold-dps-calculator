@@ -1,6 +1,7 @@
 import equipsJson from '../../data/generated/equips.json' with { type: 'json' };
 import type { BondSetting, BossData, EquipData } from '../types.ts';
 import type { StatModifier } from '../stats.ts';
+import { elementCooldown } from './elemental.ts';
 import { battleEffects, record, type BattleEffects, type Coverage } from './common.ts';
 
 const allEquips = equipsJson as EquipData[];
@@ -132,7 +133,7 @@ export function applyEquips(e: BattleEffects, equips: EquipData[], activeBondCou
     // “造成法术伤害时附带相当于10%伤害的灼燃损伤”：damage_scale 是灼燃损伤占法术伤害的比例。
     const burning = (ratio: number) => {
       e.burning = { ratio: (e.burning?.ratio ?? 0) + ratio, source };
-      assume(`灼燃损伤：法术伤害的 ${ratio * 100}% 积累灼燃损伤；爆条后造成 7000 元素伤害并使法术抗性 -20 持续 10 秒，期间不积累。爆发和减抗增伤按实际时刻计入伤害曲线`,
+      assume(`灼燃损伤：法术伤害的 ${ratio * 100}% 积累灼燃损伤；爆条后造成 7000 元素伤害并使法术抗性 -20 持续 ${+elementCooldown(10, e).toFixed(2)} 秒，期间不积累。爆发和减抗增伤按实际时刻计入伤害曲线`,
         ratio, `法术伤害的 ${ratio * 100}% 积累灼燃损伤，按达到阈值的时刻计入爆发伤害`);
     };
     if (unrelated.has(equip.name)) continue;

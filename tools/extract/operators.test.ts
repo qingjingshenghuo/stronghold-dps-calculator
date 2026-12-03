@@ -1,3 +1,4 @@
+import { activityVersion } from '../fetch-gamedata.ts';
 import { readFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { resolve } from 'node:path';
@@ -15,7 +16,7 @@ const garrisons = generated<Record<string, GarrisonData>>('garrisons', {});
 const skills = generated<Record<string, SkillData>>('skills', {});
 const lock = JSON.parse(readFileSync(resolve(root, 'tools/gamedata.lock.json'), 'utf8'));
 const activity = JSON.parse(readFileSync(resolve(root, `.cache/gamedata/${lock.commit}/excel/activity_table.json`), 'utf8'));
-const shops = Object.values(activity.activity.AUTOCHESS.act3autochess.V3_1.charShopChessDatas) as { chessType: string; charId: string | null; tmplId: string | null }[];
+const shops = Object.values(activity.activity.AUTOCHESS.act3autochess[activityVersion].charShopChessDatas) as { chessType: string; charId: string | null; tmplId: string | null }[];
 const fixedIds = new Set(shops.filter(s => s.chessType !== 'DIY' && s.charId).map(s => s.tmplId ?? s.charId));
 const operator = (name: string) => operators.find(op => op.name === name)!;
 
@@ -23,12 +24,17 @@ describe('真实生成干员数据', () => {
   it('覆盖固定棋子所有非空唯一 charId，均有两阶及可解析卫戍特质', () => {
     const fixed = operators.filter(op => !op.diy);
     expect(new Set(fixed.map(op => op.charId))).toEqual(fixedIds);
-    // 摘要覆盖阿米娅医疗模板之外的 142 名固定棋子，省略图片、模组选项、潜能与模组覆盖。
+    // 12 月 2 日公告确认的预设轮换，旧版活动子表也保留在同一份数据里。
+    const names = fixed.map(op => op.name);
+    expect(names).toEqual(expect.arrayContaining(['镜匠', '截云', '诗怀雅']));
+    expect(names).not.toContain('矩');
+    expect(names).not.toContain('乌有');
+    // 摘要覆盖阿米娅医疗模板之外的 143 名固定棋子，省略图片、模组选项、潜能与模组覆盖。
     const baseline = fixed.filter(op => op.charId !== 'char_1037_amiya3').map(({ images, uniEquips, ...op }) => ({
       ...op, tiers: Object.fromEntries(Object.entries(op.tiers).map(([key, { potentialSteps, uniEquipVariants, ...tier }]) => [key, tier])),
     })).sort((a, b) => a.charId < b.charId ? -1 : 1);
     expect(createHash('sha256').update(JSON.stringify(baseline)).digest('hex'))
-      .toBe('38e6c920d4b135d41b165256d3c5b16593864cfe02bb2b0769d25fcdf5b005f7');
+      .toBe('088df3aba054878876f4720f763942c671887789a66629ed5446de2079e1372b');
     for (const op of operators) for (const tier of ['a', 'b'] as const) {
       expect(op.tiers[tier].chessId.endsWith(`_${tier}`)).toBe(true);
       for (const id of op.tiers[tier].garrisonIds) expect(garrisons[id]).toBeDefined();

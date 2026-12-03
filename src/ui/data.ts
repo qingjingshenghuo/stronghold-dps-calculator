@@ -27,6 +27,7 @@ export const modes = [
 ];
 const meta = metaJson as unknown as GameDataMeta;
 export const dataLabel = `数据 ${meta.dataVersion}`;
+export const activityVersion = meta.activityVersion;
 
 export const bondById = new Map(bonds.map((b) => [b.bondId, b]));
 export const opById = new Map(operators.map((o) => [o.charId, o]));

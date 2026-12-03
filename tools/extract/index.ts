@@ -1,7 +1,7 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import type { GameDataMeta } from '../../src/engine/types.ts';
-import { root } from '../fetch-gamedata.ts';
+import { activityVersion, root } from '../fetch-gamedata.ts';
 import { extractOperators } from './operators.ts';
 import { extractEffects } from './effects.ts';
 import { extractBosses } from './bosses.ts';
@@ -16,7 +16,7 @@ const [effects, bosses] = await Promise.all([extractEffects(cache, garrisonIds),
 const dataVersion = (await readFile(resolve(cache, 'excel/data_version.txt'), 'utf8')).match(/VersionControl:(\S+)/)?.[1];
 if (!dataVersion) throw new Error('data_version.txt 缺少 VersionControl');
 const meta: GameDataMeta = {
-  source: lock.repository, commit: lock.commit, dataVersion, activityId: 'act3autochess', generatedAt: new Date().toISOString(),
+  source: lock.repository, commit: lock.commit, dataVersion, activityId: 'act3autochess', activityVersion, generatedAt: new Date().toISOString(),
   cultivation: effects.cultivation,
 };
 const data = {

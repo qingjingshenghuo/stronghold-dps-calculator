@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { cfg, CULTIVATIONS, DIY_LEVELS } from '../state.svelte';
+  import { cfg, CULTIVATIONS, DIY_LEVELS, setManualBonus } from '../state.svelte';
 
   /**
    * 自身练度映射 + 潜能 + 自选干员棋子阶数。写在全局 cfg，计算器与排行共用。
@@ -7,6 +7,10 @@
    */
   let { showDiy = true }: { showDiy?: boolean } = $props();
   const POTS = [0, 1, 2, 3, 4, 5];
+  function updateBonus(stat: 'flatAtk' | 'flatAttackSpeed', field: HTMLInputElement) {
+    const value = setManualBonus(stat, field.valueAsNumber);
+    if (field.value) field.value = String(value);
+  }
 </script>
 
 <div class="training">
@@ -40,6 +44,14 @@
       <small class="hint">只影响精锐阶模组等级（5 阶 1 级 / 6 阶 3 级）</small>
     </div>
   {/if}
+  <div class="row">
+    <span class="k">手动加成</span>
+    <label>攻击力 <input class="num" type="number" min="0" step="1" placeholder="0" aria-label="固定攻击力加成"
+      value={cfg.flatAtk} oninput={(e) => updateBonus('flatAtk', e.currentTarget)} /> 点</label>
+    <label>攻速 <input class="num" type="number" min="0" step="1" placeholder="0" aria-label="固定攻速加成"
+      value={cfg.flatAttackSpeed} oninput={(e) => updateBonus('flatAttackSpeed', e.currentTarget)} /> 点</label>
+    <small class="hint">固定攻击力在百分比加攻后加入。攻速点数与其他攻速加成相加。</small>
+  </div>
 </div>
 
 <style>
@@ -55,6 +67,8 @@
   .seg button:hover { color: var(--ink); background: var(--paper-2); }
   .seg button.on { background: var(--ink); color: var(--paper); }
   .pots button { min-width: 30px; padding: 2px 0; }
+  label { font-size: 13px; color: var(--ink-2); white-space: nowrap; }
+  input { width: 68px; padding: 2px 4px; border: 1px solid var(--ink); background: var(--sheet); color: var(--ink); }
   .hint { flex-basis: 100%; padding-left: 74px; font-size: 12px; color: var(--ink-3); }
   @media (max-width: 700px) { .hint { padding-left: 0; } }
 </style>

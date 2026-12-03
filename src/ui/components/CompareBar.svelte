@@ -43,6 +43,9 @@
                 <b>{row.op.name}</b>
                 <small>{row.input.tier === 'b' ? '精锐' : '普通'}{row.input.tier === 'b' && row.input.uniEquipId ? ` · ${row.op.uniEquips?.find((u) => u.uniEquipId === row.input.uniEquipId)?.typeIcon ?? ''}` : ''} · {row.skill}</small>
                 <small>{row.boss} · {row.mode}{row.input.equips.length ? ` · 装备${row.input.equips.length}` : ''}{row.bonds ? ` · 盟约${row.bonds}` : ''}</small>
+                {#if row.input.flatAtk || row.input.flatAttackSpeed}
+                  <small>手动加成 · 攻击力 +{row.input.flatAtk ?? 0} · 攻速 +{row.input.flatAttackSpeed ?? 0}</small>
+                {/if}
               </span>
               <span class="val">
                 <b class="num">{row.head ? f0(row.head.value) : '—'}</b>

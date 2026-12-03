@@ -222,8 +222,7 @@ export interface BondData {
   chessIds: string[];
   image: string | null;
   /**
-   * 被某个初始策略（band）替换后的效果版本。目前只提取叙拉古：
-   * 「裁度」band_siracusa 用 aceffect_band_65 的 auto_chess_effect_replace 把 bondeffect_siracusa_2 换成 bondeffect_siracusa。
+   * 初始策略对本盟约强化效果的替换，来自当前活动的 auto_chess_effect_replace。
    */
   variants?: BondVariant[];
 }
@@ -258,6 +257,8 @@ export interface ModeData {
 }
 
 export interface BossData {
+  /** 图鉴中普通攻击的伤害类型；无普攻或来源不明时省略。 */
+  normalAttackType?: 'physical' | 'arts';
   /** 敌人身份，沿数据库等级与关卡显式覆盖提取；无法确认时为 null。 */
   levelType: 'NORMAL' | 'ELITE' | 'BOSS' | null;
   bossId: string;
@@ -268,6 +269,8 @@ export interface BossData {
   hpByMode: Record<string, number>;
   /** 基础属性（取自 enemy_database / 关卡覆盖），取不到为 null */
   attributes: {
+    /** 本关卡覆盖后的首领基础攻击力。 */
+    atk?: number;
     def: number;
     magicResistance: number;
     maxHp: number;
@@ -317,6 +320,8 @@ export interface BossMechanicEffect {
 }
 
 export interface GameDataMeta {
+  /** 当前生效的卫戍协议活动表版本。 */
+  activityVersion: string;
   source: string;                  // 仓库
   commit: string;                  // 锁定 commit
   dataVersion: string;             // data_version.txt 中的版本号
@@ -344,13 +349,19 @@ export interface BondSetting {
    */
   devouredAtk?: number;
   /**
-   * 选用的策略版本：取 BondData.variants[].bandId。目前只有叙拉古「裁度」band_siracusa：
-   * 6 人效果换成裁度版（与默认 6 人效果互斥）；3 人效果不变。缺省用默认效果。
+   * 选用的策略取 BondData.variants[].bandId，在强化档替换默认效果。缺省按通常档位结算。
    */
   bandId?: string;
 }
 
-export interface CalcInput {
+interface ManualStatBonuses {
+  /** 手动增加的固定攻击力点数，缺省 0。在百分比加攻之后、最终乘算之前加入本体面板。 */
+  flatAtk?: number;
+  /** 手动增加的攻速点数，缺省 0。与其他攻速点数加算后统一截断。 */
+  flatAttackSpeed?: number;
+}
+
+export interface CalcInput extends ManualStatBonuses {
   charId: string;
   tier: ChessTier;
   skillId: string;
@@ -466,7 +477,7 @@ export type Calculate = (input: CalcInput) => CalcResult;
 // ───────────────────────── C. DPS 排行 ─────────────────────────
 
 /** 排行的公共条件：一套阵容的盟约设置 + Boss。不带装备。 */
-export interface RankInput {
+export interface RankInput extends ManualStatBonuses {
   bonds: BondSetting[];
   bossId: string;
   modeId: string;

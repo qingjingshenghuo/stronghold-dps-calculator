@@ -2083,7 +2083,7 @@
         "key": "equip_destory_gain_coin",
         "blackboard": {
           "nums": {
-            "value": 0,
+            "value": 1,
             "n": 1,
             "delta": 1
           }

@@ -7,7 +7,7 @@ import { bondById, bosses, equips as equipList, modes, operators, opById } from 
  * 对所有干员（不只成员）都有输出相关效果的盟约。界面在「全场盟约」区对任意干员开放设置，
  * 引擎对非成员只应用其中的全场部分。默认在场 0 人 = 未激活，不会凭空加成。
  */
-export const TEAM_BONDS = ['arcaneShip', 'steadShip', 'swiftShip', 'skillfulShip', 'raidShip', 'preciShip', 'suntShip'] as const;
+export const TEAM_BONDS = ['arcaneShip', 'steadShip', 'swiftShip', 'skillfulShip', 'raidShip', 'preciShip', 'suntShip', 'yanShip'] as const;
 
 /** 10 个核心势力盟约（调和干员能享受全部核心盟约） */
 export const CORE_BONDS = ['yanShip', 'sargonShip', 'victoriaShip', 'kjeragShip', 'egirShip', 'siracusaShip', 'kazimierzShip', 'ursusShip', 'iberiaShip', 'lethaniaShip'] as const;
@@ -55,6 +55,8 @@ export const cfg = $state({
   cultivation: 2060,
   /** 自身潜能 0..5，默认满潜。 */
   potential: 5,
+  flatAtk: 0,
+  flatAttackSpeed: 0,
   /** 自选干员按几阶棋子计（5 / 6），只影响精锐阶模组等级。 */
   diyShopLevel: 6,
   /** 终极维式重锤：场上带特殊效果的维式重锤（默认 5 种都在场） */
@@ -96,9 +98,9 @@ export function opShopLevel(op: OperatorData, level = cfg.diyShopLevel) {
   return op.diy && op.diyVariants?.[level] ? level : op.shopLevel;
 }
 
-/** 送进引擎的练度、潜能和自选阶数（排行与计算器共用） */
+/** 排行与计算器共用的练度和手动加成。自选阶数只作用于计算器。 */
 function trainingInput() {
-  return { cultivation: cfg.cultivation, potential: cfg.potential, diyShopLevel: cfg.diyShopLevel };
+  return { cultivation: cfg.cultivation, potential: cfg.potential, flatAtk: cfg.flatAtk, flatAttackSpeed: cfg.flatAttackSpeed };
 }
 
 export function selectOperator(charId: string) {
@@ -206,6 +208,7 @@ export function currentInput(): CalcInput {
     durationSec: cfg.durationSec,
     bossMechanics: bossMechInput(cfg.bossId),
     ...trainingInput(),
+    diyShopLevel: cfg.diyShopLevel,
     ...(cfg.tier === 'b' && op.uniEquips?.length ? { uniEquipId: selectedUniEquip(op) ?? undefined } : {}),
     ...(hasUltimateHammer(cfg.equips) ? { fieldHammers: [...cfg.fieldHammers] } : {}),
   };
@@ -220,7 +223,7 @@ export function rankInput(): RankInput {
     }
     return withDefaults(setting ?? { bondId: b.bondId, stacks: 0, activeChars: 0 });
   });
-  return { bonds, bossId: cfg.bossId, modeId: cfg.modeId, durationSec: cfg.durationSec, bossMechanics: bossMechInput(cfg.bossId), cultivation: cfg.cultivation, potential: cfg.potential };
+  return { bonds, bossId: cfg.bossId, modeId: cfg.modeId, durationSec: cfg.durationSec, bossMechanics: bossMechInput(cfg.bossId), ...trainingInput() };
 }
 
 /** 把一个引擎输入写回当前配置（用于对比栏「载入」与排行「在计算器中打开」） */
@@ -235,6 +238,8 @@ export function applyInput(input: CalcInput) {
   // 快照缺少练度或潜能时，使用精二 60 级、满潜
   cfg.cultivation = input.cultivation ?? 2060;
   cfg.potential = input.potential ?? 5;
+  cfg.flatAtk = integer(input.flatAtk);
+  cfg.flatAttackSpeed = integer(input.flatAttackSpeed);
   cfg.bonds = {};
   autoDefaults.clear();
   cfg.equips = input.equips.slice(0, opTiers(op)[cfg.tier].equipSlotNum);
@@ -266,8 +271,12 @@ function record(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
-function integer(value: unknown, max: number) {
+function integer(value: unknown, max = Number.MAX_SAFE_INTEGER) {
   return typeof value === 'number' && Number.isFinite(value) ? Math.min(max, Math.max(0, Math.floor(value))) : 0;
+}
+
+export function setManualBonus(stat: 'flatAtk' | 'flatAttackSpeed', value: number) {
+  return cfg[stat] = integer(value);
 }
 
 function restoreInput(raw: unknown): CalcInput | undefined {
@@ -308,6 +317,8 @@ function restoreInput(raw: unknown): CalcInput | undefined {
     })) : undefined,
     cultivation: typeof raw.cultivation === 'number' && CULT_VALUES.includes(raw.cultivation) ? raw.cultivation : 2060,
     potential: typeof raw.potential === 'number' && Number.isInteger(raw.potential) && raw.potential >= 0 && raw.potential <= 5 ? raw.potential : 5,
+    flatAtk: integer(raw.flatAtk),
+    flatAttackSpeed: integer(raw.flatAttackSpeed),
     diyShopLevel,
     ...(raw.fieldHammers !== undefined ? { fieldHammers: validHammers(raw.fieldHammers) } : {}),
     ...(tier === 'b' && op.uniEquips?.length ? { uniEquipId: op.uniEquips.find(u => u.uniEquipId === raw.uniEquipId)?.uniEquipId ?? tiers.b.uniEquipId ?? undefined } : {}),

@@ -176,6 +176,9 @@
         <ol class="deriv">
           {#each phase.stats.derivation.atk as s}<li><span>{s.label}</span><span class="num">{fmtStep(s)}</span></li>{/each}
           <li class="total"><span>面板攻击力</span><span class="num">{f0(phase.stats.atk)}</span></li>
+          {#each phase.stats.derivation.attackSpeed.filter(s => s.source === 'input:flatAttackSpeed') as s}
+            <li><span>{s.label}</span><span class="num">{fmtStep(s)}</span></li>
+          {/each}
           <li class="total"><span>攻速 {f0(phase.stats.attackSpeed)} → 攻击间隔</span><span class="num">{f2(phase.stats.attackInterval)}s</span></li>
         </ol>
       </li>

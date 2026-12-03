@@ -48,9 +48,11 @@ describe('全干员无装备排行', { timeout: 30_000 }, () => {
     const hidden = (bosses as BossData[]).find(boss => boss.bossId === 'boss_9')!;
     const shield = hidden.mechanics!.find(mechanic => mechanic.effect?.damageTakenScale === .2)!;
     const bossMechanics = { [shield.id]: false };
-    const rows = rankAll({ ...common, bonds: [], bossId: hidden.bossId, bossMechanics });
+    const bonus = { flatAtk: 80, flatAttackSpeed: 16 };
+    const rows = rankAll({ ...common, ...bonus, bonds: [], bossId: hidden.bossId, bossMechanics });
     expect(rows.every(row => row.input.bossMechanics?.[shield.id] === false)).toBe(true);
     const row = rows.find(row => row.charId === 'char_129_bluep')!;
+    expect(row.input).toMatchObject(bonus);
     expect(row.result).toEqual(calculate(row.input));
     expect(row.result.normal.dps).toBeCloseTo(calculate({ ...row.input, bossMechanics: {} }).normal.dps * 5);
     for (const op of operators.filter(op => 'diy' in op && op.diy)) {

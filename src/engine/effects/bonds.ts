@@ -9,12 +9,12 @@ export function stacked(n: Record<string, number>, name: string, stacks: number)
     (n[`${name}_base`] ?? n[`base_${name}`] ?? 0) + (n[`${name}_per_stack`] ?? 0) * stacks);
 }
 export const bondCoverage: Record<string, Coverage> = {
-  yanShip: { status: '已建模', reason: '攻击百分比；强化随机元素损伤不计入扣血 DPS，忽略并注明' },
+  yanShip: { status: '已建模', reason: '攻击百分比及全场元素爆发冷却加速；随机附加的元素损伤忽略并注明' },
   sargonShip: { status: '已建模', reason: '成员从开场全程按攻速上限计，首次开技后计入自身一块常驻流沙的周期法伤和技能期额外法伤' },
   victoriaShip: { status: '已建模', reason: '带装备时增伤（与谢拉格分区相乘）；强化按普通/进阶装备数量进百分比加攻区；赠送装备不计' },
-  kjeragShip: { status: '已建模', reason: '默认敌人始终寒冷或冻结，增伤取额外增伤并随层数提升；强化雪山巨人忽略' },
+  kjeragShip: { status: '已建模', reason: '默认敌人始终寒冷或冻结，增伤取额外增伤并随层数提升；默认六人寒风沿用寒冷假设，耶拉策略的雪山巨人忽略' },
   egirShip: { status: '部分', reason: '吞噬基础攻击力由输入给定；生命/复活不计' },
-  siracusaShip: { status: '已建模', reason: '部署限时攻速按真实时限；默认强化按敌人始终有2种以上异常状态每秒真伤计入成员；裁度按概率限时真伤' },
+  siracusaShip: { status: '已建模', reason: '部署限时攻速按真实时限；默认强化按概率计限时隐匿真伤；裁度按目标有两种异常状态计每秒真伤' },
   kazimierzShip: { status: '已建模', reason: '成员从开场按部署加攻上限计；强化后部署及每次开技后30秒内每次本体攻击附带一次真伤；被击倒召唤忽略' },
   ursusShip: { status: '已建模', reason: '只计攻击百分比；临时层数与强化阻挡法伤忽略并注明' },
   iberiaShip: { status: '已建模', reason: '持续法伤直接按叠满10层、每秒按当前攻击力结算；强化×2，弹射忽略' },
@@ -61,8 +61,7 @@ export function applyBonds(e: BattleEffects, data: BondData[], settings: BondSet
     const member = ids.has(b.bondId) || harmony && core.has(b.bondId);
     const power = b.powerCount !== null && s.activeChars >= b.powerCount;
     const source = `bond:${b.bondId}`;
-    const variant = ids.has('siracusaShip') && b.bondId === 'siracusaShip'
-      ? b.variants?.find(v => v.bandId === s.bandId) : undefined;
+    const variant = power ? b.variants?.find(v => v.bandId === s.bandId) : undefined;
     const n = (variant?.buffs ?? b.buffs)[0]?.blackboard.nums ?? {};
     const val = (key: string) => stacked(n, key, s.stacks);
     const stat = (stat: 'atk' | 'attackSpeed', value: number) => e.stats.push({ stat, bucket: stat === 'atk' ? 'pct' : 'direct', value, source });
@@ -75,6 +74,11 @@ export function applyBonds(e: BattleEffects, data: BondData[], settings: BondSet
     };
     const inc = (scale: number) => e.modifiers.push({ group: `盟约增伤（${b.name}）`, kind: 'increase', value: scale - 1, source });
     // 全场效果先于成员专属效果结算。
+    if (b.bondId === 'yanShip' && power) {
+      const enemy = b.buffs.find(buff => buff.blackboard.strs?.key === 'act3autochess_bond_eff_yan[enemy]')!;
+      e.elementRecoverySpeed = stacked(enemy.blackboard.nums, 'ep_break_recover_speed', s.stacks);
+      record(e, source, '全场敌人元素爆发冷却恢复速度加成', e.elementRecoverySpeed);
+    }
     if (b.bondId === 'arcaneShip' && power) {
       const enemy = b.buffs[1].blackboard.nums;
       const max = -Math.max(enemy.magic_res_max_min, enemy.magic_res_max_base + enemy.magic_res_max_per_stack * s.stacks);
@@ -141,7 +145,11 @@ export function applyBonds(e: BattleEffects, data: BondData[], settings: BondSet
         const scale = n.base_ex_damage_scale + n.ex_damage_scale_per_stack * s.stacks;
         inc(scale);
         assume(`谢拉格：默认敌人始终处于寒冷或冻结，伤害倍率取 ${n.base_ex_damage_scale} + ${n.ex_damage_scale_per_stack}×层数`, scale, '默认敌人始终处于寒冷或冻结');
-        if (power) assume('六人谢拉格：雪山巨人伤害忽略', 0, '雪人伤害忽略');
+        if (variant) assume('耶拉策略：不眠雪山的独立伤害忽略', 0, '雪人伤害忽略');
+        else if (power) {
+          record(e, source, '寒风触发间隔（秒）', n['bond_eff_kjerag[storm].interval']);
+          record(e, source, '每阵寒风施加寒冷的时长（秒）', n['bond_eff_kjerag[storm].base_time'] + n['bond_eff_kjerag[storm].time_per_stack'] * s.stacks);
+        }
         break;
       }
       case 'egirShip': {
@@ -157,16 +165,16 @@ export function applyBonds(e: BattleEffects, data: BondData[], settings: BondSet
       case 'siracusaShip': {
         const duration = val('duration');
         e.timedStats.push({ until: duration, modifier: { stat: 'attackSpeed', bucket: 'direct', value: val('attack_speed'), source } });
-        if (variant && s.activeChars >= n.power_bond_char_cnt) {
+        if (power && !variant) {
           const until = duration + n.end_duration;
           e.judgment = { until, probability: n.prob, damage: val('damage') };
-          record(e, source, '裁度真伤只在部署后窗口内生效（秒）', until);
-          e.caveats.push(`裁度真伤只在部署后 ${until} 秒内由干员对敌攻击触发。`);
-        } else if (power && !variant) {
+          record(e, source, '隐匿追加真伤只在部署后窗口内生效（秒）', until);
+          e.caveats.push(`叙拉古隐匿追加真伤只在部署后 ${until} 秒内由干员对敌攻击触发。`);
+        } else if (variant) {
           // 模型假设：敌人始终处于 2 种以上异常状态，“每秒…造成一次真实伤害”从部署起每秒结算，计入每名叙拉古成员。
           const damage = n.damage_value_base + n.damage_value_per_stack * s.stacks;
-          e.periodic.push({ type: 'true', damage, interval: 1, source: `${source}:abnormal`, label: '六人叙拉古异常状态每秒真伤' });
-          assume(`六人叙拉古：默认敌人始终处于 2 种以上异常状态，每秒 ${damage} 点真实伤害计入本成员`, damage, '默认敌人始终处于 2 种以上异常状态');
+          e.periodic.push({ type: 'true', damage, interval: 1, source: `${source}:abnormal`, label: '裁度异常状态每秒真伤' });
+          assume(`裁度：默认敌人始终处于 2 种以上异常状态，每秒 ${damage} 点真实伤害计入本成员`, damage, '默认敌人始终处于 2 种以上异常状态');
         }
         break;
       }
@@ -235,7 +243,7 @@ export function applyBonds(e: BattleEffects, data: BondData[], settings: BondSet
       case 'arcaneShip': e.extraHits.push({ type: 'arts', scale: val('atk'), hits: 1, source }); record(e, source, '逐次伤害附加法伤倍率', val('atk')); note('按盟约描述及PRTS，本体独立伤害各触发一次奥术，逐击行为尚无模式内实测'); break;
     }
     for (const buff of b.buffs) for (const key of Object.keys(buff.blackboard.nums)) {
-      if (/^(?:hp_|max_hp|base_max_hp|heal_|ep_heal|damage_res|base_def|def_per_stack|respawn_time)|move_speed|ep_break_recover_speed|\.slow_(?:base|per_stack|max)$|unmovable_duration/.test(key)) e.ignoredKeys.push(`${source}:${key}`);
+      if (/^(?:hp_|max_hp|base_max_hp|heal_|ep_heal|damage_res|base_def|def_per_stack|respawn_time)|move_speed|\.slow_(?:base|per_stack|max)$|unmovable_duration/.test(key)) e.ignoredKeys.push(`${source}:${key}`);
     }
   }
 }

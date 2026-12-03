@@ -16,7 +16,6 @@ const hand: Record<string, Expected> = {
   vigil: a => [[0], [0], [m(a * 1.5), 3]],
   cathy: a => [[p(a * 1.11)], [0]],
   halo: a => [[m(a * 1.1)], [m(a * 1.25)]],
-  ju: a => [[p(a * 1.15)], [p(a * 1.15 * 1.75)]],
   utage: a => [[0], [m(a * 1.8)]],
   branch: a => [[p(a)], [p(a * 2.2)]],
 };

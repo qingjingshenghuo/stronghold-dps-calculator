@@ -1,9 +1,10 @@
 {
   "source": "Kengxxiao/ArknightsGameData",
-  "commit": "7e560050b03c34661db1d322d008733072352b2a",
-  "dataVersion": "79.4.0",
+  "commit": "9a71210244df6a1db918b9637a43418c4727a5fd",
+  "dataVersion": "80.0.0",
   "activityId": "act3autochess",
-  "generatedAt": "2026-11-18T12:21:34.432Z",
+  "activityVersion": "V3_1_1",
+  "generatedAt": "2026-12-03T10:07:51.735Z",
   "cultivation": {
     "1": {
       "atk": 1,

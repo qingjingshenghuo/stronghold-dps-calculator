@@ -49,8 +49,6 @@ const checked: [string, string, number, number][] = [
   ["char_4162_cathy", "skchr_cathy_2", 1368.00000, 1638.60759],
   ["char_135_halo", "skchr_halo_1", 33458.71637, 43909.08953],
   ["char_135_halo", "skchr_halo_2", 34654.50128, 47559.80900],
-  ["char_4221_ju", "skchr_ju_1", 2935.27174, 9383.06962],
-  ["char_4221_ju", "skchr_ju_2", 8657.78261, 33994.79826],
   ["char_337_utage", "skchr_utage_1", 2803.12500, 3443.01449],
   ["char_337_utage", "skchr_utage_2", 15828.27945, 22303.61043],
   ["char_4207_branch", "skchr_branch_1", 3584.59239, 4457.63449],

@@ -47,7 +47,7 @@ export async function writeReport(): Promise<void> {
   const lines = [
     '# 数据提取报告', '',
     `来源：[${meta.source}](https://github.com/${meta.source}/tree/${meta.commit}/zh_CN/gamedata)`, '',
-    `锁定 commit：\`${meta.commit}\`；数据版本：\`${meta.dataVersion}\`；活动：\`${meta.activityId}/V3_1\`。`, '',
+    `锁定 commit：\`${meta.commit}\`；数据版本：\`${meta.dataVersion}\`；活动：\`${meta.activityId}/${meta.activityVersion}\`。`, '',
     `运行 \`npm run data\` 提取数据，运行 \`npm run assets\` 获取素材。`, '',
     '## 数据数量', '', '| 数据 | 数量 |', '|---|---:|',
   ];

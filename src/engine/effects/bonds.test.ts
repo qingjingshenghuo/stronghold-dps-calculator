@@ -4,6 +4,7 @@ import operatorsJson from '../../data/generated/operators.json';
 import equipsJson from '../../data/generated/equips.json';
 import type { BondData, OperatorData, EquipData } from '../types.ts';
 import { applyBonds, stacked } from './bonds.ts';
+import { elementCooldown } from './elemental.ts';
 import { battleEffects } from './common.ts';
 import { applyGarrisons } from './garrisons.ts';
 import { stats } from '../stats.ts';
@@ -35,18 +36,18 @@ describe('盟约与卫戍特质手算', () => {
   });
   it('卡西米尔与萨尔贡到6人开启各自的附伤，流沙两种伤害各取自身上限', () => {
     expect(run('kazimierzShip', 10, 5).kazimierz).toBeUndefined();
-    // 10层时攻击上限为50%+10×1%=60%；附伤倍率65%，只在部署后与每次开技后30秒窗口内。
+    // 10层时攻击上限为50%+10×1%=60%；附伤倍率55%，只在部署后与每次开技后30秒窗口内。
     const kazimierz = run('kazimierzShip', 10, 6);
     expect(stats({ atk: 100, attackSpeed: 100, baseAttackTime: 1 }, kazimierz.stats).atk).toBe(160);
-    expect(kazimierz.kazimierz).toEqual({ scale: .65, duration: 30 });
+    expect(kazimierz.kazimierz).toEqual({ scale: .55, duration: 30 });
     expect(run('sargonShip', 10, 5).quicksand).toBeUndefined();
-    // 10层为5000+25×10=5250和800+4×10=840。4000层时只有前者达到100000上限。
-    expect(run('sargonShip', 10, 6).quicksand).toEqual({ interval: 5, firstDelay: 5, damage: 5250, skillDamage: 840 });
-    expect(run('sargonShip', 4000, 6).quicksand).toMatchObject({ damage: 100000, skillDamage: 16800 });
+    // 10层为5000+25×10=5250和1200+8×10=1280。4000层时只有前者达到100000上限。
+    expect(run('sargonShip', 10, 6).quicksand).toEqual({ interval: 5, firstDelay: 5, damage: 5250, skillDamage: 1280 });
+    expect(run('sargonShip', 4000, 6).quicksand).toMatchObject({ damage: 100000, skillDamage: 33200 });
     expect(run('sargonShip', 25000, 6).quicksand?.skillDamage).toBe(100000);
   });
   it.each([
-    // 0层突袭再部署加攻25%。卡西米尔部署加攻上限50%，6人每次本体攻击另加65%真伤。
+    // 0层突袭再部署加攻25%。卡西米尔部署加攻上限50%，6人每次本体攻击另加55%真伤。
     ['raidShip', 2, .25, /全程.*再部署条件.*25%/],
     ['kazimierzShip', 3, .5, /开场.*上限.*全程.*50%/],
     ['kazimierzShip', 6, 0, /被击倒.*忽略/],
@@ -108,10 +109,23 @@ describe('盟约与卫戍特质手算', () => {
     expect(run('arcaneShip',10,2).resReductionFixed).toBe(0);
     expect(run('arcaneShip',1500,3).resReductionFixed).toBe(100);
   });
-  it('无关干员不因炎强化进入近似，经济静默', () => {
+  it('六人炎提高全场元素爆发恢复速度，非成员也受益', () => {
     const o = op('egirShip'); const e = battleEffects();
     applyBonds(e,bonds,[{bondId:'yanShip',stacks:10,activeChars:6},{bondId:'visiShip',stacks:100,activeChars:6}],o,o.tiers.a,[]);
     expect(e.notes).toEqual([]); expect(e.stats).toEqual([]);
+    // 10层时恢复速度提高 80% + 1.5%×10；同种元素的局部加成与全场速度相加。
+    expect(e.elementRecoverySpeed).toBeCloseTo(.95);
+    expect(elementCooldown(10, e)).toBeCloseTo(10 / 1.95);
+    expect(elementCooldown(8, e, .05)).toBeCloseTo(4);
+    expect(run('yanShip', 2000, 6).elementRecoverySpeed).toBe(30);
+    expect(run('yanShip', 10, 5).elementRecoverySpeed).toBeUndefined();
+    // 塔露拉不是炎成员，积累速度不变；两次灼燃爆发间隔的差值仅来自锁条。
+    const burstPeriod = (activeChars: number) => {
+      const result = calculate({ charId: 'char_4247_oxi', skillId: 'skchr_oxi_1', tier: 'b', bossId: 'boss_1',
+        modeId: 'mode_single_10', equips: [], bonds: [{ bondId: 'yanShip', stacks: 10, activeChars }] });
+      return 1 / result.normal.components.find(hit => hit.source === 'elemental:burning')!.hitsPerSec;
+    };
+    expect(burstPeriod(5) - burstPeriod(6)).toBeCloseTo(10 - 10 / 1.95, 8);
   });
   it('普通装备不授予盟约，协防按成员和阶级最终增伤', () => {
     const o = op('egirShip'); const e = battleEffects();

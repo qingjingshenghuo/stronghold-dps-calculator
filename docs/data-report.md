@@ -1,8 +1,8 @@
 # 数据提取报告
 
-来源：[Kengxxiao/ArknightsGameData](https://github.com/Kengxxiao/ArknightsGameData/tree/7e560050b03c34661db1d322d008733072352b2a/zh_CN/gamedata)
+来源：[Kengxxiao/ArknightsGameData](https://github.com/Kengxxiao/ArknightsGameData/tree/9a71210244df6a1db918b9637a43418c4727a5fd/zh_CN/gamedata)
 
-锁定 commit：`7e560050b03c34661db1d322d008733072352b2a`；数据版本：`79.4.0`；活动：`act3autochess/V3_1`。
+锁定 commit：`9a71210244df6a1db918b9637a43418c4727a5fd`；数据版本：`80.0.0`；活动：`act3autochess/V3_1_1`。
 
 运行 `npm run data` 提取数据，运行 `npm run assets` 获取素材。
 
@@ -10,11 +10,11 @@
 
 | 数据 | 数量 |
 |---|---:|
-| operators | 147 |
-| garrisons | 329 |
+| operators | 148 |
+| garrisons | 339 |
 | tokens | 34 |
-| ranges | 46 |
-| skills | 402 |
+| ranges | 45 |
+| skills | 404 |
 | bonds | 26 |
 | equips | 116 |
 | bosses | 16 |
@@ -28,7 +28,7 @@ DIY/空槽共 12 个，包括 `chess_char_5_diy1_a`、`chess_char_5_diy2_a`、`c
 
 ## 精锐模组自选
 
-从 uniequip_table.charEquip 按模板和游戏顺序读取，排除 INITIAL。共 209 个选项，142 名干员有模组，其中 55 名有多个。ISW-A 与 RA-A 共 12 个，仅使用干员和召唤物的属性黑板。
+从 uniequip_table.charEquip 按模板和游戏顺序读取，排除 INITIAL。共 212 个选项，143 名干员有模组，其中 57 名有多个。ISW-A 与 RA-A 共 12 个，仅使用干员和召唤物的属性黑板。
 
 先取当前费用阶的精锐状态，再取 uniEquipVariants[模组 ID]。属性按键覆盖为绝对值，特性与天赋槽按字段覆盖（blackboard 整体替换，null 删除）。同一补丁的天赋槽全部合并后再移除空槽。potentialSteps 存在时整表替换，再按所选潜能执行。缺省字段继承本费用阶的默认模组。召唤物使用相同规则。普通阶没有模组覆盖。
 
@@ -112,8 +112,8 @@ DIY/空槽共 12 个，包括 `chess_char_5_diy1_a`、`chess_char_5_diy2_a`、`c
 
 | 类别 | 有图 / 总数 | 缺失 |
 |---|---:|---:|
-| 干员头像 | 147 / 147 | 0 |
-| 干员立绘 | 146 / 147 | 1 |
+| 干员头像 | 148 / 148 | 0 |
+| 干员立绘 | 147 / 148 | 1 |
 | Boss | 16 / 16 | 0 |
 | 盟约 | 26 / 26 | 0 |
 | 装备 | 116 / 116 | 0 |
@@ -165,7 +165,7 @@ DIY/空槽共 12 个，包括 `chess_char_5_diy1_a`、`chess_char_5_diy2_a`、`c
 
 ### bonds
 
-`ab_buff_duration_base`、`ab_buff_duration_max`、`ab_buff_duration_per_stack`、`abnormal_buff_count_limit`、`act3autochess_bond_eff_iberia[enemy][speed].max_stack_cnt`、`act3autochess_bond_eff_iberia[enemy][speed].move_speed`、`act3autochess_bond_eff_iberia[enemy][speed].speed_duration`、`act3autochess_bond_eff_lethania[enemy].atk_base`、`act3autochess_bond_eff_lethania[enemy].atk_per_stack`、`act3autochess_bond_eff_lethania[enemy].big_prob_base`、`act3autochess_bond_eff_lethania[enemy].big_prob_max`、`act3autochess_bond_eff_lethania[enemy].big_prob_per_stack`、`act3autochess_bond_eff_lethania[enemy].power_bond_char_cnt`、`act3autochess_bond_eff_lethania[enemy].summon_cnt_max_1`、`act3autochess_bond_eff_lethania[enemy].summon_cnt_max_2`、`act3autochess_bond_eff_lethania[enemy].summon_prob_base`、`act3autochess_bond_eff_lethania[enemy].summon_prob_max`、`act3autochess_bond_eff_lethania[enemy].summon_prob_per_stack`、`act3autochess_bond_eff_sargon_power[tile_buff][mag_damage].first_trigger_interval`、`act3autochess_bond_eff_sargon_power[tile_buff][mag_damage].interval`、`act3autochess_bond_eff_sargon_power[tile_buff][mag_damage].magic_damage_base`、`act3autochess_bond_eff_sargon_power[tile_buff][mag_damage].magic_damage_max`、`act3autochess_bond_eff_sargon_power[tile_buff][mag_damage].magic_damage_per_stack`、`act3autochess_bond_eff_sargon_power[tile_buff][mag_damage].unmovable_duration`、`act3autochess_bond_eff_sargon_power[tile_buff][mag_damage_2].magic_damage_base`、`act3autochess_bond_eff_sargon_power[tile_buff][mag_damage_2].magic_damage_max`、`act3autochess_bond_eff_sargon_power[tile_buff][mag_damage_2].magic_damage_per_stack`、`act3autochess_bond_eff_sargon_power[tile_buff][slow].slow_base`、`act3autochess_bond_eff_sargon_power[tile_buff][slow].slow_max`、`act3autochess_bond_eff_sargon_power[tile_buff][slow].slow_per_stack`、`atk`、`atk_base`、`atk_golden_equip`、`atk_normal_equip`、`atk_per_stack`、`atk_scale`、`atk_scale_base`、`atk_scale_per_stack`、`atk_when_born`、`attack_speed_per_stack`、`base_atk`、`base_attack_speed`、`base_damage`、`base_damage_scale`、`base_damage_value`、`base_def`、`base_duration`、`base_ex_damage_scale`、`base_max_atk_when_born`、`base_max_hp`、`base_prob`、`base_time`、`baseprob`、`big_prob_base`、`big_prob_max`、`big_prob_per_stack`、`bleed_duration`、`bond`、`bond_add_type`、`bond_id`、`bond_type`、`cd_duration`、`count`、`damage_one_minus_base`、`damage_one_minus_max`、`damage_one_minus_per_stack`、`damage_per_stack`、`damage_res_base`、`damage_res_per_stack`、`damage_resistance`、`damage_scale`、`damage_scale_extra`、`damage_scale_normal`、`damage_scale_per_stack`、`damage_value`、`damage_value_base`、`damage_value_per_stack`、`def_per_stack`、`discount`、`dot_atk_scale_base`、`dot_atk_scale_per_stack`、`dot_duration`、`duration_per_stack`、`end_duration`、`ep_break_recover_speed_base`、`ep_break_recover_speed_max`、`ep_break_recover_speed_per_stack`、`ep_heal_base`、`ep_heal_per_stack`、`event`、`ex_atk_scale_base`、`ex_atk_scale_max`、`ex_atk_scale_per_stack`、`ex_bond_char_cnt`、`ex_char_cnt`、`ex_damage_duration`、`ex_damage_scale_per_stack`、`fear`、`heal_base`、`heal_per_stack`、`hp_base`、`hp_per_stack`、`key`、`layer`、`layer_list`、`magic_res_add`、`magic_res_max_base`、`magic_res_max_min`、`magic_res_max_per_stack`、`max_atk_when_born_per_stack`、`max_buff_stack_cnt`、`max_free_respawn_cnt`、`max_hp`、`max_hp_per_stack`、`more_layer`、`no_attack_duration`、`normal_sp`、`pool`、`power_atk`、`power_attack_speed`、`power_bond_char_cnt`、`power_bond_stack_cnt`、`power_char_cnt`、`power_def_penetrate`、`power_magic_resist_penetrate`、`power_sp`、`prob`、`prob_base`、`prob_per_stack`、`probk`、`range_radius`、`respawn_time`、`sp`、`sp_ratio`、`summon_cnt_max_1`、`summon_cnt_max_2`、`summon_prob_base`、`summon_prob_max`、`summon_prob_per_stack`、`temp_bond_stack_cnt`、`temp_bond_stack_cnt[power]`、`time_per_stack`、`weak[limit]`
+`ab_buff_duration_base`、`ab_buff_duration_max`、`ab_buff_duration_per_stack`、`abnormal_buff_count_limit`、`act3autochess_bond_eff_iberia[enemy][speed].max_stack_cnt`、`act3autochess_bond_eff_iberia[enemy][speed].move_speed`、`act3autochess_bond_eff_iberia[enemy][speed].speed_duration`、`act3autochess_bond_eff_lethania[enemy].atk_base`、`act3autochess_bond_eff_lethania[enemy].atk_per_stack`、`act3autochess_bond_eff_lethania[enemy].big_prob_base`、`act3autochess_bond_eff_lethania[enemy].big_prob_max`、`act3autochess_bond_eff_lethania[enemy].big_prob_per_stack`、`act3autochess_bond_eff_lethania[enemy].power_bond_char_cnt`、`act3autochess_bond_eff_lethania[enemy].summon_cnt_max_1`、`act3autochess_bond_eff_lethania[enemy].summon_cnt_max_2`、`act3autochess_bond_eff_lethania[enemy].summon_prob_base`、`act3autochess_bond_eff_lethania[enemy].summon_prob_max`、`act3autochess_bond_eff_lethania[enemy].summon_prob_per_stack`、`act3autochess_bond_eff_sargon_power[tile_buff][mag_damage].first_trigger_interval`、`act3autochess_bond_eff_sargon_power[tile_buff][mag_damage].interval`、`act3autochess_bond_eff_sargon_power[tile_buff][mag_damage].magic_damage_base`、`act3autochess_bond_eff_sargon_power[tile_buff][mag_damage].magic_damage_max`、`act3autochess_bond_eff_sargon_power[tile_buff][mag_damage].magic_damage_per_stack`、`act3autochess_bond_eff_sargon_power[tile_buff][mag_damage].unmovable_duration`、`act3autochess_bond_eff_sargon_power[tile_buff][mag_damage_2].magic_damage_base`、`act3autochess_bond_eff_sargon_power[tile_buff][mag_damage_2].magic_damage_max`、`act3autochess_bond_eff_sargon_power[tile_buff][mag_damage_2].magic_damage_per_stack`、`act3autochess_bond_eff_sargon_power[tile_buff][slow].slow_base`、`act3autochess_bond_eff_sargon_power[tile_buff][slow].slow_max`、`act3autochess_bond_eff_sargon_power[tile_buff][slow].slow_per_stack`、`atk`、`atk_base`、`atk_golden_equip`、`atk_normal_equip`、`atk_per_stack`、`atk_scale`、`atk_scale_base`、`atk_scale_per_stack`、`atk_when_born`、`attack_speed_per_stack`、`base_atk`、`base_attack_speed`、`base_damage`、`base_damage_scale`、`base_damage_value`、`base_def`、`base_duration`、`base_ex_damage_scale`、`base_max_atk_when_born`、`base_max_hp`、`base_prob`、`base_time`、`baseprob`、`big_prob_base`、`big_prob_max`、`big_prob_per_stack`、`bleed_duration`、`bond`、`bond_add_type`、`bond_eff_kjerag[storm].base_time`、`bond_eff_kjerag[storm].interval`、`bond_eff_kjerag[storm].time_per_stack`、`bond_id`、`bond_type`、`cd_duration`、`count`、`damage_one_minus_base`、`damage_one_minus_max`、`damage_one_minus_per_stack`、`damage_per_stack`、`damage_res_base`、`damage_res_per_stack`、`damage_resistance`、`damage_scale`、`damage_scale_extra`、`damage_scale_normal`、`damage_scale_per_stack`、`damage_value`、`damage_value_base`、`damage_value_per_stack`、`def_per_stack`、`discount`、`dot_atk_scale_base`、`dot_atk_scale_per_stack`、`dot_duration`、`duration_per_stack`、`end_duration`、`ep_break_recover_speed_base`、`ep_break_recover_speed_max`、`ep_break_recover_speed_per_stack`、`ep_heal_base`、`ep_heal_per_stack`、`event`、`ex_atk_scale_base`、`ex_atk_scale_max`、`ex_atk_scale_per_stack`、`ex_bond_char_cnt`、`ex_char_cnt`、`ex_damage_duration`、`ex_damage_scale_per_stack`、`fear`、`heal_base`、`heal_per_stack`、`hp_base`、`hp_per_stack`、`key`、`layer`、`layer_list`、`magic_res_add`、`magic_res_max_base`、`magic_res_max_min`、`magic_res_max_per_stack`、`max_atk_when_born_per_stack`、`max_buff_stack_cnt`、`max_free_respawn_cnt`、`max_hp`、`max_hp_per_stack`、`more_layer`、`no_attack_duration`、`normal_sp`、`pool`、`power_atk`、`power_attack_speed`、`power_bond_char_cnt`、`power_bond_stack_cnt`、`power_char_cnt`、`power_def_penetrate`、`power_magic_resist_penetrate`、`power_sp`、`prob`、`prob_base`、`prob_per_stack`、`probk`、`range_radius`、`respawn_time`、`sp`、`sp_ratio`、`summon_cnt_max_1`、`summon_cnt_max_2`、`summon_prob_base`、`summon_prob_max`、`summon_prob_per_stack`、`temp_bond_stack_cnt`、`temp_bond_stack_cnt[power]`、`time_per_stack`、`weak[limit]`
 
 ### equips
 

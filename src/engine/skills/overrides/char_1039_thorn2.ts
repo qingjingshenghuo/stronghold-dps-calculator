@@ -14,9 +14,12 @@ export const thorn2Override: SkillOverride = (context, generic) => {
   const clock = new ShredClock(e);
   const bb = level.blackboard.nums;
   const talent = tier.talents[0]!.blackboard.nums;
+  const vision = tier.talents[1]!.blackboard.nums;
+  const throwScale = tier.trait?.blackboard.nums.atk_up ?? 1;
+  const position = throwScale === 1 ? '' : `默认棘刺自身位于特殊炼金单元九格外，脚下没有连续 ${vision.cnt} 格直路，视界提供 ${vision.attack_speed_ally} 点攻速。`;
   const s1 = skill.skillId.endsWith('_1'), s3 = skill.skillId.endsWith('_3');
   const modifiers = [{ stat: 'atk' as const, bucket: 'pct' as const, value: talent.atk!, source: 'talent:thorn2:1' },
-    { stat: 'attackSpeed' as const, bucket: 'direct' as const, value: tier.talents[1]!.blackboard.nums.attack_speed_ally!, source: 'talent:thorn2:2' }];
+    { stat: 'attackSpeed' as const, bucket: 'direct' as const, value: vision.attack_speed_ally!, source: 'talent:thorn2:2' }];
   const lifetime = bb.projectile_delay_time! + talent.projectile_extend!;
   const unitRate = tier.talents.find(t => t.blackboard.nums.sp_recovery_per_sec !== undefined)?.blackboard.nums.sp_recovery_per_sec ?? 0;
   const at = (ages: number[]) => {
@@ -26,12 +29,14 @@ export const thorn2Override: SkillOverride = (context, generic) => {
     const resReduction = s3 && ages.length ? -(bb.magic_resistance! + oldest * bb.magic_resistance_per_interval!) : 0;
     const p = phase(context, { ...e, defReductionFixed: e.defReductionFixed + Math.max(0, (boss.attributes?.def ?? 0) - e.defReductionFixed) * defReduction },
       { ownerActions: 1, type: 'physical', modifiers, resReductionPct: resReduction, damageEvents:clock.count });
+    if (position) p.components[0]!.derivation.unshift({ label: position, op: 'info', value: vision.attack_speed_ally!, source: 'talent:thorn2:2' });
     if (!s1) for (const count of stacks) {
-      // 持续伤害不属于普攻事件，不重复触发逐击装备、也不继承普攻倍率。
-      const dot = phase(context, { ...e, extraHits: [], attackScale: 1 }, { active: true, type: 'arts', modifiers,
-        fixedInterval: 1, scale: bb.atk_scale! + (s3 ? count * bb.atk_scale_per_interval! : 0), resReductionPct: resReduction, damageEvents:clock.count });
-      dot.components[0]!.label = s3 ? '炼金区域' : '炼金单元';
-      p.components.push(...dot.components);
+      // PRTS 引星棘刺模组备注：投掷时修改弹道缓存攻击力。无来源法伤不触发本体的逐击判定。
+      const dot = phase(context, { ...e, extraHits: [], attackScale: 1, atkProc: undefined, weakness: undefined }, { active: true, type: 'arts', modifiers,
+        fixedInterval: 1, scale: throwScale * (bb.atk_scale! + (s3 ? count * bb.atk_scale_per_interval! : 0)), resReductionPct: resReduction, damageEvents:clock.count }).components[0]!;
+      dot.label = s3 ? '炼金区域' : '炼金单元';
+      if (throwScale !== 1) dot.derivation.unshift({ label: '“边界感”投掷时缓存攻击力倍率（已计入下列伤害）', value: throwScale, op: 'mul', source: `module:${tier.uniEquipId}` });
+      p.components.push(dot);
     }
     p.dps = p.components.reduce((sum, c) => sum + c.dps, 0);
     return p;
@@ -51,8 +56,9 @@ export const thorn2Override: SkillOverride = (context, generic) => {
   model.burst = false;
   model.passive = false;
   model.notes.push('近似：假设阻挡队友位于攻击范围内，心相延长炼金单元生效；S3投掷区域覆盖Boss，仅计一个区域，未凭目标数倍乘伤害。',
-    '近似：瞬发投掷忽略动画技力锁定；单元存在期间继续普攻和回复技力，模组+0.1/秒只在至少一个单元存在时生效。',
-    '近似：地图缺少连续6格道路信息，视界只取基础+5攻速；S3每秒成长按投掷后第1秒起增加。');
+    '近似：瞬发投掷忽略动画技力锁定，单元存在期间继续普攻和回复技力。' + (unitRate ? `场上存在单元时模组每秒额外回复 ${unitRate} 技力。` : ''),
+    '近似：' + (position || `视界按自身脚下没有连续 ${vision.cnt} 格直路计算。`) + 'S3每秒成长按投掷后第1秒起增加。');
+  if (position) model.assumptions = [...model.assumptions ?? [], `【边界感】${position}特殊单元可作为 S3 区域顶点，一次施放按一个区域计算。`];
   if (e.timedStats.length || e.skillStats.length) model.notes.push('近似：炼金单元按部署时外部属性缓存，技能限定属性只作用于投掷快照；未重建限时属性到期。');
   model.caveats.push('炼金师普攻为物理；S1只治疗/加防不额外扣血；S2落点取Boss地块，扩圈快于移动，静止Boss持续在圈内。休整盟约由输入层数给定。');
   const cost = Math.max(e.spCostMin, level.spCost * e.spCostScale);

@@ -1,3 +1,4 @@
+import { activityVersion } from '../fetch-gamedata.ts';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { isDeepStrictEqual } from 'node:util';
@@ -238,14 +239,14 @@ const spTypes: Record<string, SpType> = {
 export async function extractOperators(cache: string) {
   const read = async <T>(name: string): Promise<T> => JSON.parse(await readFile(resolve(cache, 'excel', `${name}.json`), 'utf8')) as T;
   const [activity, chars, patches, equips, rawSkills, rawRanges, favor, catalog] = await Promise.all([
-    read<{ activity: { AUTOCHESS: { act3autochess: { V3_1: { charShopChessDatas: Record<string, Shop>; charChessDataDict: Record<string, Chess>; constData: { fallbackBondId: string } } } } } }>('activity_table'),
+    read<{ activity: { AUTOCHESS: { act3autochess: { [version: string]: { charShopChessDatas: Record<string, Shop>; charChessDataDict: Record<string, Chess>; constData: { fallbackBondId: string } } } } } }>('activity_table'),
     read<Record<string, Character>>('character_table'), read<{ patchChars: Record<string, Character> }>('char_patch_table'),
     read<Record<string, { phases: EquipPhase[] }>>('battle_equip_table'),
     read<Record<string, RawSkill>>('skill_table'), read<Record<string, { grids: { row: number; col: number }[] }>>('range_table'),
     read<{ favorFrames: { level: number; data: { battlePhase: number } }[] }>('favor_table'),
     read<{ charEquip: Record<string, string[]>; equipDict: Record<string, { type: string; typeIcon: string; uniEquipName: string }> }>('uniequip_table'),
   ]);
-  const season = activity.activity.AUTOCHESS.act3autochess.V3_1;
+  const season = activity.activity.AUTOCHESS.act3autochess[activityVersion];
   const issues = new Set<string>(), targets = new Set<string>(), spTypeRaw = new Set<string>();
   const operators: OperatorData[] = [], tokens: Record<string, TokenData> = {}, skills: Record<string, SkillData> = {}, ranges: Record<string, RangeData> = {};
   const skillLevels = new Map<string, Set<number>>();

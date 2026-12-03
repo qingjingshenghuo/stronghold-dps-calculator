@@ -1,3 +1,4 @@
+import { activityVersion } from '../fetch-gamedata.ts';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import type { Blackboard, BossData, ModeData } from '../../src/engine/types.ts';
@@ -8,6 +9,7 @@ type Field = { m_defined: boolean; m_value: string | number | boolean | null };
 type Entry = { key: string; value: number; valueStr?: string | null };
 type Skill = { prefabKey: string; blackboard?: Entry[] | null; [key: string]: unknown };
 interface EnemyData {
+  applyWay?: Field;
   levelType?: Field;
   name?: Field;
   description?: Field;
@@ -21,7 +23,7 @@ interface LevelData { enemyDbRefs: EnemyRef[]; runes?: unknown; optionalRunes?: 
 interface Battle { bossId: string | null; levelId: string }
 interface ActivityTable {
   autoChessData: { bossInfoDict: Record<string, { enemyId: string; handbookEnemyId?: string }> };
-  activity: { AUTOCHESS: { act3autochess: { V3_1: {
+  activity: { AUTOCHESS: { act3autochess: { [version: string]: {
     bossInfoDict: Record<string, { bossId: string; sortId: number; isHidingBoss: boolean; bloodDataDict: Record<string, number> }>;
     modeDataDict: Record<string, { modeId: string; name: string; modeDifficulty: string; sortId: number }>;
     battleDataDict: Record<string, Record<string, Battle[]>>;
@@ -55,9 +57,9 @@ export async function extractBosses(cache: string): Promise<{ bosses: BossData[]
   const [table, database, handbook] = await Promise.all([
     json<ActivityTable>(join(cache, 'excel/activity_table.json')),
     json<{ enemies: { Key: string; Value: EnemyLevel[] }[] }>(join(cache, 'levels/enemydata/enemy_database.json')),
-    json<{ enemyData: Record<string, { abilityList: { text: string }[] | null }> }>(join(cache, 'excel/enemy_handbook_table.json')),
+    json<{ enemyData: Record<string, { abilityList: { text: string }[] | null; damageType?: string[] | null }> }>(join(cache, 'excel/enemy_handbook_table.json')),
   ]);
-  const activity = table.activity.AUTOCHESS.act3autochess.V3_1;
+  const activity = table.activity.AUTOCHESS.act3autochess[activityVersion];
   const enemies = new Map(database.enemies.map(enemy => [enemy.Key, enemy.Value]));
   const modes = Object.values(activity.modeDataDict).filter(mode => /^mode_(single|multi)_/.test(mode.modeId))
     .sort((a, b) => a.sortId - b.sortId).map(mode => ({ modeId: mode.modeId, name: mode.name, difficulty: mode.modeDifficulty, sortId: mode.sortId }));
@@ -85,13 +87,13 @@ export async function extractBosses(cache: string): Promise<{ bosses: BossData[]
       bossId: info.bossId, name: base?.name?.m_value as string ?? enemyId ?? info.bossId,
       enemyId, levelType: null, description: base?.description?.m_value as string ?? null,
       hpByMode: { ...info.bloodDataDict }, attributes: null, abilities: [],
-      attributeSource: [`excel/activity_table.json:autoChessData.bossInfoDict.${info.bossId}.enemyId=${enemyId}`, `excel/activity_table.json:activity.AUTOCHESS.act3autochess.V3_1.bossInfoDict.${info.bossId}.bloodDataDict`],
+      attributeSource: [`excel/activity_table.json:autoChessData.bossInfoDict.${info.bossId}.enemyId=${enemyId}`, `excel/activity_table.json:activity.AUTOCHESS.act3autochess.${activityVersion}.bossInfoDict.${info.bossId}.bloodDataDict`],
       hidden: info.isHidingBoss, mechanics: [], verified: true, image: null,
     };
     for (const entry of entries) boss.abilities.push(...abilities(entry.enemyData, `${source}:level=${entry.level}`));
     const identities = new Set<BossData['levelType']>();
     const serializedDefaults = new Set<string>();
-    const variants: { label: string; attributes: NonNullable<BossData['attributes']>; allAttributes: Record<string, string | number | boolean | null>; mechanisms: string; effectiveAbilities: BossData['abilities'] }[] = [];
+    const variants: { label: string; attackWay: Field['m_value'] | undefined; attributes: NonNullable<BossData['attributes']>; allAttributes: Record<string, string | number | boolean | null>; mechanisms: string; effectiveAbilities: BossData['abilities'] }[] = [];
     const levels = bossLevels.get(info.bossId);
     if (!levels?.size || !enemyId) {
       issues.push(`${info.bossId}: 没有可映射的 Boss 关卡或 enemyId`);
@@ -136,7 +138,15 @@ export async function extractBosses(cache: string): Promise<{ bosses: BossData[]
       }
       const attributes: Record<string, string | number | boolean | null> = {};
       let identity: BossData['levelType'] = null;
-      const applyIdentity = (data: EnemyData, label: string) => {
+      let attackWay: Field['m_value'] | undefined;
+      let atk: number | undefined;
+      const applyFields = (data: EnemyData, label: string) => {
+        if (data.applyWay?.m_defined) attackWay = data.applyWay.m_value;
+        // 基础攻击力仅采信显式字段；未定义的序列化零值不作为来袭伤害依据。
+        if (data.attributes?.atk?.m_defined) {
+          const value = data.attributes.atk.m_value;
+          atk = typeof value === 'number' ? value : undefined;
+        }
         if (!data.levelType?.m_defined) return;
         const value = data.levelType.m_value;
         identity = value === 'NORMAL' || value === 'ELITE' || value === 'BOSS' ? value : null;
@@ -148,14 +158,14 @@ export async function extractBosses(cache: string): Promise<{ bosses: BossData[]
         // level 0 的未定义字段保留序列化默认值；更高等级和关卡只覆盖显式定义字段。
         const values = entry.level === 0 ? Object.fromEntries(Object.entries(entry.enemyData.attributes ?? {}).map(([key, field]) => [key, field.m_value])) : definedAttributes(entry.enemyData);
         Object.assign(attributes, values);
-        applyIdentity(entry.enemyData, `${source}:level=${entry.level}`);
+        applyFields(entry.enemyData, `${source}:level=${entry.level}`);
         boss.attributeSource.push(`${source}:level=${entry.level}.attributes=${JSON.stringify(values)}`);
         if (entry.enemyData.talentBlackboard != null) talent = entry.enemyData.talentBlackboard;
         if (entry.enemyData.skills != null) skills = entry.enemyData.skills;
       }
       const overwrite = ref.overwrittenData;
       if (overwrite) {
-        applyIdentity(overwrite, `${label}.overwrittenData`);
+        applyFields(overwrite, `${label}.overwrittenData`);
         Object.assign(attributes, definedAttributes(overwrite));
         boss.attributeSource.push(`${label}.overwrittenData.attributes(m_defined=true)=${JSON.stringify(definedAttributes(overwrite))}`);
         boss.abilities.push(...abilities(overwrite, `${label}.overwrittenData`));
@@ -176,7 +186,8 @@ export async function extractBosses(cache: string): Promise<{ bosses: BossData[]
         identities.add(null);
         continue;
       }
-      variants.push({ label, attributes: {
+      variants.push({ label, attackWay, attributes: {
+        ...(atk !== undefined ? { atk } : {}),
         def: attributes.def as number, magicResistance: attributes.magicResistance as number,
         maxHp: attributes.maxHp as number, level: ref.level,
         epResistance: attributes.epResistance as number, epDamageResistance: attributes.epDamageResistance as number,
@@ -209,7 +220,24 @@ export async function extractBosses(cache: string): Promise<{ bosses: BossData[]
       }
       const handbookId = table.autoChessData.bossInfoDict[info.bossId]?.handbookEnemyId;
       if (handbookId) {
-        if (!handbook.enemyData[handbookId]?.abilityList?.length) throw new Error(`图鉴缺少 ${handbookId} 的能力说明`);
+        const book = handbook.enemyData[handbookId];
+        if (!book?.abilityList?.length) throw new Error(`图鉴缺少 ${handbookId} 的能力说明`);
+        const bookSource = `excel/enemy_handbook_table.json:enemyData.${handbookId}`;
+        // 矩兽的 applyWay=NONE；“尚同”每隔 2.5 秒造成的天赋伤害并非普攻。
+        if (variants.every(v => v.attackWay === 'RANGED' || v.attackWay === 'MELEE')) {
+          const tags = book.damageType ?? [];
+          if (tags.length === 1 && (tags[0] === 'PHYSIC' || tags[0] === 'MAGIC')) {
+            boss.normalAttackType = tags[0] === 'PHYSIC' ? 'physical' : 'arts';
+            boss.attributeSource.push(`${bookSource}.damageType=${tags[0]}`);
+          } else {
+            // 胄和萨米图鉴包含两种伤害，分别按首领射线、普攻冰凌的明确说明判断。
+            const normal = book.abilityList.find(a => /^(随机选择目标发射射线造成|随机选择目标进行|【冰凌】攻击时对整列的我方单位造成)(法术|物理)/.test(a.text));
+            if (normal) {
+              boss.normalAttackType = normal.text.includes('法术') ? 'arts' : 'physical';
+              boss.attributeSource.push(`${bookSource}.abilityList：${normal.text}`);
+            }
+          }
+        }
         const perLevel = variants.map(v => bossMechanics(boss, v.effectiveAbilities, handbookId));
         // 技能冷却可能因模式改变，只有实际对我方输出的机制一致才共用。
         const signature = (mechanics: typeof perLevel[number]) => JSON.stringify(mechanics.map(({ source, ...m }) => m));

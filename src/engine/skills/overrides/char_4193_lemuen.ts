@@ -15,6 +15,10 @@ export const lemuenOverride: SkillOverride = (context, generic) => {
   const model = overrideBase(generic);
   const bb = level.blackboard.nums;
   const wanted = tier.talents[0]!.blackboard.nums;
+  const trait = tier.trait?.blackboard.nums;
+  // 与远牙 DEA-X 使用相同的远距离档。没有地图坐标时，假想敌按最远增伤位置结算。
+  const distance = trait?.max_dist ? { group: `胜算·目标位于最远增伤档（${trait.max_dist} 格）`, kind: 'increase' as const,
+    value: trait.damage_scale!, source: `module:${tier.uniEquipId}` } : undefined;
   const growth = tier.talents[1]!.blackboard.nums;
   const wantedAt = boss.levelType === 'BOSS' || boss.levelType === 'ELITE' ? wanted.interval! : Infinity;
   const mature = Math.max(growth.interval!,Number.isFinite(wantedAt) ? wantedAt : 0,...e.timedStats.map(x=>x.until));
@@ -26,7 +30,11 @@ export const lemuenOverride: SkillOverride = (context, generic) => {
     if (time >= growth.interval!) modifiers.push({stat:'atk',bucket:'pct',value:growth.atk!,source:'talent:lemuen:2'});
     if (active && s2) modifiers.push({stat:'atk',bucket:'pct',value:bb.atk!,source:`skill:${skill.skillId}`},
       {stat:'attackSpeed',bucket:'direct',value:bb.attack_speed!,source:`skill:${skill.skillId}`});
-    return phase(context, {...e, modifiers:[...e.modifiers,...(time >= wantedAt ? [{group:'通缉伤害提升',kind:'increase' as const,value:wanted.damage_scale!-1,source:'talent:lemuen:1'}] : [])]}, {
+    const damageMods = [...e.modifiers];
+    if (distance) damageMods.push(distance);
+    if (time >= wantedAt) damageMods.push({ group: '通缉伤害提升', kind: 'increase',
+      value: (wanted.damage_scale ?? 1) - 1 + (wanted.damage_scale_add ?? 0), source: 'talent:lemuen:1' });
+    return phase(context, { ...e, modifiers: damageMods }, {
       ownerActions: 1,active,type:'physical',elapsed:time,modifiers,damageEvents,
       scale:!active ? 1 : s1 ? bb['attack@atk_scale']! : s2 ? aiming ? bb['attack@fin_atk_scale']! : 1 : bb['attack@proj_atk_scale_1']!,
       // PRTS机制值而非游戏黑板；瞄准不受攻速影响，终结提前瞄准尚未逐血量求解。
@@ -45,7 +53,12 @@ export const lemuenOverride: SkillOverride = (context, generic) => {
   const wait = (need: number) => need <= 0 ? 0 : rate > 0 ? need/rate : Infinity;
   const first = wait(cost-Math.max(0,level.initSp+e.initSp));
   const recovery = wait(cost);
-  model.notes.push('近似：模组未击倒回技力按存活Boss每次普攻1点连续折算，技能期间不回复；攻击回复每次普攻1点，非每段伤害');
+  if (trait?.sp) model.notes.push('近似：模组未击倒回技力按存活Boss每次普攻1点连续折算，技能期间不回复；攻击回复每次普攻1点，非每段伤害');
+  if (distance) {
+    const position = `默认目标持续处于通缉侦测范围及距离增伤最高档（${trait!.max_dist} 格），距离增伤 ${Math.round(distance.value * 100)}%。`;
+    model.assumptions = [...model.assumptions ?? [], `【胜算】${position}`];
+    model.notes.push(`近似：${position}来源为模组特性黑板，单目标输入没有站位坐标。`);
+  }
   if (e.timedStats.length) model.notes.push('近似：限时属性伤害在到期时分段，但回技力与弹药持续仍按稳定攻击间隔折算');
   if (s2) model.notes.push('近似：S2按最大瞄准时长与1.2秒强制后摇计算，未模拟低血量提前结束瞄准；击杀时间可能偏晚，来源：PRTS蕾缪安技能备注');
   if (!s1 && !s2) {

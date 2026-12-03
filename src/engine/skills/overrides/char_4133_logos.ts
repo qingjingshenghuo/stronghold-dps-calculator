@@ -28,7 +28,7 @@ export const logosOverride: SkillOverride = (context, generic) => {
   const bb = level.blackboard.nums;
   const proc = talent.prob! * (talent.emit_count ?? 1);
   const ratio = tier.talents.find(slot => slot.blackboard.nums.ep_damage_ratio)?.blackboard.nums.ep_damage_ratio;
-  const necrosis = ratio ? necrosisProfile(boss) : undefined;
+  const necrosis = ratio ? necrosisProfile(boss, e) : undefined;
   const options = { resReductionFixed: -debuff.magic_resistance!, artsHitAdd: debuff.atk_addition! };
   const make = (active: boolean, scale = 1, fixedInterval?: number, burst = false, effects = e): PhaseResult => {
     const modifiers = active && bb.atk !== undefined ? [{ stat: 'atk' as const, bucket: 'pct' as const, value: bb.atk, source: `skill:${skill.skillId}` }] : [];

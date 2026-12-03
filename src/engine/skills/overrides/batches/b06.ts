@@ -5,7 +5,6 @@ import { ireneOverride } from '../char_4009_irene.ts';
 import { cqbwOverride } from '../char_113_cqbw.ts';
 import { yuOverride } from '../char_2026_yu.ts';
 import { fang2Override } from '../char_1036_fang2.ts';
-import { nothinOverride } from '../char_455_nothin.ts';
 import { highmoOverride } from '../char_4066_highmo.ts';
 import { aostaOverride } from '../char_346_aosta.ts';
 import { astesiOverride } from '../char_274_astesi.ts';
@@ -19,7 +18,6 @@ export const batch: Record<string, SkillOverride> = {
   char_113_cqbw: cqbwOverride,
   char_2026_yu: yuOverride,
   char_1036_fang2: fang2Override,
-  char_455_nothin: nothinOverride,
   char_4066_highmo: highmoOverride,
   char_346_aosta: aostaOverride,
   char_274_astesi: astesiOverride,

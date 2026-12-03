@@ -86,10 +86,10 @@ it('显式默认、缺省、无效（含别人的模组）逐项相同；普通�
   }
 });
 
-it('未选模组的 742 份结果匹配默认计算摘要，模组说明步骤不计入摘要', () => {
+it('本期未选模组的全部结果匹配默认计算摘要，模组说明步骤不计入摘要', () => {
   const { bossId, modeId, cultivation, potential } = conditions;
   const baseline = { bossId, modeId, durationSec: 30, bonds: [], cultivation, potential };
-  const expected = { a: 'c697916cebd567220977d3aff03a425cb036828f4d177491b95028a25527f0eb', b: '047e5e2182776be5b241df9336b80475ca12e775b7ef8da010b773771005208d' };
+  const expected = { a: '0c5168d070dd42dd6664ba8028153c0cbc53b89da62a2b81ad1c71260621f8c8', b: '51aa7a6fa9a21e893fa6305a2b2786f0f0bfb3ec27e7b0dd2e85af34e2386c31' };
   for (const tier of ['a', 'b'] as const) {
     const digest = createHash('sha256');
     for (const { charId, skillIds } of roster) for (const skillId of skillIds) {

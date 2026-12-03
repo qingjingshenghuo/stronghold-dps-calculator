@@ -68,7 +68,7 @@
             "equipMods": []
           }
         ],
-        "chessDesc": "<战斗中>每次开启技能时使已激活的【萨尔贡】层数<@ba.vup>+1</>（每回合至多叠加2层）",
+        "chessDesc": "<战斗中>每次开启技能时使已激活的【萨尔贡】层数<@ba.vup>+3</>（每回合至多叠加3层）",
         "garrisonIds": [
           "garrison_42_a"
         ],
@@ -153,7 +153,7 @@
             "equipMods": []
           }
         ],
-        "chessDesc": "<战斗中>每次开启技能时使已激活的【萨尔贡】层数<@ba.vup>+2</>（每回合至多叠加4层）",
+        "chessDesc": "<战斗中>每次开启技能时使已激活的【萨尔贡】层数<@ba.vup>+6</>（每回合至多叠加6层）",
         "garrisonIds": [
           "garrison_42_b"
         ],
@@ -385,7 +385,8 @@
     "position": "MELEE",
     "shopLevel": 1,
     "bondIds": [
-      "yanShip"
+      "yanShip",
+      "steadShip"
     ],
     "defaultSkillIndex": 0,
     "skillIds": [
@@ -443,7 +444,7 @@
             "equipMods": []
           }
         ],
-        "chessDesc": "<获得时>【炎】层数<@ba.vup>+2</>",
+        "chessDesc": "<获得时>【炎】【坚守】层数<@ba.vup>+2</>",
         "garrisonIds": [
           "garrison_34_a"
         ],
@@ -521,7 +522,7 @@
             "equipMods": []
           }
         ],
-        "chessDesc": "<获得时>【炎】层数<@ba.vup>+4</>",
+        "chessDesc": "<获得时>【炎】【坚守】层数<@ba.vup>+4</>",
         "garrisonIds": [
           "garrison_34_b"
         ],
@@ -611,7 +612,7 @@
           "equipMods": []
         },
         "talents": [],
-        "chessDesc": "<战斗中>攻击范围内每有一名敌人被击倒使已激活的【莱塔尼亚】层数<@ba.vup>+1</>（每回合至多叠加1层）",
+        "chessDesc": "<战斗中>攻击范围内每有一名敌人被击倒，使已激活的【莱塔尼亚】层数<@ba.vup>+2</>（每回合至多叠加4层）",
         "garrisonIds": [
           "garrison_01_a"
         ],
@@ -682,7 +683,7 @@
             "equipMods": []
           }
         ],
-        "chessDesc": "<战斗中>攻击范围内每有一名敌人被击倒使已激活的【莱塔尼亚】层数<@ba.vup>+2</>（每回合至多叠加2层）",
+        "chessDesc": "<战斗中>攻击范围内每有一名敌人被击倒，使已激活的【莱塔尼亚】层数<@ba.vup>+4</>（每回合至多叠加8层）",
         "garrisonIds": [
           "garrison_01_b"
         ],
@@ -792,9 +793,9 @@
             "equipMods": []
           }
         ],
-        "chessDesc": "<获得时>【聚合】层数<@ba.vup>+2</>",
+        "chessDesc": "<售出时>下回合额外获得<@ba.vup>1</>资金",
         "garrisonIds": [
-          "garrison_115_a"
+          "garrison_244_a"
         ],
         "equipSlotNum": 2,
         "potentialSteps": [
@@ -876,9 +877,9 @@
             "equipMods": []
           }
         ],
-        "chessDesc": "<获得时>【聚合】层数<@ba.vup>+4</>",
+        "chessDesc": "<售出时>下回合额外获得<@ba.vup>2</>资金",
         "garrisonIds": [
-          "garrison_115_b"
+          "garrison_244_b"
         ],
         "equipSlotNum": 2,
         "potentialSteps": [
@@ -1173,9 +1174,9 @@
             "equipMods": []
           }
         ],
-        "chessDesc": "<战斗中>对每名敌人首次造成伤害时使目标陷入<@ba.vup>2秒</>寒冷",
+        "chessDesc": "<获得时>【谢拉格】层数<@ba.vup>+1</>（每次触发后升级，至多叠加8层）",
         "garrisonIds": [
-          "garrison_88_a"
+          "garrison_50_a"
         ],
         "equipSlotNum": 2,
         "potentialSteps": [
@@ -1242,9 +1243,9 @@
             "equipMods": []
           }
         ],
-        "chessDesc": "<战斗中>对每名敌人首次造成伤害时使目标陷入<@ba.vup>4秒</>寒冷",
+        "chessDesc": "<获得时>【谢拉格】层数<@ba.vup>+1</>（每次触发后升级，至多叠加8层）",
         "garrisonIds": [
-          "garrison_88_b"
+          "garrison_50_b"
         ],
         "equipSlotNum": 2,
         "potentialSteps": [
@@ -1339,9 +1340,10 @@
             "equipMods": []
           }
         ],
-        "chessDesc": "<战斗中>造成的伤害变为弱点伤害（根据敌人的防御力与法术抗性变换伤害类型）",
+        "chessDesc": "<战斗中>攻击力和生命上限+<@ba.vup>25%</>，造成的伤害变为弱点伤害（根据敌人的防御力与法术抗性变换伤害类型）",
         "garrisonIds": [
-          "garrison_131_a"
+          "garrison_131_a",
+          "garrison_249_a"
         ],
         "equipSlotNum": 2,
         "potentialSteps": [
@@ -1427,9 +1429,10 @@
             "equipMods": []
           }
         ],
-        "chessDesc": "<战斗中>造成的伤害变为弱点伤害（根据敌人的防御力与法术抗性变换伤害类型）",
+        "chessDesc": "<战斗中>攻击力和生命上限+<@ba.vup>50%</>，造成的伤害变为弱点伤害（根据敌人的防御力与法术抗性变换伤害类型）",
         "garrisonIds": [
-          "garrison_131_b"
+          "garrison_131_b",
+          "garrison_249_b"
         ],
         "equipSlotNum": 2,
         "potentialSteps": [
@@ -1470,6 +1473,206 @@
     ]
   },
   {
+    "charId": "char_4169_caledo",
+    "name": "镜匠",
+    "appellation": "Caleido",
+    "rarity": 5,
+    "profession": "TANK",
+    "subProfessionId": "primprotector",
+    "position": "MELEE",
+    "shopLevel": 1,
+    "bondIds": [
+      "emptyShip"
+    ],
+    "defaultSkillIndex": 1,
+    "skillIds": [
+      "skchr_caledo_1",
+      "skchr_caledo_2"
+    ],
+    "tokenIds": [],
+    "tiers": {
+      "a": {
+        "chessId": "chess_char_1_20_a",
+        "evolvePhase": 1,
+        "level": 55,
+        "skillLevel": 4,
+        "potentialRank": 0,
+        "favorPoint": 0,
+        "uniEquipId": "uniequip_002_caledo",
+        "uniEquipLevel": 0,
+        "attributes": {
+          "maxHp": 2453.913043478261,
+          "atk": 450.1304347826087,
+          "def": 351.7826086956522,
+          "magicResistance": 10,
+          "attackSpeed": 100,
+          "baseAttackTime": 1.6,
+          "cost": 23,
+          "blockCnt": 3,
+          "respawnTime": 70
+        },
+        "rangeId": "0-1",
+        "trait": {
+          "index": -1,
+          "name": "",
+          "desc": "能够阻挡三个敌人，可以造成元素损伤",
+          "prefabKey": null,
+          "rangeId": null,
+          "tokenKey": null,
+          "blackboard": {
+            "nums": {}
+          },
+          "equipMods": []
+        },
+        "talents": [
+          {
+            "index": 0,
+            "name": "工匠的素养",
+            "desc": "自身处于元素损伤爆发期间，每秒回复自身2%的最大生命值，若为<$ba.dt.rampage>狂躁损伤</>爆发，则改为3%的最大生命值",
+            "prefabKey": "1",
+            "rangeId": null,
+            "tokenKey": null,
+            "blackboard": {
+              "nums": {
+                "max_hp": 0,
+                "hp_ratio_1": 0.02,
+                "hp_ratio_2": 0.03
+              }
+            },
+            "equipMods": []
+          }
+        ],
+        "chessDesc": "<休整期结束时>使已激活的附加盟约层数<@ba.vup>+1</>",
+        "garrisonIds": [
+          "garrison_252_a"
+        ],
+        "equipSlotNum": 2,
+        "potentialSteps": [
+          {
+            "rank": 3,
+            "attributes": {
+              "atk": 25
+            }
+          },
+          {
+            "rank": 4,
+            "talents": {
+              "0": {
+                "desc": "自身处于元素损伤爆发期间，每秒回复自身2%的最大生命值，若为<$ba.dt.rampage>狂躁损伤</>爆发，则改为5%<@ba.talpu>（+2%）</>的最大生命值",
+                "blackboard": {
+                  "nums": {
+                    "max_hp": 0,
+                    "hp_ratio_1": 0.02,
+                    "hp_ratio_2": 0.05
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "b": {
+        "chessId": "chess_char_1_20_b",
+        "evolvePhase": 2,
+        "level": 50,
+        "skillLevel": 7,
+        "potentialRank": 0,
+        "favorPoint": 0,
+        "uniEquipId": "uniequip_002_caledo",
+        "uniEquipLevel": 1,
+        "attributes": {
+          "maxHp": 3221.4556962025317,
+          "atk": 574.8101265822785,
+          "def": 477.55696202531647,
+          "magicResistance": 10,
+          "attackSpeed": 100,
+          "baseAttackTime": 1.6,
+          "cost": 25,
+          "blockCnt": 3,
+          "respawnTime": 70
+        },
+        "rangeId": "0-1",
+        "trait": {
+          "index": -1,
+          "name": "",
+          "desc": "能够阻挡三个敌人，可以造成元素损伤\n阻挡敌人时，自身造成的元素损伤提升<@ba.kw>15%</>",
+          "prefabKey": null,
+          "rangeId": null,
+          "tokenKey": null,
+          "blackboard": {
+            "nums": {
+              "ep_damage_scale": 1.15
+            }
+          },
+          "equipMods": [
+            {
+              "equipId": "uniequip_002_caledo",
+              "mode": "override",
+              "target": "TRAIT"
+            }
+          ]
+        },
+        "talents": [
+          {
+            "index": 0,
+            "name": "工匠的素养",
+            "desc": "自身处于元素损伤爆发期间，每秒回复自身2%的最大生命值，若为<$ba.dt.rampage>狂躁损伤</>爆发，则改为6%的最大生命值",
+            "prefabKey": "1",
+            "rangeId": null,
+            "tokenKey": null,
+            "blackboard": {
+              "nums": {
+                "max_hp": 0,
+                "hp_ratio_1": 0.02,
+                "hp_ratio_2": 0.06
+              }
+            },
+            "equipMods": []
+          }
+        ],
+        "chessDesc": "<休整期结束时>使已激活的附加盟约层数<@ba.vup>+1</>（此干员在整备区也生效）",
+        "garrisonIds": [
+          "garrison_252_b"
+        ],
+        "equipSlotNum": 2,
+        "potentialSteps": [
+          {
+            "rank": 3,
+            "attributes": {
+              "atk": 25
+            }
+          },
+          {
+            "rank": 4,
+            "talents": {
+              "0": {
+                "desc": "自身处于元素损伤爆发期间，每秒回复自身2%的最大生命值，若为<$ba.dt.rampage>狂躁损伤</>爆发，则改为8%<@ba.talpu>（+2%）</>的最大生命值",
+                "blackboard": {
+                  "nums": {
+                    "max_hp": 0,
+                    "hp_ratio_1": 0.02,
+                    "hp_ratio_2": 0.08
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "images": {
+      "avatar": "assets/char/char_4169_caledo.webp",
+      "portrait": "assets/portrait/char_4169_caledo.webp"
+    },
+    "uniEquips": [
+      {
+        "uniEquipId": "uniequip_002_caledo",
+        "typeIcon": "PRP-X",
+        "name": "“啊哈！”"
+      }
+    ]
+  },
+  {
     "charId": "char_328_cammou",
     "name": "卡达",
     "appellation": "Click",
@@ -1479,7 +1682,8 @@
     "position": "RANGED",
     "shopLevel": 1,
     "bondIds": [
-      "arcaneShip"
+      "arcaneShip",
+      "skillfulShip"
     ],
     "defaultSkillIndex": 1,
     "skillIds": [
@@ -1542,7 +1746,7 @@
             "equipMods": []
           }
         ],
-        "chessDesc": "<休整期结束时>使已激活的【奥术】层数<@ba.vup>+1</>",
+        "chessDesc": "<休整期结束时>使已激活的【奥术】【灵巧】层数<@ba.vup>+1</>",
         "garrisonIds": [
           "garrison_108_a"
         ],
@@ -1616,7 +1820,7 @@
             "equipMods": []
           }
         ],
-        "chessDesc": "<休整期结束时>使已激活的【奥术】层数<@ba.vup>+2</>",
+        "chessDesc": "<休整期结束时>使已激活的【奥术】【灵巧】层数<@ba.vup>+2</>",
         "garrisonIds": [
           "garrison_108_b"
         ],
@@ -1653,7 +1857,8 @@
     "position": "MELEE",
     "shopLevel": 1,
     "bondIds": [
-      "siracusaShip"
+      "siracusaShip",
+      "soloShip"
     ],
     "defaultSkillIndex": 1,
     "skillIds": [
@@ -1713,7 +1918,7 @@
             "equipMods": []
           }
         ],
-        "chessDesc": "<获得时>【叙拉古】层数<@ba.vup>+2</>",
+        "chessDesc": "<获得时>【叙拉古】层数<@ba.vup>+3</>",
         "garrisonIds": [
           "garrison_211_a"
         ],
@@ -1798,7 +2003,7 @@
             "equipMods": []
           }
         ],
-        "chessDesc": "<获得时>【叙拉古】层数<@ba.vup>+4</>",
+        "chessDesc": "<获得时>【叙拉古】层数<@ba.vup>+6</>",
         "garrisonIds": [
           "garrison_211_b"
         ],
@@ -2121,7 +2326,7 @@
             "equipMods": []
           }
         ],
-        "chessDesc": "<休整期结束时>使已激活的【维多利亚】层数<@ba.vup>+1</>",
+        "chessDesc": "<休整期结束时>使已激活的【维多利亚】层数<@ba.vup>+3</>",
         "garrisonIds": [
           "garrison_80_a"
         ],
@@ -2205,7 +2410,7 @@
             "equipMods": []
           }
         ],
-        "chessDesc": "<休整期结束时>使已激活的【维多利亚】层数<@ba.vup>+2</>",
+        "chessDesc": "<休整期结束时>使已激活的【维多利亚】层数<@ba.vup>+6</>",
         "garrisonIds": [
           "garrison_80_b"
         ],
@@ -2316,7 +2521,7 @@
             "equipMods": []
           }
         ],
-        "chessDesc": "<休整期结束时>使已激活的【伊比利亚】层数+2",
+        "chessDesc": "<休整期结束时>使已激活的【伊比利亚】层数+3",
         "garrisonIds": [
           "garrison_107_a"
         ],
@@ -2402,7 +2607,7 @@
             "equipMods": []
           }
         ],
-        "chessDesc": "<休整期结束时>使已激活的【伊比利亚】层数+4",
+        "chessDesc": "<休整期结束时>使已激活的【伊比利亚】层数+6",
         "garrisonIds": [
           "garrison_107_b"
         ],
@@ -2982,7 +3187,8 @@
     "position": "MELEE",
     "shopLevel": 1,
     "bondIds": [
-      "egirShip"
+      "egirShip",
+      "indomShip"
     ],
     "defaultSkillIndex": 0,
     "skillIds": [
@@ -3178,7 +3384,8 @@
     "position": "RANGED",
     "shopLevel": 1,
     "bondIds": [
-      "swiftShip"
+      "swiftShip",
+      "skillfulShip"
     ],
     "defaultSkillIndex": 0,
     "skillIds": [
@@ -3237,7 +3444,7 @@
             "equipMods": []
           }
         ],
-        "chessDesc": "<战斗中>每次开启技能时使已激活的【迅捷】层数<@ba.vup>+1</>（每回合至多叠加2层）",
+        "chessDesc": "<战斗中>每次开启技能时使已激活的【迅捷】【灵巧】层数<@ba.vup>+1</>（每回合至多叠加2层）",
         "garrisonIds": [
           "garrison_102_a"
         ],
@@ -3309,7 +3516,7 @@
             "equipMods": []
           }
         ],
-        "chessDesc": "<战斗中>每次开启技能时使已激活的【迅捷】层数<@ba.vup>+2</>（每回合至多叠加4层）",
+        "chessDesc": "<战斗中>每次开启技能时使已激活的【迅捷】【灵巧】层数<@ba.vup>+2</>（每回合至多叠加4层）",
         "garrisonIds": [
           "garrison_102_b"
         ],
@@ -3550,7 +3757,7 @@
     "tokenIds": [],
     "tiers": {
       "a": {
-        "chessId": "chess_char_2_24_a",
+        "chessId": "chess_char_2_23_a",
         "evolvePhase": 1,
         "level": 60,
         "skillLevel": 4,
@@ -3626,7 +3833,7 @@
         ]
       },
       "b": {
-        "chessId": "chess_char_2_24_b",
+        "chessId": "chess_char_2_23_b",
         "evolvePhase": 2,
         "level": 55,
         "skillLevel": 7,
@@ -3795,9 +4002,9 @@
             "equipMods": []
           }
         ],
-        "chessDesc": "<获得时>获得一次免费刷新",
+        "chessDesc": "<获得时>获得<@ba.vup>1</>次免费刷新（触发2次后升级，至多获得3次免费刷新）",
         "garrisonIds": [
-          "garrison_73_a"
+          "garrison_74_a"
         ],
         "equipSlotNum": 2,
         "potentialSteps": [
@@ -3881,9 +4088,9 @@
             "equipMods": []
           }
         ],
-        "chessDesc": "<获得时>获得两次免费刷新",
+        "chessDesc": "<获得时>获得<@ba.vup>1</>次免费刷新（触发2次后升级，至多获得3次免费刷新）",
         "garrisonIds": [
-          "garrison_73_b"
+          "garrison_74_b"
         ],
         "equipSlotNum": 2,
         "potentialSteps": [
@@ -4209,7 +4416,7 @@
             "equipMods": []
           }
         ],
-        "chessDesc": "<获得时>获得一件精准狙击镜",
+        "chessDesc": "<获得时>获得一件灵巧涡轮手套、精准狙击镜或随身身份牌",
         "garrisonIds": [
           "garrison_119_a"
         ],
@@ -4282,7 +4489,7 @@
             "equipMods": []
           }
         ],
-        "chessDesc": "<获得时>获得两件精准狙击镜",
+        "chessDesc": "<获得时>获得一件灵巧涡轮手套、精准狙击镜或随身身份牌，重复一次",
         "garrisonIds": [
           "garrison_119_b"
         ],
@@ -4550,7 +4757,7 @@
             "equipMods": []
           }
         ],
-        "chessDesc": "<刷新时>若为本回合首次主动刷新，使已激活的【莱塔尼亚】【叙拉古】层数<@ba.vup>+2</>（此干员在整备区也生效）",
+        "chessDesc": "<刷新时>若为本回合首次主动刷新，使已激活的【莱塔尼亚】【叙拉古】层数<@ba.vup>+3</>（此干员在整备区也生效）",
         "garrisonIds": [
           "garrison_05_a"
         ],
@@ -4634,7 +4841,7 @@
             "equipMods": []
           }
         ],
-        "chessDesc": "<刷新时>若为本回合首次主动刷新，使已激活的【叙拉古】【莱塔尼亚】层数<@ba.vup>+4</>（此干员在整备区也生效）",
+        "chessDesc": "<刷新时>若为本回合首次主动刷新，使已激活的【叙拉古】【莱塔尼亚】层数<@ba.vup>+6</>（此干员在整备区也生效）",
         "garrisonIds": [
           "garrison_05_b"
         ],
@@ -4696,7 +4903,7 @@
     "tokenIds": [],
     "tiers": {
       "a": {
-        "chessId": "chess_char_2_20_a",
+        "chessId": "chess_char_2_19_a",
         "evolvePhase": 1,
         "level": 60,
         "skillLevel": 4,
@@ -4768,7 +4975,7 @@
         ]
       },
       "b": {
-        "chessId": "chess_char_2_20_b",
+        "chessId": "chess_char_2_19_b",
         "evolvePhase": 2,
         "level": 55,
         "skillLevel": 7,
@@ -4947,9 +5154,10 @@
             "equipMods": []
           }
         ],
-        "chessDesc": "<战斗中>【维多利亚】【谢拉格】每叠加5层，本干员攻击力<@ba.vup>+1%</>",
+        "chessDesc": "<获得时>自身所属盟约层数<@ba.vup>+4</>（无需激活盟约）；<战斗中>【维多利亚】【谢拉格】每叠加5层，本干员攻击力<@ba.vup>+1%</>",
         "garrisonIds": [
-          "garrison_89_a"
+          "garrison_89_a",
+          "garrison_248_a"
         ],
         "equipSlotNum": 2,
         "potentialSteps": [
@@ -5025,9 +5233,10 @@
             "equipMods": []
           }
         ],
-        "chessDesc": "<战斗中>【维多利亚】【谢拉格】每叠加5层，本干员攻击力<@ba.vup>+2%</>",
+        "chessDesc": "<获得时>自身所属盟约层数<@ba.vup>+8</>（无需激活盟约）；<战斗中>【维多利亚】【谢拉格】每叠加5层，本干员攻击力<@ba.vup>+2%</>",
         "garrisonIds": [
-          "garrison_89_b"
+          "garrison_89_b",
+          "garrison_248_b"
         ],
         "equipSlotNum": 2,
         "potentialSteps": [
@@ -5060,49 +5269,50 @@
     ]
   },
   {
-    "charId": "char_4221_ju",
-    "name": "矩",
-    "appellation": "Ju",
+    "charId": "char_4078_bdhkgt",
+    "name": "截云",
+    "appellation": "Jieyun",
     "rarity": 5,
     "profession": "SNIPER",
-    "subProfessionId": "siegesniper",
+    "subProfessionId": "aoesniper",
     "position": "RANGED",
     "shopLevel": 2,
     "bondIds": [
-      "yanShip"
+      "yanShip",
+      "preciShip"
     ],
-    "defaultSkillIndex": 1,
+    "defaultSkillIndex": 0,
     "skillIds": [
-      "skchr_ju_1",
-      "skchr_ju_2"
+      "skchr_bdhkgt_1",
+      "skchr_bdhkgt_2"
     ],
     "tokenIds": [],
     "tiers": {
       "a": {
-        "chessId": "chess_char_2_18_a",
+        "chessId": "chess_char_2_24_a",
         "evolvePhase": 1,
         "level": 60,
         "skillLevel": 4,
         "potentialRank": 0,
         "favorPoint": 0,
-        "uniEquipId": "uniequip_002_ju",
+        "uniEquipId": "uniequip_002_bdhkgt",
         "uniEquipLevel": 0,
         "attributes": {
-          "maxHp": 1242.8985507246377,
-          "atk": 782.7391304347826,
-          "def": 95.10144927536231,
+          "maxHp": 1281.7391304347825,
+          "atk": 632.0144927536232,
+          "def": 94.10144927536231,
           "magicResistance": 0,
           "attackSpeed": 100,
-          "baseAttackTime": 2.4,
-          "cost": 25,
+          "baseAttackTime": 2.8,
+          "cost": 28,
           "blockCnt": 1,
           "respawnTime": 80
         },
-        "rangeId": "4-3",
+        "rangeId": "3-8",
         "trait": {
           "index": -1,
           "name": "",
-          "desc": "优先攻击重量最重的敌人",
+          "desc": "攻击造成<@ba.kw>群体物理伤害</>",
           "prefabKey": null,
           "rangeId": null,
           "tokenKey": null,
@@ -5114,16 +5324,15 @@
         "talents": [
           {
             "index": 0,
-            "name": "墨守",
-            "desc": "造成致命伤害时使敌人保留1点生命并使其<$ba.dying>重伤</>（击杀者技力+1）；矩不攻击<$ba.dying>重伤</>单位",
+            "name": "初出荒野",
+            "desc": "首次部署时，攻击力+8%，费用-1",
             "prefabKey": "1",
             "rangeId": null,
             "tokenKey": null,
             "blackboard": {
               "nums": {
-                "move_speed": -0.8,
-                "sp": 1,
-                "interval": 10
+                "runtime_cost": -1,
+                "atk": 0.08
               }
             },
             "equipMods": []
@@ -5137,88 +5346,76 @@
         "potentialSteps": [
           {
             "rank": 4,
-            "attributes": {
-              "atk": 34
+            "talents": {
+              "0": {
+                "desc": "首次部署时，攻击力+10%<@ba.talpu>（+2%）</>，费用-1",
+                "blackboard": {
+                  "nums": {
+                    "runtime_cost": -1,
+                    "atk": 0.1
+                  }
+                }
+              }
             }
           }
         ]
       },
       "b": {
-        "chessId": "chess_char_2_18_b",
+        "chessId": "chess_char_2_24_b",
         "evolvePhase": 2,
         "level": 55,
         "skillLevel": 7,
         "potentialRank": 0,
         "favorPoint": 0,
-        "uniEquipId": "uniequip_002_ju",
+        "uniEquipId": "uniequip_002_bdhkgt",
         "uniEquipLevel": 1,
         "attributes": {
-          "maxHp": 1588.73417721519,
-          "atk": 978.3544303797469,
-          "def": 113.0379746835443,
+          "maxHp": 1645.5696202531644,
+          "atk": 813.7721518987341,
+          "def": 109.30379746835443,
           "magicResistance": 0,
           "attackSpeed": 100,
-          "baseAttackTime": 2.4,
-          "cost": 25,
+          "baseAttackTime": 2.8,
+          "cost": 30,
           "blockCnt": 1,
           "respawnTime": 80
         },
-        "rangeId": "4-3",
+        "rangeId": "3-10",
         "trait": {
           "index": -1,
           "name": "",
-          "desc": "优先攻击重量最重的敌人\n攻击重量较重（重量等级大于等于3）的敌人时，攻击力提升至<@ba.kw>115%</>",
+          "desc": "攻击造成<@ba.kw>群体物理伤害</>\n攻击时无视敌人<@ba.vup>{def_penetrate_fixed}</>点的防御力",
           "prefabKey": null,
           "rangeId": null,
           "tokenKey": null,
           "blackboard": {
-            "nums": {}
+            "nums": {
+              "def_penetrate_fixed": 100
+            }
           },
           "equipMods": [
             {
-              "equipId": "uniequip_002_ju",
+              "equipId": "uniequip_002_bdhkgt",
               "mode": "override",
-              "target": "DISPLAY"
+              "target": "TRAIT"
             }
           ]
         },
         "talents": [
           {
             "index": 0,
-            "name": "墨守",
-            "desc": "造成致命伤害时使敌人保留1点生命并使其<$ba.dying>重伤</>（击杀者技力+2）；矩不攻击<$ba.dying>重伤</>单位",
+            "name": "初出荒野",
+            "desc": "首次部署时，攻击力+13%，费用-3",
             "prefabKey": "1",
             "rangeId": null,
             "tokenKey": null,
             "blackboard": {
               "nums": {
-                "move_speed": -0.8,
-                "sp": 2,
-                "interval": 10
+                "runtime_cost": -3,
+                "atk": 0.13
               }
             },
             "equipMods": []
-          },
-          {
-            "index": 0,
-            "name": "",
-            "desc": "",
-            "prefabKey": "10_root",
-            "rangeId": null,
-            "tokenKey": null,
-            "blackboard": {
-              "nums": {
-                "atk_scale": 1.15,
-                "value": 3
-              }
-            },
-            "equipMods": [
-              {
-                "equipId": "uniequip_002_ju",
-                "mode": "add",
-                "target": "TALENT"
-              }
-            ]
           }
         ],
         "chessDesc": "<获得时>获得等同于当前调度中心等级两倍的【炎】层数",
@@ -5229,22 +5426,30 @@
         "potentialSteps": [
           {
             "rank": 4,
-            "attributes": {
-              "atk": 34
+            "talents": {
+              "0": {
+                "desc": "首次部署时，攻击力+15%<@ba.talpu>（+2%）</>，费用-3",
+                "blackboard": {
+                  "nums": {
+                    "runtime_cost": -3,
+                    "atk": 0.15
+                  }
+                }
+              }
             }
           }
         ]
       }
     },
     "images": {
-      "avatar": "assets/char/char_4221_ju.webp",
-      "portrait": "assets/portrait/char_4221_ju.webp"
+      "avatar": "assets/char/char_4078_bdhkgt.webp",
+      "portrait": "assets/portrait/char_4078_bdhkgt.webp"
     },
     "uniEquips": [
       {
-        "uniEquipId": "uniequip_002_ju",
-        "typeIcon": "SIE-X",
-        "name": "田间吓兽人"
+        "uniEquipId": "uniequip_002_bdhkgt",
+        "typeIcon": "ART-Y",
+        "name": "小石头"
       }
     ]
   },
@@ -5716,7 +5921,7 @@
             "equipMods": []
           }
         ],
-        "chessDesc": "<战斗中>每次开启技能时使已激活的【萨尔贡】【坚守】层数<@ba.vup>+2</>（每回合至多叠加4层）",
+        "chessDesc": "<战斗中>每次开启技能时使已激活的【萨尔贡】【坚守】层数<@ba.vup>+5</>（每回合至多叠加5层）",
         "garrisonIds": [
           "garrison_43_a"
         ],
@@ -5788,7 +5993,7 @@
             "equipMods": []
           }
         ],
-        "chessDesc": "<战斗中>每次开启技能时使已激活的【萨尔贡】【坚守】层数<@ba.vup>+4</>（每回合至多叠加8层）",
+        "chessDesc": "<战斗中>每次开启技能时使已激活的【萨尔贡】【坚守】层数<@ba.vup>+10</>（每回合至多叠加10层）",
         "garrisonIds": [
           "garrison_43_b"
         ],
@@ -6436,7 +6641,7 @@
     "tokenIds": [],
     "tiers": {
       "a": {
-        "chessId": "chess_char_2_19_a",
+        "chessId": "chess_char_2_18_a",
         "evolvePhase": 1,
         "level": 60,
         "skillLevel": 4,
@@ -6501,7 +6706,7 @@
         ]
       },
       "b": {
-        "chessId": "chess_char_2_19_b",
+        "chessId": "chess_char_2_18_b",
         "evolvePhase": 2,
         "level": 55,
         "skillLevel": 7,
@@ -6596,7 +6801,8 @@
     "position": "RANGED",
     "shopLevel": 2,
     "bondIds": [
-      "deputShip"
+      "deputShip",
+      "miraShip"
     ],
     "defaultSkillIndex": 0,
     "skillIds": [
@@ -6606,7 +6812,7 @@
     "tokenIds": [],
     "tiers": {
       "a": {
-        "chessId": "chess_char_2_23_a",
+        "chessId": "chess_char_2_22_a",
         "evolvePhase": 1,
         "level": 60,
         "skillLevel": 4,
@@ -6674,7 +6880,7 @@
         ]
       },
       "b": {
-        "chessId": "chess_char_2_23_b",
+        "chessId": "chess_char_2_22_b",
         "evolvePhase": 2,
         "level": 55,
         "skillLevel": 7,
@@ -7035,9 +7241,9 @@
             "equipMods": []
           }
         ],
-        "chessDesc": "<获得时>【不屈】层数<@ba.vup>+4</>",
+        "chessDesc": "<休整期结束时>自身售出价格<@ba.vup>+1</>（自身售出价格至多为3）",
         "garrisonIds": [
-          "garrison_123_a"
+          "garrison_251_a"
         ],
         "equipSlotNum": 2,
         "potentialSteps": [
@@ -7128,9 +7334,9 @@
             ]
           }
         ],
-        "chessDesc": "<获得时>【不屈】层数<@ba.vup>+8</>",
+        "chessDesc": "<休整期结束时>自身售出价格<@ba.vup>+2</>（自身售出价格至多为6）",
         "garrisonIds": [
-          "garrison_123_b"
+          "garrison_251_b"
         ],
         "equipSlotNum": 2,
         "potentialSteps": [
@@ -7347,7 +7553,8 @@
     "position": "RANGED",
     "shopLevel": 2,
     "bondIds": [
-      "lethaniaShip"
+      "lethaniaShip",
+      "preciShip"
     ],
     "defaultSkillIndex": 1,
     "skillIds": [
@@ -7405,7 +7612,7 @@
             "equipMods": []
           }
         ],
-        "chessDesc": "<休整期结束时>使已激活的【莱塔尼亚】层数<@ba.vup>+4</>",
+        "chessDesc": "<休整期结束时>使已激活的【莱塔尼亚】【精准】层数<@ba.vup>+3</>",
         "garrisonIds": [
           "garrison_205_a"
         ],
@@ -7489,7 +7696,7 @@
             "equipMods": []
           }
         ],
-        "chessDesc": "<休整期结束时>使已激活的【莱塔尼亚】层数<@ba.vup>+8</>",
+        "chessDesc": "<休整期结束时>使已激活的【莱塔尼亚】【精准】层数<@ba.vup>+6</>",
         "garrisonIds": [
           "garrison_205_b"
         ],
@@ -7539,7 +7746,8 @@
     "position": "RANGED",
     "shopLevel": 2,
     "bondIds": [
-      "ursusShip"
+      "ursusShip",
+      "arcaneShip"
     ],
     "defaultSkillIndex": 1,
     "skillIds": [
@@ -7549,7 +7757,7 @@
     "tokenIds": [],
     "tiers": {
       "a": {
-        "chessId": "chess_char_2_21_a",
+        "chessId": "chess_char_2_20_a",
         "evolvePhase": 1,
         "level": 60,
         "skillLevel": 4,
@@ -7599,7 +7807,7 @@
         ]
       },
       "b": {
-        "chessId": "chess_char_2_21_b",
+        "chessId": "chess_char_2_20_b",
         "evolvePhase": 2,
         "level": 55,
         "skillLevel": 7,
@@ -7717,7 +7925,7 @@
     "tokenIds": [],
     "tiers": {
       "a": {
-        "chessId": "chess_char_2_22_a",
+        "chessId": "chess_char_2_21_a",
         "evolvePhase": 1,
         "level": 60,
         "skillLevel": 4,
@@ -7750,14 +7958,14 @@
           "equipMods": []
         },
         "talents": [],
-        "chessDesc": "<休整期结束时>使已激活的【突袭】层数<@ba.vup>+3</>",
+        "chessDesc": "售出价格为<@ba.vup>2</>",
         "garrisonIds": [
-          "garrison_209_a"
+          "garrison_250_a"
         ],
         "equipSlotNum": 2
       },
       "b": {
-        "chessId": "chess_char_2_22_b",
+        "chessId": "chess_char_2_21_b",
         "evolvePhase": 2,
         "level": 55,
         "skillLevel": 7,
@@ -7815,9 +8023,9 @@
             "equipMods": []
           }
         ],
-        "chessDesc": "<休整期结束时>使已激活的【突袭】层数<@ba.vup>+6</>",
+        "chessDesc": "售出价格为<@ba.vup>4</>",
         "garrisonIds": [
-          "garrison_209_b"
+          "garrison_250_b"
         ],
         "equipSlotNum": 2,
         "potentialSteps": [
@@ -8053,7 +8261,7 @@
     "tokenIds": [],
     "tiers": {
       "a": {
-        "chessId": "chess_char_3_26_a",
+        "chessId": "chess_char_3_25_a",
         "evolvePhase": 2,
         "level": 1,
         "skillLevel": 4,
@@ -8133,7 +8341,7 @@
         ]
       },
       "b": {
-        "chessId": "chess_char_3_26_b",
+        "chessId": "chess_char_3_25_b",
         "evolvePhase": 2,
         "level": 60,
         "skillLevel": 7,
@@ -8427,7 +8635,8 @@
     "shopLevel": 3,
     "bondIds": [
       "kjeragShip",
-      "emptyShip"
+      "emptyShip",
+      "swiftShip"
     ],
     "defaultSkillIndex": 1,
     "skillIds": [
@@ -8909,7 +9118,7 @@
     ],
     "tiers": {
       "a": {
-        "chessId": "chess_char_3_24_a",
+        "chessId": "chess_char_3_23_a",
         "evolvePhase": 2,
         "level": 1,
         "skillLevel": 4,
@@ -8990,7 +9199,7 @@
         ]
       },
       "b": {
-        "chessId": "chess_char_3_24_b",
+        "chessId": "chess_char_3_23_b",
         "evolvePhase": 2,
         "level": 60,
         "skillLevel": 7,
@@ -9159,7 +9368,7 @@
             "equipMods": []
           }
         ],
-        "chessDesc": "<休整期结束时> 本回合每获得过一名干员，使已激活的【炎】【聚合】层数<@ba.vup>+2</>（每回合至多叠加16层）",
+        "chessDesc": "<休整期结束时>本回合每获得过一名干员，使已激活的【炎】【聚合】层数<@ba.vup>+2</>（每回合至多叠加16层）",
         "garrisonIds": [
           "garrison_36_a"
         ],
@@ -9237,7 +9446,7 @@
             "equipMods": []
           }
         ],
-        "chessDesc": "<休整期结束时> 本回合每获得过一名干员，使已激活的【炎】【聚合】层数<@ba.vup>+4</>（每回合至多叠加32层）",
+        "chessDesc": "<休整期结束时>本回合每获得过一名干员，使已激活的【炎】【聚合】层数<@ba.vup>+4</>（每回合至多叠加32层）",
         "garrisonIds": [
           "garrison_36_b"
         ],
@@ -9282,7 +9491,7 @@
     "shopLevel": 3,
     "bondIds": [
       "iberiaShip",
-      "indomShip"
+      "skillfulShip"
     ],
     "defaultSkillIndex": 0,
     "skillIds": [
@@ -9763,9 +9972,9 @@
             "equipMods": []
           }
         ],
-        "chessDesc": "<获得时> 【谢拉格】层数<@ba.vup>+1</>（每次触发后升级，至多叠加12层）",
+        "chessDesc": "<战斗中>对每名敌人首次造成伤害时使目标陷入<@ba.vup>4秒</>寒冷",
         "garrisonIds": [
-          "garrison_50_a"
+          "garrison_88_a"
         ],
         "equipSlotNum": 2,
         "potentialSteps": [
@@ -9849,9 +10058,9 @@
             "equipMods": []
           }
         ],
-        "chessDesc": "<获得时> 【谢拉格】层数<@ba.vup>+1</>（每次触发后升级，至多叠加12层）",
+        "chessDesc": "<战斗中>对每名敌人首次造成伤害时使目标陷入<@ba.vup>8秒</>寒冷",
         "garrisonIds": [
-          "garrison_50_b"
+          "garrison_88_b"
         ],
         "equipSlotNum": 2,
         "potentialSteps": [
@@ -10199,7 +10408,7 @@
     ],
     "tiers": {
       "a": {
-        "chessId": "chess_char_3_22_a",
+        "chessId": "chess_char_3_21_a",
         "evolvePhase": 2,
         "level": 1,
         "skillLevel": 4,
@@ -10288,7 +10497,7 @@
         ]
       },
       "b": {
-        "chessId": "chess_char_3_22_b",
+        "chessId": "chess_char_3_21_b",
         "evolvePhase": 2,
         "level": 60,
         "skillLevel": 7,
@@ -10719,7 +10928,7 @@
     "tokenIds": [],
     "tiers": {
       "a": {
-        "chessId": "chess_char_3_21_a",
+        "chessId": "chess_char_3_20_a",
         "evolvePhase": 2,
         "level": 1,
         "skillLevel": 4,
@@ -10788,7 +10997,7 @@
         ]
       },
       "b": {
-        "chessId": "chess_char_3_21_b",
+        "chessId": "chess_char_3_20_b",
         "evolvePhase": 2,
         "level": 60,
         "skillLevel": 7,
@@ -11306,7 +11515,7 @@
     "tokenIds": [],
     "tiers": {
       "a": {
-        "chessId": "chess_char_3_23_a",
+        "chessId": "chess_char_3_22_a",
         "evolvePhase": 2,
         "level": 1,
         "skillLevel": 4,
@@ -11373,7 +11582,7 @@
         "equipSlotNum": 2
       },
       "b": {
-        "chessId": "chess_char_3_23_b",
+        "chessId": "chess_char_3_22_b",
         "evolvePhase": 2,
         "level": 60,
         "skillLevel": 7,
@@ -11486,7 +11695,7 @@
     "tokenIds": [],
     "tiers": {
       "a": {
-        "chessId": "chess_char_3_27_a",
+        "chessId": "chess_char_3_26_a",
         "evolvePhase": 2,
         "level": 1,
         "skillLevel": 4,
@@ -11564,7 +11773,7 @@
         ]
       },
       "b": {
-        "chessId": "chess_char_3_27_b",
+        "chessId": "chess_char_3_26_b",
         "evolvePhase": 2,
         "level": 60,
         "skillLevel": 7,
@@ -11750,9 +11959,9 @@
             "equipMods": []
           }
         ],
-        "chessDesc": "<获得时> 获得<@ba.vup>1</>次免费刷新（触发2次后升级，至多获得3次免费刷新）",
+        "chessDesc": "<获得时>自身所属盟约层数<@ba.vup>+6</>（无需激活盟约）",
         "garrisonIds": [
-          "garrison_74_a"
+          "garrison_239_a"
         ],
         "equipSlotNum": 2,
         "potentialSteps": [
@@ -11854,9 +12063,9 @@
             "equipMods": []
           }
         ],
-        "chessDesc": "<获得时> 获得<@ba.vup>1</>次免费刷新（触发2次后升级，至多获得3次免费刷新）",
+        "chessDesc": "<获得时>自身所属盟约层数<@ba.vup>+12</>（无需激活盟约）",
         "garrisonIds": [
-          "garrison_74_b"
+          "garrison_239_b"
         ],
         "equipSlotNum": 2,
         "potentialSteps": [
@@ -12152,6 +12361,200 @@
         "uniEquipId": "uniequip_002_udflow",
         "typeIcon": "SPT-X",
         "name": "基于咖啡的神经活性剂"
+      }
+    ]
+  },
+  {
+    "charId": "char_308_swire",
+    "name": "诗怀雅",
+    "appellation": "Swire",
+    "rarity": 5,
+    "profession": "WARRIOR",
+    "subProfessionId": "instructor",
+    "position": "MELEE",
+    "shopLevel": 3,
+    "bondIds": [
+      "yanShip"
+    ],
+    "defaultSkillIndex": 0,
+    "skillIds": [
+      "skchr_swire_1",
+      "skchr_swire_2"
+    ],
+    "tokenIds": [],
+    "tiers": {
+      "a": {
+        "chessId": "chess_char_3_27_a",
+        "evolvePhase": 2,
+        "level": 1,
+        "skillLevel": 4,
+        "potentialRank": 0,
+        "favorPoint": 0,
+        "uniEquipId": "uniequip_002_swire",
+        "uniEquipLevel": 0,
+        "attributes": {
+          "maxHp": 1378,
+          "atk": 551,
+          "def": 346,
+          "magicResistance": 0,
+          "attackSpeed": 100,
+          "baseAttackTime": 1.05,
+          "cost": 16,
+          "blockCnt": 2,
+          "respawnTime": 70
+        },
+        "rangeId": "2-2",
+        "trait": {
+          "index": -1,
+          "name": "",
+          "desc": "可以攻击到<@ba.kw>较远敌人</>，攻击自身未阻挡的敌人时攻击力提升至120%",
+          "prefabKey": null,
+          "rangeId": null,
+          "tokenKey": null,
+          "blackboard": {
+            "nums": {
+              "atk_scale": 1.2
+            }
+          },
+          "equipMods": []
+        },
+        "talents": [
+          {
+            "index": 0,
+            "name": "近距离作战指导",
+            "desc": "在场时周围8格内的近战友方单位攻击力+10%",
+            "prefabKey": "1",
+            "rangeId": "x-4",
+            "tokenKey": null,
+            "blackboard": {
+              "nums": {
+                "atk": 0.1
+              }
+            },
+            "equipMods": []
+          }
+        ],
+        "chessDesc": "<获得时>获得一枚“盟约之币”",
+        "garrisonIds": [
+          "garrison_136_a"
+        ],
+        "equipSlotNum": 2,
+        "potentialSteps": [
+          {
+            "rank": 3,
+            "attributes": {
+              "atk": 26
+            }
+          },
+          {
+            "rank": 4,
+            "talents": {
+              "0": {
+                "desc": "在场时周围8格内的近战友方单位攻击力+12%<@ba.talpu>（+2%）</>",
+                "blackboard": {
+                  "nums": {
+                    "atk": 0.12
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "b": {
+        "chessId": "chess_char_3_27_b",
+        "evolvePhase": 2,
+        "level": 60,
+        "skillLevel": 7,
+        "potentialRank": 0,
+        "favorPoint": 0,
+        "uniEquipId": "uniequip_002_swire",
+        "uniEquipLevel": 1,
+        "attributes": {
+          "maxHp": 1898.3037974683543,
+          "atk": 679.4177215189874,
+          "def": 396.0379746835443,
+          "magicResistance": 0,
+          "attackSpeed": 100,
+          "baseAttackTime": 1.05,
+          "cost": 16,
+          "blockCnt": 2,
+          "respawnTime": 70
+        },
+        "rangeId": "2-2",
+        "trait": {
+          "index": -1,
+          "name": "",
+          "desc": "可以攻击到<@ba.kw>较远敌人</>，攻击自身未阻挡的敌人时攻击力提升至<@ba.kw>{atk_scale:0%}</>",
+          "prefabKey": null,
+          "rangeId": null,
+          "tokenKey": null,
+          "blackboard": {
+            "nums": {
+              "atk_scale": 1.3
+            }
+          },
+          "equipMods": [
+            {
+              "equipId": "uniequip_002_swire",
+              "mode": "data_only",
+              "target": "TRAIT_DATA_ONLY"
+            }
+          ]
+        },
+        "talents": [
+          {
+            "index": 0,
+            "name": "近距离作战指导",
+            "desc": "在场时周围8格内的近战友方单位攻击力+10%",
+            "prefabKey": "1",
+            "rangeId": "x-4",
+            "tokenKey": null,
+            "blackboard": {
+              "nums": {
+                "atk": 0.1
+              }
+            },
+            "equipMods": []
+          }
+        ],
+        "chessDesc": "<获得时>获得两枚“盟约之币”",
+        "garrisonIds": [
+          "garrison_136_b"
+        ],
+        "equipSlotNum": 2,
+        "potentialSteps": [
+          {
+            "rank": 3,
+            "attributes": {
+              "atk": 26
+            }
+          },
+          {
+            "rank": 4,
+            "talents": {
+              "0": {
+                "desc": "在场时周围8格内的近战友方单位攻击力+12%<@ba.talpu>（+2%）</>",
+                "blackboard": {
+                  "nums": {
+                    "atk": 0.12
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "images": {
+      "avatar": "assets/char/char_308_swire.webp",
+      "portrait": "assets/portrait/char_308_swire.webp"
+    },
+    "uniEquips": [
+      {
+        "uniEquipId": "uniequip_002_swire",
+        "typeIcon": "INS-X",
+        "name": "防身口红"
       }
     ]
   },
@@ -12818,210 +13221,6 @@
     ]
   },
   {
-    "charId": "char_455_nothin",
-    "name": "乌有",
-    "appellation": "Mr.Nothing",
-    "rarity": 5,
-    "profession": "SPECIAL",
-    "subProfessionId": "merchant",
-    "position": "MELEE",
-    "shopLevel": 3,
-    "bondIds": [
-      "yanShip"
-    ],
-    "defaultSkillIndex": 1,
-    "skillIds": [
-      "skchr_nothin_1",
-      "skchr_nothin_2"
-    ],
-    "tokenIds": [],
-    "tiers": {
-      "a": {
-        "chessId": "chess_char_3_20_a",
-        "evolvePhase": 2,
-        "level": 1,
-        "skillLevel": 4,
-        "potentialRank": 0,
-        "favorPoint": 0,
-        "uniEquipId": "uniequip_002_nothin",
-        "uniEquipLevel": 0,
-        "attributes": {
-          "maxHp": 1894,
-          "atk": 601,
-          "def": 336,
-          "magicResistance": 0,
-          "attackSpeed": 100,
-          "baseAttackTime": 1,
-          "cost": 8,
-          "blockCnt": 1,
-          "respawnTime": 25
-        },
-        "rangeId": "1-1",
-        "trait": {
-          "index": -1,
-          "name": "",
-          "desc": "再部署时间<@ba.kw>减少</>，撤退时不返还<@ba.kw>部署费用</>，在场时每3秒<@ba.kw>消耗</>3点部署费用（不足时自动撤退）",
-          "prefabKey": null,
-          "rangeId": null,
-          "tokenKey": null,
-          "blackboard": {
-            "nums": {
-              "interval": 3,
-              "cost": -3
-            }
-          },
-          "equipMods": []
-        },
-        "talents": [
-          {
-            "index": 0,
-            "name": "出其不意",
-            "desc": "如果4秒内没有主动攻击过，下一次攻击的攻击力提升至150%并<$ba.stun>晕眩</>目标4秒",
-            "prefabKey": "1",
-            "rangeId": null,
-            "tokenKey": null,
-            "blackboard": {
-              "nums": {
-                "delay": 4,
-                "atk_scale": 1.5,
-                "stun": 4
-              }
-            },
-            "equipMods": []
-          }
-        ],
-        "chessDesc": "<获得时>获得一枚“盟约之币”",
-        "garrisonIds": [
-          "garrison_136_a"
-        ],
-        "equipSlotNum": 2,
-        "potentialSteps": [
-          {
-            "rank": 3,
-            "attributes": {
-              "atk": 25
-            }
-          },
-          {
-            "rank": 4,
-            "talents": {
-              "0": {
-                "desc": "如果4秒内没有主动攻击过，下一次攻击的攻击力提升至155%<@ba.talpu>（+5%）</>并<$ba.stun>晕眩</>目标4秒",
-                "blackboard": {
-                  "nums": {
-                    "delay": 4,
-                    "atk_scale": 1.55,
-                    "stun": 4
-                  }
-                }
-              }
-            }
-          }
-        ]
-      },
-      "b": {
-        "chessId": "chess_char_3_20_b",
-        "evolvePhase": 2,
-        "level": 60,
-        "skillLevel": 7,
-        "potentialRank": 0,
-        "favorPoint": 0,
-        "uniEquipId": "uniequip_002_nothin",
-        "uniEquipLevel": 1,
-        "attributes": {
-          "maxHp": 2420.4050632911394,
-          "atk": 738.6075949367089,
-          "def": 380.8101265822785,
-          "magicResistance": 0,
-          "attackSpeed": 100,
-          "baseAttackTime": 1,
-          "cost": 8,
-          "blockCnt": 1,
-          "respawnTime": 25
-        },
-        "rangeId": "1-1",
-        "trait": {
-          "index": -1,
-          "name": "",
-          "desc": "再部署时间<@ba.kw>减少</>，撤退时不返还<@ba.kw>部署费用</>，在场时每3秒消耗<@ba.kw>2</>点部署费用（不足时自动撤退）",
-          "prefabKey": null,
-          "rangeId": null,
-          "tokenKey": null,
-          "blackboard": {
-            "nums": {
-              "interval": 3,
-              "cost": -2
-            }
-          },
-          "equipMods": [
-            {
-              "equipId": "uniequip_002_nothin",
-              "mode": "data_only",
-              "target": "TRAIT_DATA_ONLY"
-            }
-          ]
-        },
-        "talents": [
-          {
-            "index": 0,
-            "name": "出其不意",
-            "desc": "如果4秒内没有主动攻击过，下一次攻击的攻击力提升至150%并<$ba.stun>晕眩</>目标4秒",
-            "prefabKey": "1",
-            "rangeId": null,
-            "tokenKey": null,
-            "blackboard": {
-              "nums": {
-                "delay": 4,
-                "atk_scale": 1.5,
-                "stun": 4
-              }
-            },
-            "equipMods": []
-          }
-        ],
-        "chessDesc": "<获得时>获得两枚“盟约之币”",
-        "garrisonIds": [
-          "garrison_136_b"
-        ],
-        "equipSlotNum": 2,
-        "potentialSteps": [
-          {
-            "rank": 3,
-            "attributes": {
-              "atk": 25
-            }
-          },
-          {
-            "rank": 4,
-            "talents": {
-              "0": {
-                "desc": "如果4秒内没有主动攻击过，下一次攻击的攻击力提升至155%<@ba.talpu>（+5%）</>并<$ba.stun>晕眩</>目标4秒",
-                "blackboard": {
-                  "nums": {
-                    "delay": 4,
-                    "atk_scale": 1.55,
-                    "stun": 4
-                  }
-                }
-              }
-            }
-          }
-        ]
-      }
-    },
-    "images": {
-      "avatar": "assets/char/char_455_nothin.webp",
-      "portrait": "assets/portrait/char_455_nothin.webp"
-    },
-    "uniEquips": [
-      {
-        "uniEquipId": "uniequip_002_nothin",
-        "typeIcon": "MER-X",
-        "name": "“檐下听雨”"
-      }
-    ]
-  },
-  {
     "charId": "char_423_blemsh",
     "name": "瑕光",
     "appellation": "Blemishine",
@@ -13681,7 +13880,7 @@
     "tokenIds": [],
     "tiers": {
       "a": {
-        "chessId": "chess_char_3_25_a",
+        "chessId": "chess_char_3_24_a",
         "evolvePhase": 2,
         "level": 1,
         "skillLevel": 4,
@@ -13758,7 +13957,7 @@
         ]
       },
       "b": {
-        "chessId": "chess_char_3_25_b",
+        "chessId": "chess_char_3_24_b",
         "evolvePhase": 2,
         "level": 60,
         "skillLevel": 7,
@@ -15900,8 +16099,7 @@
     "position": "MELEE",
     "shopLevel": 4,
     "bondIds": [
-      "egirShip",
-      "indomShip"
+      "egirShip"
     ],
     "defaultSkillIndex": 1,
     "skillIds": [
@@ -16930,8 +17128,7 @@
     "position": "RANGED",
     "shopLevel": 4,
     "bondIds": [
-      "lethaniaShip",
-      "preciShip"
+      "lethaniaShip"
     ],
     "defaultSkillIndex": 1,
     "skillIds": [
@@ -17011,7 +17208,7 @@
             "equipMods": []
           }
         ],
-        "chessDesc": "<战斗中>攻击范围内每有一名敌人被击倒使已激活的【莱塔尼亚】【精准】层数<@ba.vup>+1</>（每回合至多叠加8层）",
+        "chessDesc": "<战斗中>攻击范围内每有一名敌人被击倒使已激活的【莱塔尼亚】层数<@ba.vup>+1</>（每回合至多叠加14层）",
         "garrisonIds": [
           "garrison_08_a"
         ],
@@ -17134,7 +17331,7 @@
             ]
           }
         ],
-        "chessDesc": "<战斗中>攻击范围内每有一名敌人被击倒使已激活的【莱塔尼亚】【精准】层数<@ba.vup>+2</>（每回合至多叠加16层）",
+        "chessDesc": "<战斗中>攻击范围内每有一名敌人被击倒使已激活的【莱塔尼亚】层数<@ba.vup>+2</>（每回合至多叠加28层）",
         "garrisonIds": [
           "garrison_08_b"
         ],
@@ -17501,7 +17698,7 @@
             "equipMods": []
           }
         ],
-        "chessDesc": "<战斗中>每次开启技能时使自身已激活的盟约层数<@ba.vup>+4</>（每场战斗至多叠加12层）",
+        "chessDesc": "<战斗中>每次开启技能时使自身已激活的盟约层数<@ba.vup>+4</>（每场战斗至多叠加8层）",
         "garrisonIds": [
           "garrison_101_a"
         ],
@@ -17601,7 +17798,7 @@
             "equipMods": []
           }
         ],
-        "chessDesc": "<战斗中>每次开启技能时使自身已激活的盟约层数<@ba.vup>+8</>（每场战斗至多叠加24层）",
+        "chessDesc": "<战斗中>每次开启技能时使自身已激活的盟约层数<@ba.vup>+8</>（每场战斗至多叠加16层）",
         "garrisonIds": [
           "garrison_101_b"
         ],
@@ -17700,8 +17897,7 @@
     "position": "RANGED",
     "shopLevel": 4,
     "bondIds": [
-      "kjeragShip",
-      "swiftShip"
+      "kjeragShip"
     ],
     "defaultSkillIndex": 1,
     "skillIds": [
@@ -18623,7 +18819,7 @@
             "equipMods": []
           }
         ],
-        "chessDesc": "<战斗中>部署时使已激活的【萨尔贡】【不屈】盟约层数+4（每回合至多叠加12层）",
+        "chessDesc": "<战斗中>部署时使已激活的【萨尔贡】【不屈】盟约层数+6（每回合至多叠加12层）",
         "garrisonIds": [
           "garrison_162_a"
         ],
@@ -18725,7 +18921,7 @@
             "equipMods": []
           }
         ],
-        "chessDesc": "<战斗中>部署时使已激活的【萨尔贡】【不屈】盟约层数+8（每回合至多叠加24层）",
+        "chessDesc": "<战斗中>部署时使已激活的【萨尔贡】【不屈】盟约层数+12（每回合至多叠加24层）",
         "garrisonIds": [
           "garrison_162_b"
         ],
@@ -19391,8 +19587,7 @@
     "position": "RANGED",
     "shopLevel": 4,
     "bondIds": [
-      "ursusShip",
-      "arcaneShip"
+      "ursusShip"
     ],
     "defaultSkillIndex": 2,
     "skillIds": [
@@ -20474,8 +20669,7 @@
     "position": "MELEE",
     "shopLevel": 4,
     "bondIds": [
-      "yanShip",
-      "steadShip"
+      "yanShip"
     ],
     "defaultSkillIndex": 2,
     "skillIds": [
@@ -21082,9 +21276,9 @@
             "equipMods": []
           }
         ],
-        "chessDesc": "<战斗中>【迅捷】每叠加3层，本干员攻击力<@ba.vup>+1%</>",
+        "chessDesc": "<休整期结束时>使已激活的【迅捷】层数<@ba.vup>+12</>",
         "garrisonIds": [
-          "garrison_231_a"
+          "garrison_245_a"
         ],
         "equipSlotNum": 2,
         "potentialSteps": [
@@ -21182,9 +21376,9 @@
             "equipMods": []
           }
         ],
-        "chessDesc": "<战斗中>【迅捷】每叠加3层，本干员攻击力<@ba.vup>+2%</>",
+        "chessDesc": "<休整期结束时>使已激活的【迅捷】层数<@ba.vup>+24</>",
         "garrisonIds": [
-          "garrison_231_b"
+          "garrison_245_b"
         ],
         "equipSlotNum": 2,
         "potentialSteps": [
@@ -21637,7 +21831,8 @@
     "position": "MELEE",
     "shopLevel": 5,
     "bondIds": [
-      "iberiaShip"
+      "iberiaShip",
+      "soloShip"
     ],
     "defaultSkillIndex": 2,
     "skillIds": [
@@ -21712,10 +21907,9 @@
             "equipMods": []
           }
         ],
-        "chessDesc": "<战斗中>周围12格每有一名敌人被击倒自身回复<@ba.vup>3</>点技力",
+        "chessDesc": "<战斗中>【伊比利亚】每叠加2层，本干员攻击力<@ba.vup>+1%</>",
         "garrisonIds": [
-          "garrison_167_a",
-          "garrison_169_a"
+          "garrison_167_a"
         ],
         "equipSlotNum": 2,
         "potentialSteps": [
@@ -21814,10 +22008,9 @@
             "equipMods": []
           }
         ],
-        "chessDesc": "<战斗中>周围12格每有一名敌人被击倒自身回复<@ba.vup>6</>点技力",
+        "chessDesc": "<战斗中>【伊比利亚】每叠加1层，本干员攻击力<@ba.vup>+1%</>",
         "garrisonIds": [
-          "garrison_167_b",
-          "garrison_169_b"
+          "garrison_167_b"
         ],
         "equipSlotNum": 2,
         "potentialSteps": [
@@ -22012,7 +22205,7 @@
             "equipMods": []
           }
         ],
-        "chessDesc": "<战斗中>【叙拉古】【突袭】每叠加3层，本干员攻击力<@ba.vup>+1%</>",
+        "chessDesc": "<战斗中>【叙拉古】【突袭】每叠加2层，本干员攻击力<@ba.vup>+1%</>",
         "garrisonIds": [
           "garrison_78_a"
         ],
@@ -22139,7 +22332,7 @@
             "equipMods": []
           }
         ],
-        "chessDesc": "<战斗中>【叙拉古】【突袭】每叠加3层，本干员攻击力<@ba.vup>+2%</>",
+        "chessDesc": "<战斗中>【叙拉古】【突袭】每叠加2层，本干员攻击力<@ba.vup>+2%</>",
         "garrisonIds": [
           "garrison_78_b"
         ],
@@ -22536,9 +22729,10 @@
             "equipMods": []
           }
         ],
-        "chessDesc": "<战斗中>攻击范围内每有一名敌人被击倒使已激活的【乌萨斯】【迅捷】层数<@ba.vup>+1</>（每场战斗至多叠加16层）",
+        "chessDesc": "<战斗中>攻击范围内每有一名敌人被击倒使已激活的【乌萨斯】层数<@ba.vup>+1</>（每场战斗至多叠加16层），【迅捷】层数<@ba.vup>+1</>（每场战斗至多叠加8层）",
         "garrisonIds": [
-          "garrison_190_a"
+          "garrison_190_a",
+          "garrison_246_a"
         ],
         "equipSlotNum": 2,
         "potentialSteps": [
@@ -22647,9 +22841,10 @@
             "equipMods": []
           }
         ],
-        "chessDesc": "<战斗中>攻击范围内每有一名敌人被击倒使已激活的【乌萨斯】【迅捷】层数<@ba.vup>+2</>（每场战斗至多叠加32层）",
+        "chessDesc": "<战斗中>攻击范围内每有一名敌人被击倒使已激活的【乌萨斯】层数<@ba.vup>+2</>（每场战斗至多叠加32层），【迅捷】层数<@ba.vup>+2</>（每场战斗至多叠加16层）",
         "garrisonIds": [
-          "garrison_190_b"
+          "garrison_190_b",
+          "garrison_246_b"
         ],
         "equipSlotNum": 2,
         "potentialSteps": [
@@ -23293,7 +23488,7 @@
             "equipMods": []
           }
         ],
-        "chessDesc": "<休整期结束时>使已激活的【伊比利亚】叠加等同于场上所有干员售出价格的层数（每回合至多叠加12层）",
+        "chessDesc": "<休整期结束时>使已激活的【伊比利亚】【奥术】叠加等同于场上所有干员售出价格的层数（每回合至多叠加16层）",
         "garrisonIds": [
           "garrison_32_a"
         ],
@@ -23411,7 +23606,7 @@
             "equipMods": []
           }
         ],
-        "chessDesc": "<休整期结束时>使已激活的【伊比利亚】叠加等同于场上所有干员售出价格2倍的层数（每回合至多叠加24层）",
+        "chessDesc": "<休整期结束时>使已激活的【伊比利亚】【奥术】叠加等同于场上所有干员售出价格2倍的层数（每回合至多叠加32层）",
         "garrisonIds": [
           "garrison_32_b"
         ],
@@ -23605,7 +23800,7 @@
             "equipMods": []
           }
         ],
-        "chessDesc": "<休整期结束时> 本回合每获得过一名干员，使已激活的【投资人】层数<@ba.vup>+2</>（每回合至多叠加16层）",
+        "chessDesc": "<休整期结束时>本回合每获得过一名干员，使已激活的【投资人】层数<@ba.vup>+2</>（每回合至多叠加16层）",
         "garrisonIds": [
           "garrison_125_a"
         ],
@@ -23731,7 +23926,7 @@
             ]
           }
         ],
-        "chessDesc": "<休整期结束时> 本回合每获得过一名干员，使已激活的【投资人】层数<@ba.vup>+4</>（每回合至多叠加32层）",
+        "chessDesc": "<休整期结束时>本回合每获得过一名干员，使已激活的【投资人】层数<@ba.vup>+4</>（每回合至多叠加32层）",
         "garrisonIds": [
           "garrison_125_b"
         ],
@@ -23868,7 +24063,7 @@
             "equipMods": []
           }
         ],
-        "chessDesc": "<战斗中>【炎】【投资人】每叠加3层，本干员攻击力<@ba.vup>+1%</>",
+        "chessDesc": "<休整期结束时>使下个休整期额外获得<@ba.vup>1</>资金（此特质在整备区也生效）",
         "garrisonIds": [
           "garrison_40_a"
         ],
@@ -23972,7 +24167,7 @@
             "equipMods": []
           }
         ],
-        "chessDesc": "<战斗中>【炎】【投资人】每叠加3层，本干员攻击力<@ba.vup>+2%</>",
+        "chessDesc": "<休整期结束时>使下个休整期额外获得<@ba.vup>2</>资金（此特质在整备区也生效）",
         "garrisonIds": [
           "garrison_40_b"
         ],
@@ -24238,7 +24433,7 @@
             "equipMods": []
           }
         ],
-        "chessDesc": "<战斗中>身前一格【谢拉格】【灵巧】干员每场战斗的叠层上限<@ba.vup>+75%</>",
+        "chessDesc": "<战斗中>自身及身前一格【谢拉格】【灵巧】干员每场战斗的叠层上限<@ba.vup>+75%</>",
         "garrisonIds": [
           "garrison_226_a",
           "garrison_227_a"
@@ -24444,7 +24639,7 @@
             ]
           }
         ],
-        "chessDesc": "<战斗中>身前一格【谢拉格】【灵巧】干员每场战斗的叠层上限<@ba.vup>+150%</>",
+        "chessDesc": "<战斗中>自身及身前一格【谢拉格】【灵巧】干员每场战斗的叠层上限<@ba.vup>+150%</>",
         "garrisonIds": [
           "garrison_226_b",
           "garrison_228_b"
@@ -24503,7 +24698,8 @@
     "position": "RANGED",
     "shopLevel": 5,
     "bondIds": [
-      "siracusaShip"
+      "siracusaShip",
+      "docShip"
     ],
     "defaultSkillIndex": 2,
     "skillIds": [
@@ -26439,7 +26635,8 @@
     "position": "RANGED",
     "shopLevel": 5,
     "bondIds": [
-      "arcaneShip"
+      "arcaneShip",
+      "swiftShip"
     ],
     "defaultSkillIndex": 2,
     "skillIds": [
@@ -26518,7 +26715,7 @@
             "equipMods": []
           }
         ],
-        "chessDesc": "<休整期结束时> 本回合每消耗3资金，使已激活的【奥术】层数<@ba.vup>+2</>（每回合至多叠加18层）",
+        "chessDesc": "<休整期结束时>本回合每消耗3资金，使已激活的【奥术】层数<@ba.vup>+2</>（每回合至多叠加18层）",
         "garrisonIds": [
           "garrison_121_a"
         ],
@@ -26617,7 +26814,7 @@
             "equipMods": []
           }
         ],
-        "chessDesc": "<休整期结束时> 本回合每消耗3资金，使已激活的【奥术】层数<@ba.vup>+4</>（每回合至多叠加36层）",
+        "chessDesc": "<休整期结束时>本回合每消耗3资金，使已激活的【奥术】层数<@ba.vup>+4</>（每回合至多叠加36层）",
         "garrisonIds": [
           "garrison_121_b"
         ],
@@ -27674,9 +27871,10 @@
             "equipMods": []
           }
         ],
-        "chessDesc": "<休整期结束时>整备区每有一名干员，使已激活的【卡西米尔】【迅捷】层数<@ba.vup>+1</>",
+        "chessDesc": "<休整期结束时>整备区每有一名干员，使已激活的【卡西米尔】层数<@ba.vup>+2</>，【迅捷】层数<@ba.vup>+1</>",
         "garrisonIds": [
-          "garrison_100_a"
+          "garrison_100_a",
+          "garrison_242_a"
         ],
         "equipSlotNum": 2,
         "potentialSteps": [
@@ -27788,9 +27986,10 @@
             ]
           }
         ],
-        "chessDesc": "<休整期结束时>整备区每有一名干员，使已激活的【卡西米尔】【迅捷】层数<@ba.vup>+2</>",
+        "chessDesc": "<休整期结束时>整备区每有一名干员，使已激活的【卡西米尔】层数<@ba.vup>+4</>，【迅捷】层数<@ba.vup>+2</>",
         "garrisonIds": [
-          "garrison_100_b"
+          "garrison_100_b",
+          "garrison_242_b"
         ],
         "equipSlotNum": 2,
         "potentialSteps": [
@@ -27970,9 +28169,9 @@
             "equipMods": []
           }
         ],
-        "chessDesc": "<战斗中>【灵巧】【不屈】每叠加3层，本干员攻击力<@ba.vup>+1%</>",
+        "chessDesc": "<休整期结束时>使自身已激活的盟约层数<@ba.vup>+12</>",
         "garrisonIds": [
-          "garrison_105_a"
+          "garrison_243_a"
         ],
         "equipSlotNum": 2,
         "potentialSteps": [
@@ -28110,9 +28309,9 @@
             "equipMods": []
           }
         ],
-        "chessDesc": "<战斗中>【灵巧】【不屈】每叠加3层，本干员攻击力<@ba.vup>+2%</>",
+        "chessDesc": "<休整期结束时>使自身已激活的盟约层数<@ba.vup>+24</>",
         "garrisonIds": [
-          "garrison_105_b"
+          "garrison_243_b"
         ],
         "equipSlotNum": 2,
         "potentialSteps": [
@@ -29499,7 +29698,8 @@
     "position": "RANGED",
     "shopLevel": 6,
     "bondIds": [
-      "siracusaShip"
+      "siracusaShip",
+      "arcaneShip"
     ],
     "defaultSkillIndex": 2,
     "skillIds": [
@@ -30113,9 +30313,10 @@
             "equipMods": []
           }
         ],
-        "chessDesc": "<战斗中>【卡西米尔】【谢拉格】【莱塔尼亚】每叠加6层，本干员技力自然回复速度<@ba.vup>+0.01</>/秒，生命上限<@ba.vup>+1%</>",
+        "chessDesc": "<获得时>自身所属盟约层数<@ba.vup>+8</>（无需激活盟约）\\n<战斗中>部署时使自身已激活的盟约层数<@ba.vup>+8</>（每场战斗至多叠加24层）",
         "garrisonIds": [
-          "garrison_232_a"
+          "garrison_238_a",
+          "garrison_240_a"
         ],
         "equipSlotNum": 2,
         "potentialSteps": [
@@ -30235,9 +30436,10 @@
             "equipMods": []
           }
         ],
-        "chessDesc": "<战斗中>【卡西米尔】【谢拉格】【莱塔尼亚】每叠加3层，本干员技力自然回复速度<@ba.vup>+0.01</>/秒，生命上限<@ba.vup>+1%</>",
+        "chessDesc": "<获得时>自身所属盟约层数<@ba.vup>+16</>（无需激活盟约）\\n<战斗中>部署时使自身已激活的盟约层数<@ba.vup>+16</>（每场战斗至多叠加48层）",
         "garrisonIds": [
-          "garrison_232_b"
+          "garrison_238_b",
+          "garrison_240_b"
         ],
         "equipSlotNum": 2,
         "potentialSteps": [
@@ -30922,7 +31124,8 @@
     "position": "RANGED",
     "shopLevel": 6,
     "bondIds": [
-      "preciShip"
+      "preciShip",
+      "swiftShip"
     ],
     "defaultSkillIndex": 2,
     "skillIds": [
@@ -30999,7 +31202,7 @@
             "equipMods": []
           }
         ],
-        "chessDesc": "<战斗中>【精准】每叠加4层，本干员技力自然回复速度<@ba.vup>+0.01</>/秒",
+        "chessDesc": "<战斗中>【精准】【迅捷】每叠加5层，本干员攻击力<@ba.vup>+1%</>",
         "garrisonIds": [
           "garrison_234_a"
         ],
@@ -31108,7 +31311,7 @@
             ]
           }
         ],
-        "chessDesc": "<战斗中>【精准】每叠加2层，本干员技力自然回复速度<@ba.vup>+0.01</>/秒",
+        "chessDesc": "<战斗中>【精准】【迅捷】每叠加5层，本干员攻击力<@ba.vup>+2%</>",
         "garrisonIds": [
           "garrison_234_b"
         ],
@@ -31134,7 +31337,108 @@
               }
             }
           }
-        ]
+        ],
+        "uniEquipVariants": {
+          "uniequip_003_lemuen": {
+            "attributes": {
+              "maxHp": 1350.2471910112358,
+              "def": 184.2134831460674
+            },
+            "trait": {
+              "desc": "优先攻击攻击范围内<@ba.kw>防御力最低</>的敌方单位\n攻击越远的敌人造成的伤害越高（最高提升<@ba.kw>{damage_scale:0%}</>）",
+              "blackboard": {
+                "nums": {
+                  "max_dist": 4.5,
+                  "min_dist": 1,
+                  "damage_scale": 0.15
+                }
+              },
+              "equipMods": [
+                {
+                  "equipId": "uniequip_003_lemuen",
+                  "mode": "data_only",
+                  "target": "TRAIT_DATA_ONLY"
+                }
+              ]
+            },
+            "talents": {
+              "0": {
+                "desc": "精英或领袖敌人在拉特兰干员的攻击范围内停留超过6秒后被通缉，受到来自拉特兰干员的伤害提升22%，来自蕾缪安的伤害改为提升32%；蕾缪安可以攻击到所有被通缉的目标",
+                "blackboard": {
+                  "nums": {
+                    "interval": 6,
+                    "damage_scale": 1.22,
+                    "damage_scale_add": 0.1
+                  }
+                },
+                "equipMods": [
+                  {
+                    "equipId": "uniequip_003_lemuen",
+                    "mode": "override",
+                    "target": "TALENT"
+                  }
+                ]
+              },
+              "1": {
+                "desc": "在场20秒后，攻击力+10%，自身弹药类技能弹药上限+1",
+                "blackboard": {
+                  "nums": {
+                    "interval": 20,
+                    "atk": 0.1,
+                    "add_count": 1,
+                    "ex_add_count": 0
+                  }
+                },
+                "equipMods": []
+              },
+              "2": {
+                "index": -1,
+                "name": "",
+                "desc": "",
+                "prefabKey": "10_root",
+                "rangeId": null,
+                "tokenKey": null,
+                "blackboard": {
+                  "nums": {
+                    "max_dist": 4.5,
+                    "min_dist": 1,
+                    "damage_scale": 0.15
+                  }
+                },
+                "equipMods": [
+                  {
+                    "equipId": "uniequip_003_lemuen",
+                    "mode": "add",
+                    "target": "TALENT"
+                  }
+                ]
+              }
+            },
+            "potentialSteps": [
+              {
+                "rank": 3,
+                "attributes": {
+                  "atk": 46
+                }
+              },
+              {
+                "rank": 4,
+                "talents": {
+                  "0": {
+                    "desc": "精英或领袖敌人在拉特兰干员的攻击范围内停留超过4<@ba.talpu>（-2）</>秒后被通缉，受到来自拉特兰干员的伤害提升25%<@ba.talpu>（+3%）</>，来自蕾缪安的伤害改为提升35%<@ba.talpu>（+3%）</>；蕾缪安可以攻击到所有被通缉的目标",
+                    "blackboard": {
+                      "nums": {
+                        "interval": 4,
+                        "damage_scale": 1.25,
+                        "damage_scale_add": 0.1
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
       }
     },
     "images": {
@@ -31146,6 +31450,11 @@
         "uniEquipId": "uniequip_002_lemuen",
         "typeIcon": "DEA-Y",
         "name": "“弹匣与花窗”"
+      },
+      {
+        "uniEquipId": "uniequip_003_lemuen",
+        "typeIcon": "DEA-X",
+        "name": "胜算"
       }
     ]
   },
@@ -32949,7 +33258,7 @@
             "equipMods": []
           }
         ],
-        "chessDesc": "<战斗中>每击倒一名敌人使已激活的【突袭】【不屈】层数<@ba.vup>+4</>（每回合至多叠加16层）",
+        "chessDesc": "<战斗中>部署时使已激活的【突袭】【不屈】层数<@ba.vup>+4</>（每回合至多叠加16层）",
         "garrisonIds": [
           "garrison_117_a"
         ],
@@ -33067,7 +33376,7 @@
             ]
           }
         ],
-        "chessDesc": "<战斗中>每击倒一名敌人使已激活的【突袭】【不屈】层数<@ba.vup>+8</>（每回合至多叠加32层）",
+        "chessDesc": "<战斗中>部署时使已激活的【突袭】【不屈】层数<@ba.vup>+8</>（每回合至多叠加32层）",
         "garrisonIds": [
           "garrison_117_b"
         ],
@@ -34506,7 +34815,7 @@
             "equipMods": []
           }
         ],
-        "chessDesc": "<休整期结束时> 本回合每获得过一名干员，使已激活的【炎】【奥术】层数<@ba.vup>+2</>（每回合至多叠加24层）",
+        "chessDesc": "<休整期结束时>本回合每获得过一名干员，使已激活的【炎】【奥术】层数<@ba.vup>+2</>（每回合至多叠加24层）",
         "garrisonIds": [
           "garrison_128_a"
         ],
@@ -34628,7 +34937,7 @@
             ]
           }
         ],
-        "chessDesc": "<休整期结束时> 本回合每获得过一名干员，使已激活的【炎】【奥术】层数<@ba.vup>+4</>（每回合至多叠加48层）",
+        "chessDesc": "<休整期结束时>本回合每获得过一名干员，使已激活的【炎】【奥术】层数<@ba.vup>+4</>（每回合至多叠加48层）",
         "garrisonIds": [
           "garrison_128_b"
         ],
@@ -35474,7 +35783,7 @@
             "equipMods": []
           }
         ],
-        "chessDesc": "<休整期结束时>使已激活的【伊比利亚】【迅捷】层数<@ba.vup>+12</>",
+        "chessDesc": "<休整期结束时>使已激活的【伊比利亚】【迅捷】层数<@ba.vup>+16</>",
         "garrisonIds": [
           "garrison_33_a"
         ],
@@ -35604,7 +35913,7 @@
             ]
           }
         ],
-        "chessDesc": "<休整期结束时>使已激活的【伊比利亚】【迅捷】层数<@ba.vup>+24</>",
+        "chessDesc": "<休整期结束时>使已激活的【伊比利亚】【迅捷】层数<@ba.vup>+32</>",
         "garrisonIds": [
           "garrison_33_b"
         ],
@@ -35631,7 +35940,100 @@
               }
             }
           }
-        ]
+        ],
+        "uniEquipVariants": {
+          "uniequip_003_thorn2": {
+            "attributes": {
+              "maxHp": 1089.741573033708,
+              "atk": 533.6404494382023,
+              "def": 116.26966292134831
+            },
+            "trait": {
+              "desc": "可以投掷<@ba.kw>炼金单元</>协助作战\n每次投掷炼金单元的瞬间，攻击力提升至<@ba.kw>115%</>",
+              "blackboard": {
+                "nums": {
+                  "atk_up": 1.15
+                }
+              },
+              "equipMods": [
+                {
+                  "equipId": "uniequip_003_thorn2",
+                  "mode": "override",
+                  "target": "TRAIT"
+                }
+              ]
+            },
+            "talents": {
+              "0": {
+                "desc": "攻击力+10%，攻击范围内存在其他干员时，自身投掷的炼金单元持续时间延长3秒",
+                "blackboard": {
+                  "nums": {
+                    "projectile_extend": 3,
+                    "projectile_extend_max": 3,
+                    "atk": 0.1
+                  }
+                },
+                "equipMods": []
+              },
+              "1": {
+                "desc": "在场时，所有友方单位攻击速度+10，敌方单位攻击速度-10；自身部署时向攻击范围内正前方最远地块投掷一个特殊炼金单元，处于特殊炼金单元落点与周围8格内，以及位于连续5格或以上直线道路的友方和敌方单位受到的攻击速度效果翻倍；自身离场时，未构成围绕区域的特殊炼金单元消失",
+                "blackboard": {
+                  "nums": {
+                    "attack_speed_ally": 10,
+                    "attack_speed_enemy": -10,
+                    "cnt": 5,
+                    "attack_speed_ally_extra": 10,
+                    "attack_speed_enemy_extra": -10
+                  }
+                },
+                "equipMods": [
+                  {
+                    "equipId": "uniequip_003_thorn2",
+                    "mode": "data_only",
+                    "target": "TALENT_DATA_ONLY"
+                  }
+                ]
+              },
+              "2": {
+                "name": "视界",
+                "prefabKey": "10_root",
+                "blackboard": {
+                  "nums": {}
+                },
+                "equipMods": [
+                  {
+                    "equipId": "uniequip_003_thorn2",
+                    "mode": "add",
+                    "target": "TALENT"
+                  }
+                ]
+              }
+            },
+            "potentialSteps": [
+              {
+                "rank": 3,
+                "attributes": {
+                  "magicResistance": 12
+                }
+              },
+              {
+                "rank": 4,
+                "talents": {
+                  "0": {
+                    "desc": "攻击力+14%<@ba.talpu>（+4%）</>，攻击范围内存在其他干员时，自身投掷的炼金单元持续时间延长4<@ba.talpu>（+1）</>秒",
+                    "blackboard": {
+                      "nums": {
+                        "projectile_extend": 4,
+                        "projectile_extend_max": 4,
+                        "atk": 0.14
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
       }
     },
     "images": {
@@ -35643,6 +36045,11 @@
         "uniEquipId": "uniequip_002_thorn2",
         "typeIcon": "ALC-X",
         "name": "三面的金币"
+      },
+      {
+        "uniEquipId": "uniequip_003_thorn2",
+        "typeIcon": "ALC-Y",
+        "name": "“边界感”"
       }
     ]
   },

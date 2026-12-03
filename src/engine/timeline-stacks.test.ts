@@ -188,7 +188,7 @@ it('零触发概率与未配迅捷的时间过程相同', () => {
   expect(zero.killTimeSec).toBe(baseline.killTimeSec);
 });
 
-it('停攻期内裁度不触发，迅捷成功与失败分支分别数攻击', () => {
+it('停攻期内叙拉古隐匿真伤不触发，迅捷成功与失败分支分别数攻击', () => {
   const l = { ...level, description: '停止攻击' };
   const e = battleEffects();
   e.skillEndSp = 2;

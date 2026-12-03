@@ -1,6 +1,7 @@
 import { expect, it } from 'vitest';
 import { frameInterval } from './stats.ts';
 import { calculate } from './calc.ts';
+import bosses from '../data/generated/bosses.json' with { type: 'json' };
 import { artsFraction, damage } from './damage.ts';
 import type { BondSetting, DamageComponent } from './types.ts';
 
@@ -42,7 +43,8 @@ it('竞技旗放大部署的瞬伤，限时增伤结束后逻各斯仍以处决�
   const naked = logos([]).killTimeSec, boosted = logos([flag]).killTimeSec;
   expect(boosted).toBeLessThan(naked);
   expect(logos([flag],boosted).totalDamage.value).toBeCloseTo(logos([],naked).totalDamage.value,3);
-  expect(logos([flag],boosted).totalDamage.value).toBeLessThan(1_418_400);
+  const targetHp = bosses.find(b => b.bossId === 'boss_1')!.hpByMode.mode_single_10;
+  expect(logos([flag],boosted).totalDamage.value).toBeLessThan(targetHp);
 });
 
 it('忍冬瞬发技能的回技等待锁与追凶十秒到期可以同时推进', () => {

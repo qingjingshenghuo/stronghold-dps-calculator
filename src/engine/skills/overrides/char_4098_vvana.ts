@@ -14,7 +14,7 @@ export const override = actionModel(['蓄力剑使用第一份技力；明灭首
   const effect = { ...e, modifiers: [...e.modifiers, { group:'vvana', kind:'increase' as const, types:['arts' as const],
     value:t.damage_scale_m! * talentScale, source },
     { group:'arts-fragile', kind:'fragile' as const, types:['arts' as const], value:isBlocked(ctx.boss) ? (ctx.tier.trait?.blackboard.nums.damage_scale ?? 1) - 1 : 0, source }] };
-  const profile = burningProfile(ctx.boss);
+  const profile = burningProfile(ctx.boss, e);
   const buildup = (t.ep_damage_ratio_m ?? 0) * talentScale;
   const elementalScale = ctx.tier.trait?.blackboard.nums.ep_damage_ratio ?? 0;
   model.ownsBurning = buildup > 0 || elementalScale > 0 && Boolean(e.burning);

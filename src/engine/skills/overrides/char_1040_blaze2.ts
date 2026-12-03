@@ -16,7 +16,7 @@ export const blazeOverride: SkillOverride = (context, generic) => {
   const s1 = skill.skillId.endsWith('_1'), s3 = skill.skillId.endsWith('_3');
   const talent = tier.talents[0]!.blackboard.nums;
   const buff = tier.talents.find(t => t.prefabKey === '10')?.blackboard.nums;
-  const profile = burningProfile(boss);
+  const profile = burningProfile(boss, e);
   const cost = Math.max(e.spCostMin, level.spCost * e.spCostScale);
   const rate = Math.max(0, level.increment + e.spRecovery);
   const burstSp = tier.talents.find(slot => slot.blackboard.nums.sp_recovery_per_sec)?.blackboard.nums.sp_recovery_per_sec ?? 0;

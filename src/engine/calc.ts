@@ -86,6 +86,16 @@ export function calculate(input: CalcInput): CalcResult {
   return result;
 }
 
+function configuredEffects({ flatAtk = 0, flatAttackSpeed = 0 }: CalcInput): BattleEffects {
+  if (!Number.isSafeInteger(flatAtk) || flatAtk < 0 || !Number.isSafeInteger(flatAttackSpeed) || flatAttackSpeed < 0) {
+    throw new RangeError('手动攻击力和攻速加成必须为非负安全整数');
+  }
+  const effects = battleEffects();
+  if (flatAtk) effects.stats.push({ stat: 'atk', bucket: 'finalAdd', value: flatAtk, source: 'input:flatAtk', label: '手动固定攻击力加成' });
+  if (flatAttackSpeed) effects.stats.push({ stat: 'attackSpeed', bucket: 'direct', value: flatAttackSpeed, source: 'input:flatAttackSpeed', label: '手动攻速加成' });
+  return effects;
+}
+
 function simulate(input: CalcInput, windowOnly: true, window?: SwiftWindow): number;
 function simulate(input: CalcInput, windowOnly: false, window?: SwiftWindow): CalcResult;
 function simulate(input: CalcInput, windowOnly: boolean, window?: SwiftWindow): CalcResult | number {
@@ -111,7 +121,7 @@ function simulate(input: CalcInput, windowOnly: boolean, window?: SwiftWindow): 
   for (const setting of input.bonds) {
     if (!bonds.has(setting.bondId) || !Number.isInteger(setting.stacks) || setting.stacks < 0 || !Number.isInteger(setting.activeChars) || setting.activeChars < 0) throw new RangeError('盟约不存在或层数/人数无效');
   }
-  const external = battleEffects();
+  const external = configuredEffects(input);
   // 同时携带可组合的两件装备时，按游戏规则组合成一件再计算（成员身份、维多利亚装备件数都按组合后计）。
   const { equips: selected, combined } = combineEquips(input.equips.slice(0, tier.equipSlotNum).map(id => equips.get(id)!));
   if (input.equips.length > tier.equipSlotNum) external.notes.push(`装备槽数超过${tier.equipSlotNum}，只取前${tier.equipSlotNum}件`);
@@ -151,7 +161,7 @@ function simulate(input: CalcInput, windowOnly: boolean, window?: SwiftWindow): 
     if (!effect) return external;
     const extra = Math.min(effect.max, damageEvents * effect.perDamage);
     const updated = settings.map(s => activeMemberBonds.has(s.bondId) ? { ...s, stacks: s.stacks + extra } : s);
-    const effects = battleEffects();
+    const effects = configuredEffects(input);
     applyBonds(effects, [...bonds.values()], updated, operator, tier, selected);
     applyEquips(effects, selected, activeBonds.length, equipContext(updated));
     applyGarrisons(effects, tier.garrisonIds, updated);
@@ -164,7 +174,8 @@ function simulate(input: CalcInput, windowOnly: boolean, window?: SwiftWindow): 
   // 时间轴对自然回复类技能会再加上技力自然回复加成（如萨尔贡浓茶）；受击回复不吃该加成，折算时先扣掉。
   let spLevel = level;
   let defendNote: string | undefined;
-  if (level.spType === 'ON_DEFEND') {
+  // 镜匠的专属时钟按实际普通攻击事件回技，狂躁会在战斗中改变敌人的攻速。
+  if (level.spType === 'ON_DEFEND' && operator.charId !== 'char_4169_caledo') {
     const attack = bossAttackInterval(boss);
     const perSec = Math.max(0, level.increment) / attack.interval;
     spLevel = { ...level, spType: 'INCREASE_WITH_TIME', increment: perSec - external.spRecovery };
@@ -249,7 +260,7 @@ function simulate(input: CalcInput, windowOnly: boolean, window?: SwiftWindow): 
   // 异构体取得叙拉古身份后，部分精建技能用部署快照构造独立循环。
   // 在原技能轴（含迅捷分支）上结算窗口，之后只把已造成的伤害从 Boss 剩余血量中扣一次。
   if (external.judgment && override && operator.charId !== 'char_1038_whitw2' && (model.customTimeline || !model.rebuild)) {
-    model.notes.push('近似：装备授予叙拉古身份时，裁度沿用此技能时间轴的本体攻击动作；连续伤害阶段按攻击频率积分，离散攻击按事件结算。');
+    model.notes.push('近似：叙拉古隐匿真伤沿用此技能时间轴的本体攻击动作；连续伤害阶段按攻击频率积分，离散攻击按事件结算。');
     const until = external.judgment.until;
     const without = { ...external, judgment: undefined };
     const baseEffects = (count: number) => ({ ...effectsAt(count), judgment: undefined });

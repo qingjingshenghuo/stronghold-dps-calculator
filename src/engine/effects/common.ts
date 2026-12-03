@@ -28,6 +28,8 @@ export interface BattleEffects {
   burning?: { ratio: number; source: string };
   /** 侵蚀爆发后的冷却恢复速度增量，普通、精锐棋子的层数门槛不同。 */
   erosionRecoverySpeed?: number;
+  /** 全场敌人的元素爆发恢复速度增量（六人炎）。 */
+  elementRecoverySpeed?: number;
   /** 每次本体伤害有 probability 概率使该次攻击力 ×scale（动能单手弩）。 */
   atkProc?: { probability: number; scale: number; source: string };
   /**

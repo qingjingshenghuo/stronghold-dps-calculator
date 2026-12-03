@@ -14,7 +14,7 @@
           "nums": {
             "atk_base": 0.23,
             "atk_per_stack": 0.009,
-            "ex_atk_scale_base": 0.06,
+            "ex_atk_scale_base": 0.2,
             "ex_atk_scale_per_stack": 0,
             "ex_atk_scale_max": 10,
             "power_bond_char_cnt": 6
@@ -29,9 +29,9 @@
         "blackboard": {
           "nums": {
             "power_bond_char_cnt": 6,
-            "ep_break_recover_speed_base": 0.4,
-            "ep_break_recover_speed_per_stack": 0.003,
-            "ep_break_recover_speed_max": 10
+            "ep_break_recover_speed_base": 0.8,
+            "ep_break_recover_speed_per_stack": 0.015,
+            "ep_break_recover_speed_max": 30
           },
           "strs": {
             "key": "act3autochess_bond_eff_yan[enemy]"
@@ -50,16 +50,16 @@
       "chess_char_6_02_b",
       "chess_char_5_19_a",
       "chess_char_5_19_b",
-      "chess_char_3_20_a",
-      "chess_char_3_20_b",
-      "chess_char_2_18_a",
-      "chess_char_2_18_b",
       "chess_char_1_14_a",
       "chess_char_1_14_b",
       "chess_char_4_23_a",
       "chess_char_4_23_b",
       "chess_char_6_17_a",
-      "chess_char_6_17_b"
+      "chess_char_6_17_b",
+      "chess_char_2_24_a",
+      "chess_char_2_24_b",
+      "chess_char_3_27_a",
+      "chess_char_3_27_b"
     ],
     "image": "assets/bond/yanShip.webp"
   },
@@ -111,8 +111,8 @@
             "act3autochess_bond_eff_sargon_power[tile_buff][mag_damage].magic_damage_max": 100000,
             "act3autochess_bond_eff_sargon_power[tile_buff][mag_damage].interval": 5,
             "act3autochess_bond_eff_sargon_power[tile_buff][mag_damage].first_trigger_interval": 5,
-            "act3autochess_bond_eff_sargon_power[tile_buff][mag_damage_2].magic_damage_base": 800,
-            "act3autochess_bond_eff_sargon_power[tile_buff][mag_damage_2].magic_damage_per_stack": 4,
+            "act3autochess_bond_eff_sargon_power[tile_buff][mag_damage_2].magic_damage_base": 1200,
+            "act3autochess_bond_eff_sargon_power[tile_buff][mag_damage_2].magic_damage_per_stack": 8,
             "act3autochess_bond_eff_sargon_power[tile_buff][mag_damage_2].magic_damage_max": 100000
           },
           "strs": {
@@ -138,8 +138,8 @@
       "chess_char_6_09_b",
       "chess_char_5_23_a",
       "chess_char_5_23_b",
-      "chess_char_3_25_a",
-      "chess_char_3_25_b",
+      "chess_char_3_24_a",
+      "chess_char_3_24_b",
       "chess_char_4_24_a",
       "chess_char_4_24_b"
     ],
@@ -201,19 +201,19 @@
       "chess_char_5_14_b",
       "chess_char_2_10_a",
       "chess_char_2_10_b",
-      "chess_char_3_22_a",
-      "chess_char_3_22_b"
+      "chess_char_3_21_a",
+      "chess_char_3_21_b"
     ],
     "image": "assets/bond/victoriaShip.webp"
   },
   {
     "bondId": "kjeragShip",
     "name": "谢拉格",
-    "desc": "【谢拉格】干员造成的<@ba.vup>伤害提升</>，对<@ba.vup>寒冷、冻结</>敌人获得额外提升<@autochess.gray>（受层数影响）</>\n<每叠加<@autochess.dgreen>100</>层>获得1件<@ba.vup>谢拉格不融冰</>\n<在场<@autochess.dgreen>6</>名不同【谢拉格】干员>战斗开始时召唤可自主行动的<@ba.vup>雪山巨人</><@autochess.gray>（攻击力和生命值受层数影响）</>；<@ba.vup>雪山巨人</>将在巨人和雪山形态间转换\n雪山形态：可以阻挡敌人并造成溅射伤害，攻击被冻结的敌人时造成高额法术伤害并解除目标的冻结状态\n巨人形态：可以移动并对敌人造成远程溅射伤害",
+    "desc": "【谢拉格】干员造成的<@ba.vup>伤害提升</>，对<@ba.vup>寒冷、冻结</>敌人获得额外提升<@autochess.gray>（受层数影响）</>\n<每叠加<@autochess.dgreen>100</>层>获得1件<@ba.vup>谢拉格不融冰</>\n<在场<@autochess.dgreen>6</>名不同【谢拉格】干员>战场上每25秒吹过一阵寒风使场上的敌人寒冷一定时间<@autochess.gray>（受层数影响）</>",
     "iconId": "icon_kjeragShip",
     "activeCount": 3,
     "powerCount": 6,
-    "effectId": "bondeffect_kjerag_2",
+    "effectId": "bondeffect_kjerag",
     "buffs": [
       {
         "key": "env_gbuff_new",
@@ -222,21 +222,13 @@
             "base_damage_scale": 1.25,
             "base_ex_damage_scale": 1.35,
             "ex_damage_scale_per_stack": 0.01,
-            "power_bond_char_cnt": 6
+            "power_bond_char_cnt": 6,
+            "bond_eff_kjerag[storm].interval": 25,
+            "bond_eff_kjerag[storm].base_time": 20,
+            "bond_eff_kjerag[storm].time_per_stack": 0.1
           },
           "strs": {
-            "key": "act3autochess_bond_eff_kjerag"
-          }
-        }
-      },
-      {
-        "key": "env_gbuff_new",
-        "blackboard": {
-          "nums": {
-            "power_bond_char_cnt": 6
-          },
-          "strs": {
-            "key": "act3autochess_bond_eff_kjerag_power"
+            "key": "act1autochess_bond_eff_kjerag"
           }
         }
       },
@@ -275,7 +267,42 @@
       "chess_char_6_14_a",
       "chess_char_6_14_b"
     ],
-    "image": "assets/bond/kjeragShip.webp"
+    "image": "assets/bond/kjeragShip.webp",
+    "variants": [
+      {
+        "bandId": "band_kjerag2",
+        "bandName": "耶拉",
+        "effectId": "bondeffect_kjerag_2",
+        "buffs": [
+          {
+            "key": "env_gbuff_new",
+            "blackboard": {
+              "nums": {
+                "base_damage_scale": 1.25,
+                "base_ex_damage_scale": 1.35,
+                "ex_damage_scale_per_stack": 0.01,
+                "power_bond_char_cnt": 6
+              },
+              "strs": {
+                "key": "act3autochess_bond_eff_kjerag"
+              }
+            }
+          },
+          {
+            "key": "env_gbuff_new",
+            "blackboard": {
+              "nums": {
+                "power_bond_char_cnt": 6
+              },
+              "strs": {
+                "key": "act3autochess_bond_eff_kjerag_power"
+              }
+            }
+          }
+        ],
+        "desc": "<在场<@ba.vup>6</>名不同的【谢拉格】干员>战斗开始时召唤可自主行动的“不眠雪山”，其攻击力和生命值随谢拉格层数提升而提升。“不眠雪山”将在巨人和雪山形态转换，雪山形态可以阻挡敌人并造成溅射伤害，雪山形态攻击被冻结的敌人时造成高额法术伤害并解除目标的冻结状态；巨人形态可以移动并对敌人造成远程溅射伤害"
+      }
+    ]
   },
   {
     "bondId": "egirShip",
@@ -324,19 +351,19 @@
       "chess_char_6_04_b",
       "chess_char_4_11_a",
       "chess_char_4_11_b",
-      "chess_char_2_24_a",
-      "chess_char_2_24_b"
+      "chess_char_2_23_a",
+      "chess_char_2_23_b"
     ],
     "image": "assets/bond/egirShip.webp"
   },
   {
     "bondId": "siracusaShip",
     "name": "叙拉古",
-    "desc": "【叙拉古】干员部署后<@ba.vup>攻击速度</>提升，持续一定时间<@autochess.gray>（受层数影响）</>\n<在场<@autochess.dgreen>6</>名不同【叙拉古】干员>每次攻击时有一定概率为敌人随机附加一个异常状态，持续一定时间<@autochess.gray>（受层数影响）</>；当敌人存在<@ba.vup>2</>种或以上异常状态时，每秒对自身及周围造成一次真实伤害<@autochess.gray>（受层数影响）</>",
+    "desc": "【叙拉古】干员部署后<@ba.vup>攻击速度</>提升，持续一定时间<@autochess.gray>（受层数影响）</>\n<在场<@autochess.dgreen>6</>名不同【叙拉古】干员>【叙拉古】干员部署后进入等时长的隐匿状态，【叙拉古】干员隐匿状态下和脱离隐匿<@ba.vup>10</>秒内对敌人攻击时有<@ba.vup>3%</>的概率造成一定真实伤害<@autochess.gray>（受层数影响）</>并<@ba.vup>恐惧</>3秒",
     "iconId": "icon_siracusaShip",
     "activeCount": 3,
     "powerCount": 6,
-    "effectId": "bondeffect_siracusa_2",
+    "effectId": "bondeffect_siracusa",
     "buffs": [
       {
         "key": "env_gbuff_new",
@@ -347,16 +374,15 @@
             "base_attack_speed": 25,
             "attack_speed_per_stack": 0.8,
             "power_bond_char_cnt": 6,
-            "prob": 0.3,
-            "ab_buff_duration_per_stack": 0.0018,
-            "ab_buff_duration_base": 1,
-            "ab_buff_duration_max": 100,
-            "abnormal_buff_count_limit": 2,
-            "damage_value_per_stack": 10,
-            "damage_value_base": 800
+            "ex_bond_char_cnt": 6,
+            "end_duration": 10,
+            "prob": 0.03,
+            "base_damage": 5000,
+            "damage_per_stack": 50,
+            "fear": 3
           },
           "strs": {
-            "key": "act3autochess_bond_eff_siracusa"
+            "key": "act2autochess_bond_eff_siracusa"
           }
         }
       }
@@ -388,7 +414,7 @@
       {
         "bandId": "band_siracusa",
         "bandName": "裁度",
-        "effectId": "bondeffect_siracusa",
+        "effectId": "bondeffect_siracusa_2",
         "buffs": [
           {
             "key": "env_gbuff_new",
@@ -399,27 +425,28 @@
                 "base_attack_speed": 25,
                 "attack_speed_per_stack": 0.8,
                 "power_bond_char_cnt": 6,
-                "ex_bond_char_cnt": 6,
-                "end_duration": 10,
-                "prob": 0.03,
-                "base_damage": 5000,
-                "damage_per_stack": 50,
-                "fear": 3
+                "prob": 0.65,
+                "ab_buff_duration_per_stack": 0.003,
+                "ab_buff_duration_base": 1.5,
+                "ab_buff_duration_max": 100,
+                "abnormal_buff_count_limit": 2,
+                "damage_value_per_stack": 12,
+                "damage_value_base": 1400
               },
               "strs": {
-                "key": "act2autochess_bond_eff_siracusa"
+                "key": "act3autochess_bond_eff_siracusa"
               }
             }
           }
         ],
-        "desc": "部署后进入隐匿（时长同攻速加成），隐匿期间及脱离后 <@ba.vup>10</> 秒内，每次攻击有 <@ba.vup>3%</> 概率造成 <@ba.vup>5000+50×层</> 点真实伤害并恐惧目标 <@ba.vup>3</> 秒"
+        "desc": "<在场<@ba.vup>6</>名不同的【叙拉古】干员>每次攻击时有65%概率为敌人随机附加一个异常状态，持续<@ba.vup>1.5+0.003×层</>秒<@ba.acrem>（受层数影响）</>；敌人存在2种或以上异常状态时，每秒对自身及周围一定范围内的敌人造成<@ba.vup>1400+12×层</><@ba.acrem>（受层数影响）</>点真实伤害"
       }
     ]
   },
   {
     "bondId": "kazimierzShip",
     "name": "卡西米尔",
-    "desc": "每次有干员部署时，【卡西米尔】干员攻击力<@ba.vup>提升</>持续至战斗结束<@autochess.gray>（上限受层数影响）</>\n<在场<@autochess.dgreen>6</>名不同【卡西米尔】干员>【卡西米尔】地面干员被击倒时离场，并召唤整备区最右侧的【卡西米尔】干员上场<@autochess.gray>（不改变当前盟约的激活状态）</>；【卡西米尔】干员开启技能或部署后<@ba.vup>30</>秒内攻击时附带攻击力<@ba.vup>65%</>的真实伤害",
+    "desc": "每次有干员部署时，【卡西米尔】干员攻击力<@ba.vup>提升</>持续至战斗结束<@autochess.gray>（上限受层数影响）</>\n<在场<@autochess.dgreen>6</>名不同【卡西米尔】干员>【卡西米尔】地面干员被击倒时离场，并召唤整备区最右侧的【卡西米尔】干员上场<@autochess.gray>（不改变当前盟约的激活状态）</>；【卡西米尔】干员开启技能或部署后<@ba.vup>30</>秒内攻击时附带攻击力<@ba.vup>55%</>的真实伤害",
     "iconId": "icon_kazimierzShip",
     "activeCount": 3,
     "powerCount": 6,
@@ -434,7 +461,7 @@
             "max_atk_when_born_per_stack": 0.01,
             "power_bond_char_cnt": 6,
             "ex_damage_duration": 30,
-            "ex_atk_scale_base": 0.65,
+            "ex_atk_scale_base": 0.55,
             "ex_atk_scale_per_stack": 0,
             "ex_atk_scale_max": 20
           },
@@ -461,8 +488,8 @@
       "chess_char_5_11_b",
       "chess_char_6_14_a",
       "chess_char_6_14_b",
-      "chess_char_3_21_a",
-      "chess_char_3_21_b",
+      "chess_char_3_20_a",
+      "chess_char_3_20_b",
       "chess_char_5_24_a",
       "chess_char_5_24_b"
     ],
@@ -516,10 +543,10 @@
       "chess_char_1_16_b",
       "chess_char_6_16_a",
       "chess_char_6_16_b",
-      "chess_char_2_21_a",
-      "chess_char_2_21_b",
-      "chess_char_3_26_a",
-      "chess_char_3_26_b",
+      "chess_char_2_20_a",
+      "chess_char_2_20_b",
+      "chess_char_3_25_a",
+      "chess_char_3_25_b",
       "chess_char_5_25_a",
       "chess_char_5_25_b"
     ],
@@ -575,8 +602,8 @@
       "chess_char_6_01_b",
       "chess_char_1_08_a",
       "chess_char_1_08_b",
-      "chess_char_2_20_a",
-      "chess_char_2_20_b"
+      "chess_char_2_19_a",
+      "chess_char_2_19_b"
     ],
     "image": "assets/bond/iberiaShip.webp"
   },
@@ -682,8 +709,8 @@
       }
     ],
     "chessIds": [
-      "chess_char_4_01_a",
-      "chess_char_4_01_b",
+      "chess_char_2_01_a",
+      "chess_char_2_01_b",
       "chess_char_3_05_a",
       "chess_char_3_05_b",
       "chess_char_2_05_a",
@@ -705,7 +732,9 @@
       "chess_char_5_23_a",
       "chess_char_5_23_b",
       "chess_char_6_18_a",
-      "chess_char_6_18_b"
+      "chess_char_6_18_b",
+      "chess_char_2_24_a",
+      "chess_char_2_24_b"
     ],
     "image": "assets/bond/preciShip.webp"
   },
@@ -741,8 +770,8 @@
       "chess_char_6_01_b",
       "chess_char_6_02_a",
       "chess_char_6_02_b",
-      "chess_char_4_09_a",
-      "chess_char_4_09_b",
+      "chess_char_3_09_a",
+      "chess_char_3_09_b",
       "chess_char_3_13_a",
       "chess_char_3_13_b",
       "chess_char_6_10_a",
@@ -751,14 +780,18 @@
       "chess_char_4_17_b",
       "chess_char_2_13_a",
       "chess_char_2_13_b",
+      "chess_char_5_18_a",
+      "chess_char_5_18_b",
       "chess_char_5_24_a",
       "chess_char_5_24_b",
       "chess_char_1_17_a",
       "chess_char_1_17_b",
       "chess_char_5_25_a",
       "chess_char_5_25_b",
-      "chess_char_3_27_a",
-      "chess_char_3_27_b"
+      "chess_char_3_26_a",
+      "chess_char_3_26_b",
+      "chess_char_6_18_a",
+      "chess_char_6_18_b"
     ],
     "image": "assets/bond/swiftShip.webp"
   },
@@ -786,6 +819,8 @@
       }
     ],
     "chessIds": [
+      "chess_char_3_04_a",
+      "chess_char_3_04_b",
       "chess_char_5_06_a",
       "chess_char_5_06_b",
       "chess_char_5_08_a",
@@ -798,14 +833,18 @@
       "chess_char_2_11_b",
       "chess_char_5_16_a",
       "chess_char_5_16_b",
+      "chess_char_1_09_a",
+      "chess_char_1_09_b",
       "chess_char_2_14_a",
       "chess_char_2_14_b",
       "chess_char_1_13_a",
       "chess_char_1_13_b",
       "chess_char_4_23_a",
       "chess_char_4_23_b",
-      "chess_char_3_26_a",
-      "chess_char_3_26_b",
+      "chess_char_1_17_a",
+      "chess_char_1_17_b",
+      "chess_char_3_25_a",
+      "chess_char_3_25_b",
       "chess_char_4_26_a",
       "chess_char_4_26_b",
       "chess_char_6_20_a",
@@ -847,8 +886,6 @@
       "chess_char_3_01_b",
       "chess_char_4_05_a",
       "chess_char_4_05_b",
-      "chess_char_4_07_a",
-      "chess_char_4_07_b",
       "chess_char_2_03_a",
       "chess_char_2_03_b",
       "chess_char_3_10_a",
@@ -865,10 +902,12 @@
       "chess_char_1_10_b",
       "chess_char_5_17_a",
       "chess_char_5_17_b",
+      "chess_char_1_14_a",
+      "chess_char_1_14_b",
       "chess_char_6_15_a",
       "chess_char_6_15_b",
-      "chess_char_3_27_a",
-      "chess_char_3_27_b"
+      "chess_char_3_26_a",
+      "chess_char_3_26_b"
     ],
     "image": "assets/bond/steadShip.webp"
   },
@@ -921,10 +960,10 @@
       "chess_char_4_20_b",
       "chess_char_1_11_a",
       "chess_char_1_11_b",
+      "chess_char_2_22_a",
+      "chess_char_2_22_b",
       "chess_char_2_23_a",
       "chess_char_2_23_b",
-      "chess_char_2_24_a",
-      "chess_char_2_24_b",
       "chess_char_6_20_a",
       "chess_char_6_20_b"
     ],
@@ -972,12 +1011,12 @@
       "chess_char_3_16_b",
       "chess_char_6_10_a",
       "chess_char_6_10_b",
-      "chess_char_3_21_a",
-      "chess_char_3_21_b",
+      "chess_char_3_20_a",
+      "chess_char_3_20_b",
       "chess_char_2_17_a",
       "chess_char_2_17_b",
-      "chess_char_3_22_a",
-      "chess_char_3_22_b",
+      "chess_char_3_21_a",
+      "chess_char_3_21_b",
       "chess_char_4_27_a",
       "chess_char_4_27_b"
     ],
@@ -1026,10 +1065,12 @@
       "chess_char_2_11_b",
       "chess_char_6_11_a",
       "chess_char_6_11_b",
-      "chess_char_2_19_a",
-      "chess_char_2_19_b",
+      "chess_char_2_18_a",
+      "chess_char_2_18_b",
       "chess_char_4_25_a",
       "chess_char_4_25_b",
+      "chess_char_2_22_a",
+      "chess_char_2_22_b",
       "chess_char_5_26_a",
       "chess_char_5_26_b"
     ],
@@ -1131,8 +1172,8 @@
       "chess_char_1_12_b",
       "chess_char_4_21_a",
       "chess_char_4_21_b",
-      "chess_char_2_22_a",
-      "chess_char_2_22_b"
+      "chess_char_2_21_a",
+      "chess_char_2_21_b"
     ],
     "image": "assets/bond/raidShip.webp"
   },
@@ -1164,12 +1205,10 @@
     "chessIds": [
       "chess_char_1_01_a",
       "chess_char_1_01_b",
-      "chess_char_3_04_a",
-      "chess_char_3_04_b",
       "chess_char_4_08_a",
       "chess_char_4_08_b",
-      "chess_char_4_10_a",
-      "chess_char_4_10_b",
+      "chess_char_1_03_a",
+      "chess_char_1_03_b",
       "chess_char_2_06_a",
       "chess_char_2_06_b",
       "chess_char_4_16_a",
@@ -1182,8 +1221,8 @@
       "chess_char_6_13_b",
       "chess_char_2_16_a",
       "chess_char_2_16_b",
-      "chess_char_3_24_a",
-      "chess_char_3_24_b"
+      "chess_char_3_23_a",
+      "chess_char_3_23_b"
     ],
     "image": "assets/bond/indomShip.webp"
   },
@@ -1208,8 +1247,8 @@
     "chessIds": [
       "chess_char_6_12_a",
       "chess_char_6_12_b",
-      "chess_char_3_23_a",
-      "chess_char_3_23_b"
+      "chess_char_3_22_a",
+      "chess_char_3_22_b"
     ],
     "image": "assets/bond/maniShip.webp"
   },
@@ -1252,7 +1291,9 @@
       "chess_char_6_16_a",
       "chess_char_6_16_b",
       "chess_char_6_19_a",
-      "chess_char_6_19_b"
+      "chess_char_6_19_b",
+      "chess_char_1_20_a",
+      "chess_char_1_20_b"
     ],
     "image": "assets/bond/emptyShip.webp"
   },
@@ -1280,10 +1321,14 @@
       }
     ],
     "chessIds": [
+      "chess_char_5_03_a",
+      "chess_char_5_03_b",
       "chess_char_1_02_a",
       "chess_char_1_02_b",
       "chess_char_3_15_a",
       "chess_char_3_15_b",
+      "chess_char_1_18_a",
+      "chess_char_1_18_b",
       "chess_char_1_19_a",
       "chess_char_1_19_b"
     ],
@@ -1356,6 +1401,8 @@
       "chess_char_2_04_b",
       "chess_char_6_03_a",
       "chess_char_6_03_b",
+      "chess_char_5_12_a",
+      "chess_char_5_12_b",
       "chess_char_6_11_a",
       "chess_char_6_11_b",
       "chess_char_2_13_a",
@@ -1364,8 +1411,8 @@
       "chess_char_4_22_b",
       "chess_char_1_15_a",
       "chess_char_1_15_b",
-      "chess_char_2_20_a",
-      "chess_char_2_20_b",
+      "chess_char_2_19_a",
+      "chess_char_2_19_b",
       "chess_char_4_26_a",
       "chess_char_4_26_b"
     ],
@@ -1412,14 +1459,14 @@
     "chessIds": [
       "chess_char_4_02_a",
       "chess_char_4_02_b",
-      "chess_char_4_04_a",
-      "chess_char_4_04_b",
       "chess_char_5_04_a",
       "chess_char_5_04_b",
       "chess_char_5_07_a",
       "chess_char_5_07_b",
       "chess_char_5_11_a",
       "chess_char_5_11_b",
+      "chess_char_6_06_a",
+      "chess_char_6_06_b",
       "chess_char_2_09_a",
       "chess_char_2_09_b",
       "chess_char_6_08_a",
@@ -1436,6 +1483,8 @@
       "chess_char_4_24_b",
       "chess_char_6_16_a",
       "chess_char_6_16_b",
+      "chess_char_2_20_a",
+      "chess_char_2_20_b",
       "chess_char_6_17_a",
       "chess_char_6_17_b"
     ],

@@ -7,7 +7,7 @@ import { battleEffects } from '../../effects/common.ts';
 import { castMark, castTimes, integrate, integrateWithCasts, type Segment } from '../../timeline.ts';
 import { arcaneOnly, overrideBase, phase } from './shared.ts';
 import { damage } from '../../damage.ts';
-import { necrosisProfile } from '../../effects/elemental.ts';
+import { elementCooldown, necrosisProfile } from '../../effects/elemental.ts';
 import { moduleElement, type ElementStage } from './module-element.ts';
 
 // https://prts.wiki/w/棘刺：中毒仅刷新；领主近战无80%惩罚；S3二开双加成永久；S2受击才反击。
@@ -71,7 +71,7 @@ export const thornsOverride: SkillOverride = (context, generic) => {
   const ratio = tier.trait?.blackboard.nums.ep_damage_ratio;
   if (ratio) {
     // PRTS https://prts.wiki/w/元素 ：对敌神经爆发即扣6000元素伤害，锁条10秒；一级LOR-D不改变毒的类型。
-    const profile = { ...necrosisProfile(context.boss), duration: 10 };
+    const profile = { ...necrosisProfile(context.boss), duration: elementCooldown(10, e) };
     const burst = damage({ attack: 6000, type: 'elemental', epDamageResistance: context.boss.attributes?.epDamageResistance, target: context.boss });
     const stage = (duration: number, active: boolean, second = false): ElementStage => ({ duration, active,
       phase: (events, _time, _burst, effects) => make(active, second, events, effects) });

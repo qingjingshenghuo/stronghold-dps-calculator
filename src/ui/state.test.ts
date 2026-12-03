@@ -5,6 +5,17 @@ import { headlineDelta } from './lib/headline';
 
 describe('对比快照', () => {
   const input = currentInput();
+  it('轮换后只恢复本期可用干员的对比配置', () => {
+    const choices = [
+      ['char_4221_ju', 'skchr_ju_2'], ['char_4169_caledo', 'skchr_caledo_2'],
+      ['char_455_nothin', 'skchr_nothin_2'], ['char_4078_bdhkgt', 'skchr_bdhkgt_1'],
+      ['char_308_swire', 'skchr_swire_1'],
+    ];
+    const stored = choices.map(([charId, skillId]) => ({ ...input, charId, skillId }));
+    expect(restoreCompare(JSON.stringify(stored)).map(c => c.charId)).toEqual([
+      'char_4169_caledo', 'char_4078_bdhkgt', 'char_308_swire',
+    ]);
+  });
   it('损坏的根节点或条目不会阻止后续有效条目恢复，上限 10', () => {
     for (const raw of ['{', '"string"', '{}', '[null,7]']) expect(restoreCompare(raw)).toEqual([]);
     const items = restoreCompare(JSON.stringify([null, { ...input, skillId: 'constructor' }, ...Array(12).fill(input)]));
@@ -13,12 +24,12 @@ describe('对比快照', () => {
   });
 
   it('快照缺练度与潜能时按当前默认（精二 60 级、满潜）迁移，移除外来字段，无效装备和机制', () => {
-    const old = { ...input, potential: 12, cultivation: undefined, diyShopLevel: null,
+    const old = { ...input, potential: 12, cultivation: undefined, diyShopLevel: null, flatAtk: undefined, flatAttackSpeed: undefined,
       durationSec: -1, share: 'old', equips: ['constructor'], bossMechanics: { unrelated: true },
       bonds: [null, { bondId: 'egirShip', stacks: 1500, activeChars: 3, devouredAtk: 123.9 },
         { bondId: 'siracusaShip', stacks: -10, activeChars: 6, bandId: 'band_siracusa' }] };
     const [saved] = restoreCompare(JSON.stringify([old]));
-    expect(saved).toMatchObject({ potential: 5, cultivation: 2060, diyShopLevel: 6, durationSec: 180, equips: [] });
+    expect(saved).toMatchObject({ potential: 5, cultivation: 2060, diyShopLevel: 6, durationSec: 180, equips: [], flatAtk: 0, flatAttackSpeed: 0 });
     expect(saved).not.toHaveProperty('share');
     expect(saved.bossMechanics ?? {}).not.toHaveProperty('unrelated');
     expect(saved.bonds).toEqual([{ bondId: 'egirShip', stacks: 999, activeChars: 3, devouredAtk: 123 },
@@ -26,6 +37,15 @@ describe('对比快照', () => {
     applyInput(saved);
     expect(currentInput()).toMatchObject({ cultivation: 2060, potential: 5, durationSec: 180 });
     expect(currentInput().bonds).toEqual(expect.arrayContaining(saved.bonds));
+  });
+
+  it('手动加成随对比配置载入，旧配置清除上次的加成', () => {
+    const bonus = { flatAtk: 240, flatAttackSpeed: 18 };
+    const [saved] = restoreCompare(JSON.stringify([{ ...input, ...bonus }]));
+    applyInput(saved);
+    for (const value of [saved, currentInput(), rankInput(), JSON.parse(configSnapshot()).input]) expect(value).toMatchObject(bonus);
+    applyInput({ ...input, flatAtk: undefined, flatAttackSpeed: undefined });
+    expect(currentInput()).toMatchObject({ flatAtk: 0, flatAttackSpeed: 0 });
   });
 });
 
@@ -37,6 +57,7 @@ it('排行缓存随每项计算条件变化，显式未激活不会被切换干�
     () => setBond({ bondId: 'siracusaShip', stacks: 0, activeChars: 6 }),
     () => setBond({ ...cfg.bonds.siracusaShip, bandId: 'band_siracusa' }),
     () => cfg.cultivation = 2001, () => cfg.potential = 2,
+    () => cfg.flatAtk = 99, () => cfg.flatAttackSpeed = 22,
     () => { cfg.bossId = bosses.find(b => b.bossId !== cfg.bossId && b.mechanics?.some(m => m.effect))!.bossId; },
     () => { const m = bosses.find(b => b.bossId === cfg.bossId)!.mechanics!.find(m => m.effect)!;
       cfg.bossMech[cfg.bossId] = { [m.id]: !m.defaultOn }; },
