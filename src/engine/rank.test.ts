@@ -22,7 +22,7 @@ describe('全干员无装备排行', { timeout: 30_000 }, () => {
     expect(calculate(alternate.input)).toEqual(alternate.result);
     const diyIds = operators.filter(op => 'diy' in op && op.diy).map(op => op.charId);
     const diyRows = rows.filter(row => diyIds.includes(row.charId));
-    expect(diyRows).toHaveLength(24);
+    expect(diyRows).toHaveLength(30);
     expect(diyRows.every(row => row.result.model === 'override')).toBe(true);
     expect(rows.every(({input}) => input.equips.length === 0)).toBe(true);
     for (const index of [0, Math.floor(rows.length / 2), rows.length - 1]) {

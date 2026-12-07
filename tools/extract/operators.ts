@@ -311,6 +311,8 @@ export async function extractOperators(cache: string) {
     ['char_2027_wang', 'yanShip', 'uniequip_002_wang'],
     ['char_4182_oblvns', fallback, 'uniequip_002_oblvns'],
     ['char_1035_wisdel', fallback, 'uniequip_002_wisdel'],
+    // 莫菲丝（2026-12-02 实装）：势力维多利亚 → 【维多利亚】盟约。
+    ['char_4152_morphs', 'victoriaShip', 'uniequip_002_morphs'],
   ] as const;
   const entries: (Shop & { diyBond?: string })[] = [
     ...shops.filter(s => s.chessType !== 'DIY'),

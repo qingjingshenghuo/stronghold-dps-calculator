@@ -41,12 +41,12 @@ describe('真实生成干员数据', () => {
     }
   });
 
-  it('配置的四名自选干员共享六费棋子，两阶可用全部三个技能', () => {
+  it('配置的五名自选干员共享六费棋子，两阶可用全部三个技能', () => {
     const diy = operators.filter(op => op.diy);
-    expect(diy.map(op => op.name).sort()).toEqual(['赤刃明霄陈', '望', '丰川祥子', '维什戴尔'].sort());
+    expect(diy.map(op => op.name).sort()).toEqual(['赤刃明霄陈', '望', '丰川祥子', '维什戴尔', '莫菲丝'].sort());
     for (const op of diy) {
       expect(op.shopLevel).toBe(6);
-      expect(op.bondIds).toEqual([['望', '赤刃明霄陈'].includes(op.name) ? 'yanShip' : 'emptyShip']);
+      expect(op.bondIds).toEqual([['望', '赤刃明霄陈'].includes(op.name) ? 'yanShip' : op.name === '莫菲丝' ? 'victoriaShip' : 'emptyShip']);
       expect(op.defaultSkillIndex).toBe(2);
       expect(op.skillIds).toHaveLength(3);
       for (const tier of ['a', 'b'] as const) {

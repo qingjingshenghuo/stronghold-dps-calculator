@@ -32094,6 +32094,536 @@
     ]
   },
   {
+    "charId": "char_4152_morphs",
+    "name": "莫菲丝",
+    "appellation": "Morpheus",
+    "rarity": 6,
+    "profession": "CASTER",
+    "subProfessionId": "soulcaster",
+    "position": "RANGED",
+    "shopLevel": 6,
+    "bondIds": [
+      "victoriaShip"
+    ],
+    "diy": true,
+    "defaultSkillIndex": 2,
+    "skillIds": [
+      "skchr_morphs_1",
+      "skchr_morphs_2",
+      "skchr_morphs_3"
+    ],
+    "tokenIds": [
+      "token_10073_morphs_ghost"
+    ],
+    "tiers": {
+      "a": {
+        "chessId": "chess_char_6_diy1_a",
+        "evolvePhase": 2,
+        "level": 1,
+        "skillLevel": 4,
+        "potentialRank": 0,
+        "favorPoint": 0,
+        "uniEquipId": null,
+        "uniEquipLevel": 0,
+        "attributes": {
+          "maxHp": 1299,
+          "atk": 567,
+          "def": 114,
+          "magicResistance": 20,
+          "attackSpeed": 100,
+          "baseAttackTime": 1.6,
+          "cost": 21,
+          "blockCnt": 1,
+          "respawnTime": 70
+        },
+        "rangeId": "3-1",
+        "trait": {
+          "index": -1,
+          "name": "",
+          "desc": "攻击造成<@ba.kw>法术伤害</>，可以通过击倒敌人生成<@ba.kw>召唤物</>，可攻击到自身<@ba.kw>召唤物</>阻挡的敌人",
+          "prefabKey": null,
+          "rangeId": null,
+          "tokenKey": null,
+          "blackboard": {
+            "nums": {}
+          },
+          "equipMods": []
+        },
+        "talents": [
+          {
+            "index": 0,
+            "name": "卡尔顿一箩筐",
+            "desc": "攻击范围内敌人被击倒时召唤一只卡尔顿，最多召唤4只；若无法再次召唤则使一只卡尔顿额外堆叠一只；卡尔顿被击倒后有60%概率重生（被莫菲丝击倒则必定重生）",
+            "prefabKey": "1",
+            "rangeId": null,
+            "tokenKey": "token_10073_morphs_ghost",
+            "blackboard": {
+              "nums": {
+                "max_token_cnt": 4,
+                "block_cnt": 1,
+                "spawn_prob": 0.6,
+                "spawn_prob_morphs": 1
+              }
+            },
+            "equipMods": []
+          },
+          {
+            "index": 1,
+            "name": "碰碰撞圆舞曲",
+            "desc": "卡尔顿被击倒时撞向周围的随机敌人，使其每0.1秒受到莫菲丝攻击力10%的法术伤害（持续0.5秒，不可叠加）；卡尔顿对敌人造成伤害时，使莫菲丝无视其0.8法术抗性（最多叠加15层）",
+            "prefabKey": "2",
+            "rangeId": null,
+            "tokenKey": null,
+            "blackboard": {
+              "nums": {
+                "damage_scale": 0.1,
+                "pen_per_stack": 0.8,
+                "morphs_t_2[penetrate].max_stack_cnt": 15,
+                "range_radius": 1.5,
+                "damage_duration": 0.5,
+                "interval": 0.1
+              }
+            },
+            "equipMods": []
+          }
+        ],
+        "chessDesc": null,
+        "garrisonIds": [],
+        "equipSlotNum": 2,
+        "potentialSteps": [
+          {
+            "rank": 2,
+            "talents": {
+              "0": {
+                "desc": "攻击范围内敌人被击倒时召唤一只卡尔顿，最多召唤4只；若无法再次召唤则使一只卡尔顿额外堆叠一只；卡尔顿被击倒后有68%<@ba.talpu>（+8%）</>概率重生（被莫菲丝击倒则必定重生）",
+                "blackboard": {
+                  "nums": {
+                    "max_token_cnt": 4,
+                    "block_cnt": 1,
+                    "spawn_prob": 0.68,
+                    "spawn_prob_morphs": 1
+                  }
+                }
+              }
+            }
+          },
+          {
+            "rank": 3,
+            "attributes": {
+              "atk": 27
+            }
+          },
+          {
+            "rank": 4,
+            "talents": {
+              "1": {
+                "desc": "卡尔顿被击倒时撞向周围的随机敌人，使其每0.1秒受到莫菲丝攻击力14%<@ba.talpu>（+4%）</>的法术伤害（持续0.5秒，不可叠加）；卡尔顿对敌人造成伤害时，使莫菲丝无视其1<@ba.talpu>（+0.2）</>法术抗性（最多叠加18<@ba.talpu>（+3）</>层）",
+                "blackboard": {
+                  "nums": {
+                    "damage_scale": 0.14,
+                    "pen_per_stack": 1,
+                    "morphs_t_2[penetrate].max_stack_cnt": 18,
+                    "range_radius": 1.5,
+                    "damage_duration": 0.5,
+                    "interval": 0.1
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "b": {
+        "chessId": "chess_char_6_diy1_b",
+        "evolvePhase": 2,
+        "level": 60,
+        "skillLevel": 7,
+        "potentialRank": 0,
+        "favorPoint": 0,
+        "uniEquipId": "uniequip_002_morphs",
+        "uniEquipLevel": 3,
+        "attributes": {
+          "maxHp": 1766.0449438202247,
+          "atk": 698.5955056179776,
+          "def": 129.91011235955057,
+          "magicResistance": 20,
+          "attackSpeed": 100,
+          "baseAttackTime": 1.6,
+          "cost": 21,
+          "blockCnt": 1,
+          "respawnTime": 70
+        },
+        "rangeId": "3-1",
+        "trait": {
+          "index": -1,
+          "name": "",
+          "desc": "攻击造成<@ba.kw>法术伤害</>，可以通过击倒敌人生成<@ba.kw>召唤物</>，可攻击到自身<@ba.kw>召唤物</>阻挡的敌人且攻击力提升至<@ba.kw>115%</>",
+          "prefabKey": null,
+          "rangeId": null,
+          "tokenKey": null,
+          "blackboard": {
+            "nums": {
+              "atk_scale": 1.15
+            }
+          },
+          "equipMods": [
+            {
+              "equipId": "uniequip_002_morphs",
+              "mode": "override",
+              "target": "TRAIT"
+            }
+          ]
+        },
+        "talents": [
+          {
+            "index": 0,
+            "name": "卡尔顿一箩筐",
+            "desc": "攻击范围内敌人被击倒时召唤一只卡尔顿，最多召唤4只；若无法再次召唤则使一只卡尔顿额外堆叠一只；卡尔顿被击倒后有60%概率重生（被莫菲丝击倒则必定重生）",
+            "prefabKey": "1",
+            "rangeId": null,
+            "tokenKey": "token_10073_morphs_ghost",
+            "blackboard": {
+              "nums": {
+                "max_token_cnt": 4,
+                "block_cnt": 1,
+                "spawn_prob": 0.6,
+                "spawn_prob_morphs": 1
+              }
+            },
+            "equipMods": []
+          },
+          {
+            "index": 1,
+            "name": "碰碰撞圆舞曲",
+            "desc": "卡尔顿被击倒时撞向周围的随机敌人，使其每0.1秒受到莫菲丝攻击力15%的法术伤害（持续0.5秒，不可叠加）；卡尔顿对敌人造成伤害时，使莫菲丝无视其1法术抗性（最多叠加15层）",
+            "prefabKey": "2",
+            "rangeId": null,
+            "tokenKey": null,
+            "blackboard": {
+              "nums": {
+                "damage_scale": 0.15,
+                "pen_per_stack": 1,
+                "morphs_t_2[penetrate].max_stack_cnt": 15,
+                "range_radius": 1.5,
+                "damage_duration": 0.5,
+                "interval": 0.1
+              }
+            },
+            "equipMods": [
+              {
+                "equipId": "uniequip_002_morphs",
+                "mode": "data_only",
+                "target": "TALENT_DATA_ONLY"
+              }
+            ]
+          }
+        ],
+        "chessDesc": null,
+        "garrisonIds": [],
+        "equipSlotNum": 2,
+        "potentialSteps": [
+          {
+            "rank": 2,
+            "talents": {
+              "0": {
+                "desc": "攻击范围内敌人被击倒时召唤一只卡尔顿，最多召唤4只；若无法再次召唤则使一只卡尔顿额外堆叠一只；卡尔顿被击倒后有68%<@ba.talpu>（+8%）</>概率重生（被莫菲丝击倒则必定重生）",
+                "blackboard": {
+                  "nums": {
+                    "max_token_cnt": 4,
+                    "block_cnt": 1,
+                    "spawn_prob": 0.68,
+                    "spawn_prob_morphs": 1
+                  }
+                }
+              }
+            }
+          },
+          {
+            "rank": 3,
+            "attributes": {
+              "atk": 27
+            }
+          },
+          {
+            "rank": 4,
+            "talents": {
+              "1": {
+                "desc": "卡尔顿被击倒时撞向周围的随机敌人，使其每0.1秒受到莫菲丝攻击力19%<@ba.talpu>（+4%）</>的法术伤害（持续0.5秒，不可叠加）；卡尔顿对敌人造成伤害时，使莫菲丝无视其1.2<@ba.talpu>（+0.2）</>法术抗性（最多叠加18<@ba.talpu>（+3）</>层）",
+                "blackboard": {
+                  "nums": {
+                    "damage_scale": 0.19,
+                    "pen_per_stack": 1.2,
+                    "morphs_t_2[penetrate].max_stack_cnt": 18,
+                    "range_radius": 1.5,
+                    "damage_duration": 0.5,
+                    "interval": 0.1
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "images": {
+      "avatar": "assets/char/char_4152_morphs.webp",
+      "portrait": "assets/portrait/char_4152_morphs.webp"
+    },
+    "uniEquips": [
+      {
+        "uniEquipId": "uniequip_002_morphs",
+        "typeIcon": "SOC-X",
+        "name": "低语时光"
+      }
+    ],
+    "diyVariants": {
+      "5": {
+        "a": {
+          "chessId": "chess_char_5_diy1_a",
+          "evolvePhase": 2,
+          "level": 1,
+          "skillLevel": 4,
+          "potentialRank": 0,
+          "favorPoint": 0,
+          "uniEquipId": null,
+          "uniEquipLevel": 0,
+          "attributes": {
+            "maxHp": 1299,
+            "atk": 567,
+            "def": 114,
+            "magicResistance": 20,
+            "attackSpeed": 100,
+            "baseAttackTime": 1.6,
+            "cost": 21,
+            "blockCnt": 1,
+            "respawnTime": 70
+          },
+          "rangeId": "3-1",
+          "trait": {
+            "index": -1,
+            "name": "",
+            "desc": "攻击造成<@ba.kw>法术伤害</>，可以通过击倒敌人生成<@ba.kw>召唤物</>，可攻击到自身<@ba.kw>召唤物</>阻挡的敌人",
+            "prefabKey": null,
+            "rangeId": null,
+            "tokenKey": null,
+            "blackboard": {
+              "nums": {}
+            },
+            "equipMods": []
+          },
+          "talents": [
+            {
+              "index": 0,
+              "name": "卡尔顿一箩筐",
+              "desc": "攻击范围内敌人被击倒时召唤一只卡尔顿，最多召唤4只；若无法再次召唤则使一只卡尔顿额外堆叠一只；卡尔顿被击倒后有60%概率重生（被莫菲丝击倒则必定重生）",
+              "prefabKey": "1",
+              "rangeId": null,
+              "tokenKey": "token_10073_morphs_ghost",
+              "blackboard": {
+                "nums": {
+                  "max_token_cnt": 4,
+                  "block_cnt": 1,
+                  "spawn_prob": 0.6,
+                  "spawn_prob_morphs": 1
+                }
+              },
+              "equipMods": []
+            },
+            {
+              "index": 1,
+              "name": "碰碰撞圆舞曲",
+              "desc": "卡尔顿被击倒时撞向周围的随机敌人，使其每0.1秒受到莫菲丝攻击力10%的法术伤害（持续0.5秒，不可叠加）；卡尔顿对敌人造成伤害时，使莫菲丝无视其0.8法术抗性（最多叠加15层）",
+              "prefabKey": "2",
+              "rangeId": null,
+              "tokenKey": null,
+              "blackboard": {
+                "nums": {
+                  "damage_scale": 0.1,
+                  "pen_per_stack": 0.8,
+                  "morphs_t_2[penetrate].max_stack_cnt": 15,
+                  "range_radius": 1.5,
+                  "damage_duration": 0.5,
+                  "interval": 0.1
+                }
+              },
+              "equipMods": []
+            }
+          ],
+          "chessDesc": null,
+          "garrisonIds": [],
+          "equipSlotNum": 2,
+          "potentialSteps": [
+            {
+              "rank": 2,
+              "talents": {
+                "0": {
+                  "desc": "攻击范围内敌人被击倒时召唤一只卡尔顿，最多召唤4只；若无法再次召唤则使一只卡尔顿额外堆叠一只；卡尔顿被击倒后有68%<@ba.talpu>（+8%）</>概率重生（被莫菲丝击倒则必定重生）",
+                  "blackboard": {
+                    "nums": {
+                      "max_token_cnt": 4,
+                      "block_cnt": 1,
+                      "spawn_prob": 0.68,
+                      "spawn_prob_morphs": 1
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "rank": 3,
+              "attributes": {
+                "atk": 27
+              }
+            },
+            {
+              "rank": 4,
+              "talents": {
+                "1": {
+                  "desc": "卡尔顿被击倒时撞向周围的随机敌人，使其每0.1秒受到莫菲丝攻击力14%<@ba.talpu>（+4%）</>的法术伤害（持续0.5秒，不可叠加）；卡尔顿对敌人造成伤害时，使莫菲丝无视其1<@ba.talpu>（+0.2）</>法术抗性（最多叠加18<@ba.talpu>（+3）</>层）",
+                  "blackboard": {
+                    "nums": {
+                      "damage_scale": 0.14,
+                      "pen_per_stack": 1,
+                      "morphs_t_2[penetrate].max_stack_cnt": 18,
+                      "range_radius": 1.5,
+                      "damage_duration": 0.5,
+                      "interval": 0.1
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "b": {
+          "chessId": "chess_char_5_diy1_b",
+          "evolvePhase": 2,
+          "level": 60,
+          "skillLevel": 7,
+          "potentialRank": 0,
+          "favorPoint": 0,
+          "uniEquipId": "uniequip_002_morphs",
+          "uniEquipLevel": 1,
+          "attributes": {
+            "maxHp": 1686.0449438202247,
+            "atk": 678.5955056179776,
+            "def": 129.91011235955057,
+            "magicResistance": 20,
+            "attackSpeed": 100,
+            "baseAttackTime": 1.6,
+            "cost": 21,
+            "blockCnt": 1,
+            "respawnTime": 70
+          },
+          "rangeId": "3-1",
+          "trait": {
+            "index": -1,
+            "name": "",
+            "desc": "攻击造成<@ba.kw>法术伤害</>，可以通过击倒敌人生成<@ba.kw>召唤物</>，可攻击到自身<@ba.kw>召唤物</>阻挡的敌人且攻击力提升至<@ba.kw>115%</>",
+            "prefabKey": null,
+            "rangeId": null,
+            "tokenKey": null,
+            "blackboard": {
+              "nums": {
+                "atk_scale": 1.15
+              }
+            },
+            "equipMods": [
+              {
+                "equipId": "uniequip_002_morphs",
+                "mode": "override",
+                "target": "TRAIT"
+              }
+            ]
+          },
+          "talents": [
+            {
+              "index": 0,
+              "name": "卡尔顿一箩筐",
+              "desc": "攻击范围内敌人被击倒时召唤一只卡尔顿，最多召唤4只；若无法再次召唤则使一只卡尔顿额外堆叠一只；卡尔顿被击倒后有60%概率重生（被莫菲丝击倒则必定重生）",
+              "prefabKey": "1",
+              "rangeId": null,
+              "tokenKey": "token_10073_morphs_ghost",
+              "blackboard": {
+                "nums": {
+                  "max_token_cnt": 4,
+                  "block_cnt": 1,
+                  "spawn_prob": 0.6,
+                  "spawn_prob_morphs": 1
+                }
+              },
+              "equipMods": []
+            },
+            {
+              "index": 1,
+              "name": "碰碰撞圆舞曲",
+              "desc": "卡尔顿被击倒时撞向周围的随机敌人，使其每0.1秒受到莫菲丝攻击力10%的法术伤害（持续0.5秒，不可叠加）；卡尔顿对敌人造成伤害时，使莫菲丝无视其0.8法术抗性（最多叠加15层）",
+              "prefabKey": "2",
+              "rangeId": null,
+              "tokenKey": null,
+              "blackboard": {
+                "nums": {
+                  "damage_scale": 0.1,
+                  "pen_per_stack": 0.8,
+                  "morphs_t_2[penetrate].max_stack_cnt": 15,
+                  "range_radius": 1.5,
+                  "damage_duration": 0.5,
+                  "interval": 0.1
+                }
+              },
+              "equipMods": []
+            }
+          ],
+          "chessDesc": null,
+          "garrisonIds": [],
+          "equipSlotNum": 2,
+          "potentialSteps": [
+            {
+              "rank": 2,
+              "talents": {
+                "0": {
+                  "desc": "攻击范围内敌人被击倒时召唤一只卡尔顿，最多召唤4只；若无法再次召唤则使一只卡尔顿额外堆叠一只；卡尔顿被击倒后有68%<@ba.talpu>（+8%）</>概率重生（被莫菲丝击倒则必定重生）",
+                  "blackboard": {
+                    "nums": {
+                      "max_token_cnt": 4,
+                      "block_cnt": 1,
+                      "spawn_prob": 0.68,
+                      "spawn_prob_morphs": 1
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "rank": 3,
+              "attributes": {
+                "atk": 27
+              }
+            },
+            {
+              "rank": 4,
+              "talents": {
+                "1": {
+                  "desc": "卡尔顿被击倒时撞向周围的随机敌人，使其每0.1秒受到莫菲丝攻击力14%<@ba.talpu>（+4%）</>的法术伤害（持续0.5秒，不可叠加）；卡尔顿对敌人造成伤害时，使莫菲丝无视其1<@ba.talpu>（+0.2）</>法术抗性（最多叠加18<@ba.talpu>（+3）</>层）",
+                  "blackboard": {
+                    "nums": {
+                      "damage_scale": 0.14,
+                      "pen_per_stack": 1,
+                      "morphs_t_2[penetrate].max_stack_cnt": 18,
+                      "range_radius": 1.5,
+                      "damage_duration": 0.5,
+                      "interval": 0.1
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "charId": "char_249_mlyss",
     "name": "缪尔赛思",
     "appellation": "Muelsyse",
