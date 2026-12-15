@@ -19237,5 +19237,287 @@
         }
       }
     }
+  },
+  "skchr_angel2_1": {
+    "skillId": "skchr_angel2_1",
+    "name": "天空大扫除",
+    "skillType": "AUTO",
+    "durationType": "AMMO",
+    "iconId": null,
+    "levels": {
+      "4": {
+        "description": "每次攻击造成攻击力<@ba.vup>{attack@atk_scale:0%}</>的物理伤害，优先攻击空中单位，主动关闭时发射剩余所有弹药攻击范围内的随机敌人\\n<@ba.rem>攻击装有{attack@trigger_time}发弹药，打完后结束（可随时停止技能）</>",
+        "spType": "INCREASE_WITH_TIME",
+        "spTypeRaw": "INCREASE_WITH_TIME",
+        "spCost": 12,
+        "initSp": 3,
+        "maxChargeTime": 1,
+        "increment": 1,
+        "duration": -1,
+        "rangeId": null,
+        "prefabId": "skchr_angel2_1",
+        "blackboard": {
+          "nums": {
+            "attack@atk_scale": 1.8,
+            "attack@trigger_time": 8
+          },
+          "strs": {
+            "range_id": "3-3"
+          }
+        }
+      },
+      "7": {
+        "description": "每次攻击造成攻击力<@ba.vup>{attack@atk_scale:0%}</>的物理伤害，优先攻击空中单位，主动关闭时发射剩余所有弹药攻击范围内的随机敌人\\n<@ba.rem>攻击装有{attack@trigger_time}发弹药，打完后结束（可随时停止技能）</>",
+        "spType": "INCREASE_WITH_TIME",
+        "spTypeRaw": "INCREASE_WITH_TIME",
+        "spCost": 12,
+        "initSp": 5,
+        "maxChargeTime": 1,
+        "increment": 1,
+        "duration": -1,
+        "rangeId": null,
+        "prefabId": "skchr_angel2_1",
+        "blackboard": {
+          "nums": {
+            "attack@atk_scale": 2.1,
+            "attack@trigger_time": 8
+          },
+          "strs": {
+            "range_id": "3-3"
+          }
+        }
+      }
+    }
+  },
+  "skchr_angel2_2": {
+    "skillId": "skchr_angel2_2",
+    "name": "开火成瘾症",
+    "skillType": "MANUAL",
+    "durationType": "AMMO",
+    "iconId": null,
+    "levels": {
+      "4": {
+        "description": "立即<$ba.steal>偷取</>攻击范围内<@ba.vup>1</>名友方干员<@ba.vup>{steal}</>点攻击速度（持续至技能结束或新约能天使离场），自身与其获得最大生命值<@ba.vup>{shield_max_hp_ratio:0%}</>的<$ba.barrier>屏障</>，该<$ba.barrier>屏障</>会持续衰减，攻击间隔降低，每次攻击造成攻击力<@ba.vup>{attack@atk_scale:0%}</>的物理伤害\\n<@ba.rem>攻击装有{attack@trigger_time}发弹药，打完后结束（可随时停止技能），如果成功<$ba.steal>偷取</>攻击速度则额外获得5发弹药</>",
+        "spType": "INCREASE_WITH_TIME",
+        "spTypeRaw": "INCREASE_WITH_TIME",
+        "spCost": 30,
+        "initSp": 22,
+        "maxChargeTime": 1,
+        "increment": 1,
+        "duration": -1,
+        "rangeId": null,
+        "prefabId": "skchr_angel2_2",
+        "blackboard": {
+          "nums": {
+            "attack@atk_scale": 2.3,
+            "attack@trigger_time": 35,
+            "addtional_ammo_each": 5,
+            "max_target": 1,
+            "recover_each_cnt": 5,
+            "shield_max_hp_ratio": 1.8,
+            "shield_max_duration": 30,
+            "steal": 70,
+            "base_attack_time": -0.7,
+            "steal_max": 999
+          }
+        }
+      },
+      "7": {
+        "description": "立即<$ba.steal>偷取</>攻击范围内<@ba.vup>1</>名友方干员<@ba.vup>{steal}</>点攻击速度（持续至技能结束或新约能天使离场），自身与其获得最大生命值<@ba.vup>{shield_max_hp_ratio:0%}</>的<$ba.barrier>屏障</>，该<$ba.barrier>屏障</>会持续衰减，攻击间隔降低，每次攻击造成攻击力<@ba.vup>{attack@atk_scale:0%}</>的物理伤害\\n<@ba.rem>攻击装有{attack@trigger_time}发弹药，打完后结束（可随时停止技能），如果成功<$ba.steal>偷取</>攻击速度则额外获得5发弹药</>",
+        "spType": "INCREASE_WITH_TIME",
+        "spTypeRaw": "INCREASE_WITH_TIME",
+        "spCost": 30,
+        "initSp": 23,
+        "maxChargeTime": 1,
+        "increment": 1,
+        "duration": -1,
+        "rangeId": null,
+        "prefabId": "skchr_angel2_2",
+        "blackboard": {
+          "nums": {
+            "attack@atk_scale": 2.7,
+            "attack@trigger_time": 35,
+            "addtional_ammo_each": 5,
+            "max_target": 1,
+            "recover_each_cnt": 5,
+            "shield_max_hp_ratio": 2,
+            "shield_max_duration": 30,
+            "steal": 70,
+            "base_attack_time": -0.7,
+            "steal_max": 999
+          }
+        }
+      }
+    }
+  },
+  "skchr_angel2_3": {
+    "skillId": "skchr_angel2_3",
+    "name": "使命必达！",
+    "skillType": "MANUAL",
+    "durationType": "AMMO",
+    "iconId": null,
+    "levels": {
+      "4": {
+        "description": "攻击力<@ba.vup>+{atk:0%}</>，每次攻击变为相当于攻击力<@ba.vup>{attack@atk_scale:0%}</>的<@ba.vup>5</>连击，若存在投递坐标，立即对该处造成一次相当于攻击力<@ba.vup>{attack@cannon_atk_scale:0%}</>的物理溅射伤害并将一名再部署时间最长的地面干员部署至该处，使其获得<@ba.vup>{attack@sp}</>点技力\\n<@ba.rem>部署后获得投递坐标，攻击装有{attack@trigger_time}发弹药，每次攻击消耗5发，打完后结束（可随时停止技能）</>",
+        "spType": "INCREASE_WITH_TIME",
+        "spTypeRaw": "INCREASE_WITH_TIME",
+        "spCost": 35,
+        "initSp": 22,
+        "maxChargeTime": 1,
+        "increment": 1,
+        "duration": -1,
+        "rangeId": null,
+        "prefabId": "skchr_angel2_3",
+        "blackboard": {
+          "nums": {
+            "attack@cannon_atk_scale": 2.5,
+            "attack@trigger_time": 50,
+            "max_deploy_character": 99,
+            "attack@atk_scale": 1.15,
+            "attack@sp": 6,
+            "atk": 0.15
+          }
+        }
+      },
+      "7": {
+        "description": "攻击力<@ba.vup>+{atk:0%}</>，每次攻击变为相当于攻击力<@ba.vup>{attack@atk_scale:0%}</>的<@ba.vup>5</>连击，若存在投递坐标，立即对该处造成一次相当于攻击力<@ba.vup>{attack@cannon_atk_scale:0%}</>的物理溅射伤害并将一名再部署时间最长的地面干员部署至该处，使其获得<@ba.vup>{attack@sp}</>点技力\\n<@ba.rem>部署后获得投递坐标，攻击装有{attack@trigger_time}发弹药，每次攻击消耗5发，打完后结束（可随时停止技能）</>",
+        "spType": "INCREASE_WITH_TIME",
+        "spTypeRaw": "INCREASE_WITH_TIME",
+        "spCost": 35,
+        "initSp": 25,
+        "maxChargeTime": 1,
+        "increment": 1,
+        "duration": -1,
+        "rangeId": null,
+        "prefabId": "skchr_angel2_3",
+        "blackboard": {
+          "nums": {
+            "attack@cannon_atk_scale": 2.5,
+            "attack@trigger_time": 50,
+            "max_deploy_character": 99,
+            "attack@atk_scale": 1.35,
+            "attack@sp": 6,
+            "atk": 0.2
+          }
+        }
+      }
+    }
+  },
+  "sktok_angel2_target_1": {
+    "skillId": "sktok_angel2_target_1",
+    "name": "天空大扫除",
+    "skillType": "PASSIVE",
+    "durationType": "NONE",
+    "iconId": null,
+    "levels": {
+      "4": {
+        "description": null,
+        "spType": "PASSIVE",
+        "spTypeRaw": 8,
+        "spCost": 0,
+        "initSp": 0,
+        "maxChargeTime": 1,
+        "increment": 1,
+        "duration": -1,
+        "rangeId": null,
+        "prefabId": "sktok_angel2_target_1",
+        "blackboard": {
+          "nums": {}
+        }
+      },
+      "7": {
+        "description": null,
+        "spType": "PASSIVE",
+        "spTypeRaw": 8,
+        "spCost": 0,
+        "initSp": 0,
+        "maxChargeTime": 1,
+        "increment": 1,
+        "duration": -1,
+        "rangeId": null,
+        "prefabId": "sktok_angel2_target_1",
+        "blackboard": {
+          "nums": {}
+        }
+      }
+    }
+  },
+  "sktok_angel2_target_2": {
+    "skillId": "sktok_angel2_target_2",
+    "name": "开火成瘾症",
+    "skillType": "PASSIVE",
+    "durationType": "NONE",
+    "iconId": null,
+    "levels": {
+      "4": {
+        "description": null,
+        "spType": "PASSIVE",
+        "spTypeRaw": 8,
+        "spCost": 0,
+        "initSp": 0,
+        "maxChargeTime": 1,
+        "increment": 1,
+        "duration": -1,
+        "rangeId": null,
+        "prefabId": "sktok_angel2_target_2",
+        "blackboard": {
+          "nums": {}
+        }
+      },
+      "7": {
+        "description": null,
+        "spType": "PASSIVE",
+        "spTypeRaw": 8,
+        "spCost": 0,
+        "initSp": 0,
+        "maxChargeTime": 1,
+        "increment": 1,
+        "duration": -1,
+        "rangeId": null,
+        "prefabId": "sktok_angel2_target_2",
+        "blackboard": {
+          "nums": {}
+        }
+      }
+    }
+  },
+  "sktok_angel2_target_3": {
+    "skillId": "sktok_angel2_target_3",
+    "name": "使命必达！",
+    "skillType": "PASSIVE",
+    "durationType": "NONE",
+    "iconId": null,
+    "levels": {
+      "4": {
+        "description": null,
+        "spType": "PASSIVE",
+        "spTypeRaw": 8,
+        "spCost": 0,
+        "initSp": 0,
+        "maxChargeTime": 1,
+        "increment": 1,
+        "duration": -1,
+        "rangeId": null,
+        "prefabId": "sktok_angel2_target_3",
+        "blackboard": {
+          "nums": {}
+        }
+      },
+      "7": {
+        "description": null,
+        "spType": "PASSIVE",
+        "spTypeRaw": 8,
+        "spCost": 0,
+        "initSp": 0,
+        "maxChargeTime": 1,
+        "increment": 1,
+        "duration": -1,
+        "rangeId": null,
+        "prefabId": "sktok_angel2_target_3",
+        "blackboard": {
+          "nums": {}
+        }
+      }
+    }
   }
 }

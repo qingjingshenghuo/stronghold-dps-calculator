@@ -5,7 +5,7 @@ import type { StatModifier } from '../../stats.ts';
 import type { PhaseResult, TokenData } from '../../types.ts';
 import { castClock } from './batches/phase-07-09.ts';
 import { defineRotation } from './rotation.ts';
-import { arcaneOnly, isBlocked, phase, type PhaseOptions } from './shared.ts';
+import { isBlocked, phase, type PhaseOptions } from './shared.ts';
 
 // 莫菲丝（自选干员，2026-12-02 实装）。机制来源：
 // - 游戏数据 Kengxxiao/ArknightsGameData@9a71210：skill_table、character_table、battle_equip_table，
@@ -78,8 +78,10 @@ export const morphsOverride = defineRotation((ctx, base) => {
   const at = { elapsed: ctx.elapsed, damageEvents: ctx.damageEvents };
   // 本体攻击：一次攻击动作，接入逐击装备与按攻击触发的盟约（伊比利亚持续法伤、叙拉古隐匿、卡西米尔附带真伤）。
   const body = (active: boolean, opts: PhaseOptions = {}) => phase(ctx, e, { type: 'arts', active, ...at, ownerActions: 1, modifiers: mods(active), ...opts });
-  // 撞击、惊醒等独立伤害：来源是莫菲丝（吃面板、增伤与法穿），每段都触发一次奥术附伤，但不是攻击动作，不触发逐击装备。
-  const separate = arcaneOnly({ ...e, judgment: undefined, kazimierz: undefined, splash: undefined, dots: [], atkProc: undefined });
+  // 撞击、惊醒等独立伤害：来源是莫菲丝（吃面板、增伤与法穿）。每段都触发「造成伤害时」的效果——奥术附伤、伊比利亚骨刺刀、
+  // 天马之耀的附加伤害与动能单手弩的概率加攻（与赤刃明霄陈剑气同一口径）；不是攻击动作，不触发按攻击计的盟约与满层溅射。
+  // 伊比利亚持续法伤按叠满常驻，已在本体攻击阶段计入，这里不重复。
+  const separate: BattleEffects = { ...e, judgment: undefined, kazimierz: undefined, splash: undefined, dots: [] };
   const attach = (main: PhaseResult, part: PhaseResult, label: string, tag: string): PhaseResult => {
     const [first, ...rest] = part.components;
     const parts = [{ ...first!, label, source: tag }, ...rest.map(c => ({ ...c, label: `${label}·${c.label}` }))];

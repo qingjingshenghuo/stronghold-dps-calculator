@@ -313,6 +313,8 @@ export async function extractOperators(cache: string) {
     ['char_1035_wisdel', fallback, 'uniequip_002_wisdel'],
     // 莫菲丝（2026-12-02 实装）：势力维多利亚 → 【维多利亚】盟约。
     ['char_4152_morphs', 'victoriaShip', 'uniequip_002_morphs'],
+    // 新约能天使：龙门/企鹅物流（隐藏势力拉特兰），用户确认不属于【炎】，本赛季没有【拉特兰】盟约 → 协防干员。
+    ['char_1041_angel2', fallback, 'uniequip_002_angel2'],
   ] as const;
   const entries: (Shop & { diyBond?: string })[] = [
     ...shops.filter(s => s.chessType !== 'DIY'),

@@ -115,7 +115,7 @@ it('二技能：免疫沉睡的 Boss 只加攻加攻速；矩兽入睡 6 秒后�
   expect(window(16)).toBeCloseTo(15 * m(elite) / 1.6 + m(elite * 2.77) / T, 6);
 });
 
-it('本体攻击触发按攻击计的盟约；撞击每跳也触发奥术附伤', () => {
+it('本体攻击触发按攻击计的盟约；撞击每跳也触发奥术附伤与骨刺刀', () => {
   // 变形同构体 + 伊比利亚骨刺刀 → 获得【伊比利亚】：普攻与技能攻击都挂持续法伤。
   const iberia = calculate({ ...input, equips: ['chess_item_6_03_e_a', 'chess_item_3_14_e_a'],
     bonds: [{ bondId: 'iberiaShip', stacks: 10, activeChars: 6 }], durationSec: 30 });
@@ -125,6 +125,11 @@ it('本体攻击触发按攻击计的盟约；撞击每跳也触发奥术附伤'
     bonds: [{ bondId: 'arcaneShip', stacks: 10, activeChars: 2 }], durationSec: 30 });
   const procs = arcane.skill!.components.filter(c => c.source === 'bond:arcaneShip').reduce((n, c) => n + c.hitsPerSec, 0);
   expect(procs).toBeCloseTo(1 / 1.6 + 5 / 3.2, 10);
+  // 进阶伊比利亚骨刺刀「每次造成伤害时」额外 2 段 25% 法伤：撞击每跳是普通伤害（无持续伤害标记），同样触发。
+  const knife = calculate({ ...input, equips: ['chess_item_3_14_e_b'], durationSec: 30 });
+  const extra = knife.skill!.components.filter(c => c.source === 'equip:chess_item_3_14_e_b');
+  expect(extra.reduce((n, c) => n + c.hitsPerSec, 0)).toBeCloseTo(2 / 1.6 + 2 * 5 / 3.2, 10);
+  for (const c of extra) expect(c.perHit).toBeCloseTo(arts(elite * 2.3 * .25, 25), 8);
 });
 
 it('二技能对矩兽：180 秒之后的各轮与窗口内各轮总伤相同（击杀用时按同一循环）', () => {

@@ -35631,6 +35631,608 @@
     ]
   },
   {
+    "charId": "char_1041_angel2",
+    "name": "新约能天使",
+    "appellation": "Exusiai the New Covenant",
+    "rarity": 6,
+    "profession": "SPECIAL",
+    "subProfessionId": "geek",
+    "position": "RANGED",
+    "shopLevel": 6,
+    "bondIds": [
+      "emptyShip"
+    ],
+    "diy": true,
+    "defaultSkillIndex": 2,
+    "skillIds": [
+      "skchr_angel2_1",
+      "skchr_angel2_2",
+      "skchr_angel2_3"
+    ],
+    "tokenIds": [
+      "token_10056_angel2_target"
+    ],
+    "tiers": {
+      "a": {
+        "chessId": "chess_char_6_diy1_a",
+        "evolvePhase": 2,
+        "level": 1,
+        "skillLevel": 4,
+        "potentialRank": 0,
+        "favorPoint": 0,
+        "uniEquipId": null,
+        "uniEquipLevel": 0,
+        "attributes": {
+          "maxHp": 1720,
+          "atk": 587,
+          "def": 120,
+          "magicResistance": 10,
+          "attackSpeed": 100,
+          "baseAttackTime": 1.3,
+          "cost": 13,
+          "blockCnt": 1,
+          "respawnTime": 70
+        },
+        "rangeId": "3-3",
+        "trait": {
+          "index": -1,
+          "name": "",
+          "desc": "自身生命会不断流失",
+          "prefabKey": null,
+          "rangeId": null,
+          "tokenKey": null,
+          "blackboard": {
+            "nums": {
+              "hp_ratio": 0.01
+            }
+          },
+          "equipMods": []
+        },
+        "talents": [
+          {
+            "index": 0,
+            "name": "火力电台",
+            "desc": "在场时，每当有友方干员的弹药被消耗就会回复自身6%生命值，并有25%概率立即对该干员攻击范围的敌人召唤一次轰炸，造成相当于自身攻击力150%的物理溅射伤害",
+            "prefabKey": "1",
+            "rangeId": null,
+            "tokenKey": null,
+            "blackboard": {
+              "nums": {
+                "hp_ratio": 0.06,
+                "aoe_atk_scale": 1.5,
+                "prob": 0.25,
+                "damage_scale": 1.5
+              }
+            },
+            "equipMods": []
+          },
+          {
+            "index": 1,
+            "name": "铳弹协约",
+            "desc": "在场时，携带弹药类技能的干员攻击力+9%，对【拉特兰】干员的效果翻倍",
+            "prefabKey": "2",
+            "rangeId": null,
+            "tokenKey": null,
+            "blackboard": {
+              "nums": {
+                "atk": 0.09,
+                "mult": 2
+              }
+            },
+            "equipMods": []
+          },
+          {
+            "index": 2,
+            "name": "",
+            "desc": "",
+            "prefabKey": "4",
+            "rangeId": null,
+            "tokenKey": null,
+            "blackboard": {
+              "nums": {}
+            },
+            "equipMods": []
+          },
+          {
+            "index": 3,
+            "name": "",
+            "desc": "",
+            "prefabKey": "3",
+            "rangeId": null,
+            "tokenKey": null,
+            "blackboard": {
+              "nums": {}
+            },
+            "equipMods": []
+          }
+        ],
+        "chessDesc": null,
+        "garrisonIds": [],
+        "equipSlotNum": 2,
+        "potentialSteps": [
+          {
+            "rank": 2,
+            "talents": {
+              "1": {
+                "desc": "在场时，携带弹药类技能的干员攻击力+13%<@ba.talpu>（+4%）</>，对【拉特兰】干员的效果翻倍",
+                "blackboard": {
+                  "nums": {
+                    "atk": 0.13,
+                    "mult": 2
+                  }
+                }
+              }
+            }
+          },
+          {
+            "rank": 3,
+            "attributes": {
+              "atk": 30
+            }
+          },
+          {
+            "rank": 4,
+            "talents": {
+              "0": {
+                "desc": "在场时，每当有友方干员的弹药被消耗就会回复自身6%生命值，并有25%概率立即对该干员攻击范围的敌人召唤一次轰炸，造成相当于自身攻击力165%<@ba.talpu>（+15%）</>的物理溅射伤害",
+                "blackboard": {
+                  "nums": {
+                    "hp_ratio": 0.06,
+                    "aoe_atk_scale": 1.65,
+                    "prob": 0.25,
+                    "damage_scale": 1.65
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "b": {
+        "chessId": "chess_char_6_diy1_b",
+        "evolvePhase": 2,
+        "level": 60,
+        "skillLevel": 7,
+        "potentialRank": 0,
+        "favorPoint": 0,
+        "uniEquipId": "uniequip_002_angel2",
+        "uniEquipLevel": 3,
+        "attributes": {
+          "maxHp": 2215.0561797752807,
+          "atk": 732.2134831460675,
+          "def": 139.8876404494382,
+          "magicResistance": 10,
+          "attackSpeed": 100,
+          "baseAttackTime": 1.3,
+          "cost": 13,
+          "blockCnt": 1,
+          "respawnTime": 70
+        },
+        "rangeId": "3-3",
+        "trait": {
+          "index": -1,
+          "name": "",
+          "desc": "自身生命会不断流失\n生命值高于80%时，技力自然回复速度+0.25/秒",
+          "prefabKey": null,
+          "rangeId": null,
+          "tokenKey": null,
+          "blackboard": {
+            "nums": {
+              "hp_ratio": 0.01,
+              "angel2_tr[e].hp_ratio": 0.8,
+              "angel2_tr[e].sp_recovery_per_sec": 0.25
+            }
+          },
+          "equipMods": [
+            {
+              "equipId": "uniequip_002_angel2",
+              "mode": "override",
+              "target": "TRAIT"
+            }
+          ]
+        },
+        "talents": [
+          {
+            "index": 0,
+            "name": "火力电台",
+            "desc": "在场时，每当有友方干员的弹药被消耗就会回复自身6%生命值，并有35%概率立即对该干员攻击范围的敌人召唤一次轰炸，造成相当于自身攻击力185%的物理溅射伤害",
+            "prefabKey": "1",
+            "rangeId": null,
+            "tokenKey": null,
+            "blackboard": {
+              "nums": {
+                "hp_ratio": 0.06,
+                "aoe_atk_scale": 1.85,
+                "prob": 0.35,
+                "damage_scale": 1.85
+              }
+            },
+            "equipMods": [
+              {
+                "equipId": "uniequip_002_angel2",
+                "mode": "data_only",
+                "target": "TALENT_DATA_ONLY"
+              }
+            ]
+          },
+          {
+            "index": 1,
+            "name": "铳弹协约",
+            "desc": "在场时，携带弹药类技能的干员攻击力+9%，对【拉特兰】干员的效果翻倍",
+            "prefabKey": "2",
+            "rangeId": null,
+            "tokenKey": null,
+            "blackboard": {
+              "nums": {
+                "atk": 0.09,
+                "mult": 2
+              }
+            },
+            "equipMods": []
+          },
+          {
+            "index": 2,
+            "name": "",
+            "desc": "",
+            "prefabKey": "4",
+            "rangeId": null,
+            "tokenKey": null,
+            "blackboard": {
+              "nums": {}
+            },
+            "equipMods": []
+          },
+          {
+            "index": 3,
+            "name": "",
+            "desc": "",
+            "prefabKey": "3",
+            "rangeId": null,
+            "tokenKey": null,
+            "blackboard": {
+              "nums": {}
+            },
+            "equipMods": []
+          }
+        ],
+        "chessDesc": null,
+        "garrisonIds": [],
+        "equipSlotNum": 2,
+        "potentialSteps": [
+          {
+            "rank": 2,
+            "talents": {
+              "1": {
+                "desc": "在场时，携带弹药类技能的干员攻击力+13%<@ba.talpu>（+4%）</>，对【拉特兰】干员的效果翻倍",
+                "blackboard": {
+                  "nums": {
+                    "atk": 0.13,
+                    "mult": 2
+                  }
+                }
+              }
+            }
+          },
+          {
+            "rank": 3,
+            "attributes": {
+              "atk": 30
+            }
+          },
+          {
+            "rank": 4,
+            "talents": {
+              "0": {
+                "desc": "在场时，每当有友方干员的弹药被消耗就会回复自身6%生命值，并有35%概率立即对该干员攻击范围的敌人召唤一次轰炸，造成相当于自身攻击力200%<@ba.talpu>（+15%）</>的物理溅射伤害",
+                "blackboard": {
+                  "nums": {
+                    "hp_ratio": 0.06,
+                    "aoe_atk_scale": 2,
+                    "prob": 0.35,
+                    "damage_scale": 2
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "images": {
+      "avatar": "assets/char/char_1041_angel2.webp",
+      "portrait": "assets/portrait/char_1041_angel2.webp"
+    },
+    "uniEquips": [
+      {
+        "uniEquipId": "uniequip_002_angel2",
+        "typeIcon": "GEE-X",
+        "name": "新朋友圣城生活套组"
+      }
+    ],
+    "diyVariants": {
+      "5": {
+        "a": {
+          "chessId": "chess_char_5_diy1_a",
+          "evolvePhase": 2,
+          "level": 1,
+          "skillLevel": 4,
+          "potentialRank": 0,
+          "favorPoint": 0,
+          "uniEquipId": null,
+          "uniEquipLevel": 0,
+          "attributes": {
+            "maxHp": 1720,
+            "atk": 587,
+            "def": 120,
+            "magicResistance": 10,
+            "attackSpeed": 100,
+            "baseAttackTime": 1.3,
+            "cost": 13,
+            "blockCnt": 1,
+            "respawnTime": 70
+          },
+          "rangeId": "3-3",
+          "trait": {
+            "index": -1,
+            "name": "",
+            "desc": "自身生命会不断流失",
+            "prefabKey": null,
+            "rangeId": null,
+            "tokenKey": null,
+            "blackboard": {
+              "nums": {
+                "hp_ratio": 0.01
+              }
+            },
+            "equipMods": []
+          },
+          "talents": [
+            {
+              "index": 0,
+              "name": "火力电台",
+              "desc": "在场时，每当有友方干员的弹药被消耗就会回复自身6%生命值，并有25%概率立即对该干员攻击范围的敌人召唤一次轰炸，造成相当于自身攻击力150%的物理溅射伤害",
+              "prefabKey": "1",
+              "rangeId": null,
+              "tokenKey": null,
+              "blackboard": {
+                "nums": {
+                  "hp_ratio": 0.06,
+                  "aoe_atk_scale": 1.5,
+                  "prob": 0.25,
+                  "damage_scale": 1.5
+                }
+              },
+              "equipMods": []
+            },
+            {
+              "index": 1,
+              "name": "铳弹协约",
+              "desc": "在场时，携带弹药类技能的干员攻击力+9%，对【拉特兰】干员的效果翻倍",
+              "prefabKey": "2",
+              "rangeId": null,
+              "tokenKey": null,
+              "blackboard": {
+                "nums": {
+                  "atk": 0.09,
+                  "mult": 2
+                }
+              },
+              "equipMods": []
+            },
+            {
+              "index": 2,
+              "name": "",
+              "desc": "",
+              "prefabKey": "4",
+              "rangeId": null,
+              "tokenKey": null,
+              "blackboard": {
+                "nums": {}
+              },
+              "equipMods": []
+            },
+            {
+              "index": 3,
+              "name": "",
+              "desc": "",
+              "prefabKey": "3",
+              "rangeId": null,
+              "tokenKey": null,
+              "blackboard": {
+                "nums": {}
+              },
+              "equipMods": []
+            }
+          ],
+          "chessDesc": null,
+          "garrisonIds": [],
+          "equipSlotNum": 2,
+          "potentialSteps": [
+            {
+              "rank": 2,
+              "talents": {
+                "1": {
+                  "desc": "在场时，携带弹药类技能的干员攻击力+13%<@ba.talpu>（+4%）</>，对【拉特兰】干员的效果翻倍",
+                  "blackboard": {
+                    "nums": {
+                      "atk": 0.13,
+                      "mult": 2
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "rank": 3,
+              "attributes": {
+                "atk": 30
+              }
+            },
+            {
+              "rank": 4,
+              "talents": {
+                "0": {
+                  "desc": "在场时，每当有友方干员的弹药被消耗就会回复自身6%生命值，并有25%概率立即对该干员攻击范围的敌人召唤一次轰炸，造成相当于自身攻击力165%<@ba.talpu>（+15%）</>的物理溅射伤害",
+                  "blackboard": {
+                    "nums": {
+                      "hp_ratio": 0.06,
+                      "aoe_atk_scale": 1.65,
+                      "prob": 0.25,
+                      "damage_scale": 1.65
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "b": {
+          "chessId": "chess_char_5_diy1_b",
+          "evolvePhase": 2,
+          "level": 60,
+          "skillLevel": 7,
+          "potentialRank": 0,
+          "favorPoint": 0,
+          "uniEquipId": "uniequip_002_angel2",
+          "uniEquipLevel": 1,
+          "attributes": {
+            "maxHp": 2105.0561797752807,
+            "atk": 717.2134831460675,
+            "def": 139.8876404494382,
+            "magicResistance": 10,
+            "attackSpeed": 100,
+            "baseAttackTime": 1.3,
+            "cost": 13,
+            "blockCnt": 1,
+            "respawnTime": 70
+          },
+          "rangeId": "3-3",
+          "trait": {
+            "index": -1,
+            "name": "",
+            "desc": "自身生命会不断流失\n生命值高于80%时，技力自然回复速度+0.25/秒",
+            "prefabKey": null,
+            "rangeId": null,
+            "tokenKey": null,
+            "blackboard": {
+              "nums": {
+                "hp_ratio": 0.01,
+                "angel2_tr[e].hp_ratio": 0.8,
+                "angel2_tr[e].sp_recovery_per_sec": 0.25
+              }
+            },
+            "equipMods": [
+              {
+                "equipId": "uniequip_002_angel2",
+                "mode": "override",
+                "target": "TRAIT"
+              }
+            ]
+          },
+          "talents": [
+            {
+              "index": 0,
+              "name": "火力电台",
+              "desc": "在场时，每当有友方干员的弹药被消耗就会回复自身6%生命值，并有25%概率立即对该干员攻击范围的敌人召唤一次轰炸，造成相当于自身攻击力150%的物理溅射伤害",
+              "prefabKey": "1",
+              "rangeId": null,
+              "tokenKey": null,
+              "blackboard": {
+                "nums": {
+                  "hp_ratio": 0.06,
+                  "aoe_atk_scale": 1.5,
+                  "prob": 0.25,
+                  "damage_scale": 1.5
+                }
+              },
+              "equipMods": []
+            },
+            {
+              "index": 1,
+              "name": "铳弹协约",
+              "desc": "在场时，携带弹药类技能的干员攻击力+9%，对【拉特兰】干员的效果翻倍",
+              "prefabKey": "2",
+              "rangeId": null,
+              "tokenKey": null,
+              "blackboard": {
+                "nums": {
+                  "atk": 0.09,
+                  "mult": 2
+                }
+              },
+              "equipMods": []
+            },
+            {
+              "index": 2,
+              "name": "",
+              "desc": "",
+              "prefabKey": "4",
+              "rangeId": null,
+              "tokenKey": null,
+              "blackboard": {
+                "nums": {}
+              },
+              "equipMods": []
+            },
+            {
+              "index": 3,
+              "name": "",
+              "desc": "",
+              "prefabKey": "3",
+              "rangeId": null,
+              "tokenKey": null,
+              "blackboard": {
+                "nums": {}
+              },
+              "equipMods": []
+            }
+          ],
+          "chessDesc": null,
+          "garrisonIds": [],
+          "equipSlotNum": 2,
+          "potentialSteps": [
+            {
+              "rank": 2,
+              "talents": {
+                "1": {
+                  "desc": "在场时，携带弹药类技能的干员攻击力+13%<@ba.talpu>（+4%）</>，对【拉特兰】干员的效果翻倍",
+                  "blackboard": {
+                    "nums": {
+                      "atk": 0.13,
+                      "mult": 2
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "rank": 3,
+              "attributes": {
+                "atk": 30
+              }
+            },
+            {
+              "rank": 4,
+              "talents": {
+                "0": {
+                  "desc": "在场时，每当有友方干员的弹药被消耗就会回复自身6%生命值，并有25%概率立即对该干员攻击范围的敌人召唤一次轰炸，造成相当于自身攻击力165%<@ba.talpu>（+15%）</>的物理溅射伤害",
+                  "blackboard": {
+                    "nums": {
+                      "hp_ratio": 0.06,
+                      "aoe_atk_scale": 1.65,
+                      "prob": 0.25,
+                      "damage_scale": 1.65
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
     "charId": "char_4202_haruka",
     "name": "遥",
     "appellation": "Haruka",

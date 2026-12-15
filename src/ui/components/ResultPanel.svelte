@@ -48,6 +48,8 @@
 
   let showPhase = $state<'skill' | 'normal'>('skill');
   const phase = $derived(showPhase === 'skill' && result.skill ? result.skill : result.normal);
+  /** 开技时结算一次的伤害（来源 cast:…）：已计入总伤，阶段 DPS 里记 0。 */
+  const once = (c: { source: string }) => c.source.startsWith('cast:');
   const maxComp = $derived(Math.max(1, ...phase.components.map((c) => c.dps)));
   /** 分项之和是面板快照；阶段 DPS 是区间内的实际平均，叠层或限时效果变化时两者不同 */
   const compSum = $derived(phase.components.filter((c) => c.countsTowardDps).reduce((t, c) => t + c.dps, 0));
@@ -147,12 +149,20 @@
         <button class="comp-row" onclick={() => (openDeriv = openDeriv === ci + c.label ? null : ci + c.label)}>
           <span class="type t-{c.damageType}">{TYPE[c.damageType]}</span>
           <span class="clabel">{c.label}</span>
-          <span class="num cdps">{f0(c.dps)}</span>
+          {#if once(c)}
+            <span class="num cdps"><small class="once">开技一次</small>{f0(c.perHit * c.hitsPerAttack)}</span>
+          {:else}
+            <span class="num cdps">{f0(c.dps)}</span>
+          {/if}
         </button>
         <div class="bar"><div class="t-{c.damageType}" style="width: {(c.dps / maxComp) * 100}%"></div></div>
         {#if openDeriv === ci + c.label}
           <ol class="deriv" transition:slide={{ duration: 200 }}>
-            <li><span>单段伤害 × 每秒命中段数</span><span class="num">{f2(c.perHit)} × {hitRate(c.hitsPerSec)}</span></li>
+            {#if once(c)}
+              <li><span>开技时结算一次（计入总伤，不计入持续 DPS）</span><span class="num">{f2(c.perHit)} × {f2(c.hitsPerAttack)}</span></li>
+            {:else}
+              <li><span>单段伤害 × 每秒命中段数</span><span class="num">{f2(c.perHit)} × {hitRate(c.hitsPerSec)}</span></li>
+            {/if}
             {#if c.hitsPerAttack > 0}
               <li><span>每次攻击段数</span><span class="num">{f2(c.hitsPerAttack)}</span></li>
             {/if}
@@ -197,7 +207,11 @@
         <p>分项 DPS = 单段伤害 × 每秒命中段数。多段攻击的每一段都计入命中次数。</p>
         <ol class="deriv">
           {#each phase.components.filter((c) => c.countsTowardDps) as c}
-            <li><span>{c.label}</span><span class="num">{f2(c.perHit)} × {hitRate(c.hitsPerSec)} ≈ {f0(c.dps)}</span></li>
+            {#if once(c)}
+              <li><span>{c.label}（开技时一次，计入总伤）</span><span class="num">{f2(c.perHit)} × {f2(c.hitsPerAttack)}</span></li>
+            {:else}
+              <li><span>{c.label}</span><span class="num">{f2(c.perHit)} × {hitRate(c.hitsPerSec)} ≈ {f0(c.dps)}</span></li>
+            {/if}
           {/each}
           {#if Math.abs(compSum - phase.dps) > Math.max(1, phase.dps * 0.005)}
             <li class="total"><span>分项合计（{showPhase === 'skill' && result.skill ? '开技能时' : '开技能前'}的面板）</span><span class="num">{f0(compSum)}</span></li>
@@ -302,6 +316,7 @@
   .type { -webkit-text-fill-color: var(--paper); }
   .clabel { font-size: 14px; font-weight: 600; }
   .cdps { margin-left: auto; font-family: var(--font-display); font-stretch: 75%; font-size: 20px; font-weight: 700; }
+  .cdps .once { margin-right: 6px; font-family: var(--font-ui); font-stretch: normal; font-size: 11px; font-weight: 500; opacity: .7; }
   .bar { height: 10px; background: var(--paper-2); }
   .bar div { height: 100%; background: currentColor; transition: width var(--t-slow) var(--ease-out); }
   .t-physical { color: var(--dmg-physical); }
