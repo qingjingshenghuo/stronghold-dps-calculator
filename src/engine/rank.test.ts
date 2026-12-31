@@ -20,9 +20,12 @@ describe('全干员无装备排行', { timeout: 30_000 }, () => {
     expect(rows.every(row => row.uniEquipId !== undefined && row.uniEquipId === row.input.uniEquipId)).toBe(true);
     const alternate = rows.find(row => row.uniEquipId === 'uniequip_002_logos')!;
     expect(calculate(alternate.input)).toEqual(alternate.result);
-    const diyIds = operators.filter(op => 'diy' in op && op.diy).map(op => op.charId);
-    const diyRows = rows.filter(row => diyIds.includes(row.charId));
-    expect(diyRows).toHaveLength(36);
+    const diy = roster.filter(op => op.diy);
+    const diyIds = new Set(diy.map(op => op.charId));
+    const diyRows = rows.filter(row => diyIds.has(row.charId));
+    // 每个技能有一行普通阶，精锐阶按可选模组分别列出，无模组时仍有一行。
+    const expectedDiy = diy.reduce((sum, op) => sum + op.skillIds.length * (1 + (op.uniEquips?.length || 1)), 0);
+    expect(diyRows).toHaveLength(expectedDiy);
     expect(diyRows.every(row => row.result.model === 'override')).toBe(true);
     expect(rows.every(({input}) => input.equips.length === 0)).toBe(true);
     for (const index of [0, Math.floor(rows.length / 2), rows.length - 1]) {
