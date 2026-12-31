@@ -73,7 +73,7 @@
       <p class="bond-desc band-desc"><b>{variant.bandName}</b> <RichText text={variant.desc} /></p>
     {/if}
     {#if !compact}
-      {#if note}<p class="bond-desc note">{note}</p>{:else}<p class="bond-desc"><RichText text={b.desc} /></p>{/if}
+      {#if note}<p class="bond-desc note">{note}</p>{:else}<p class="bond-desc"><RichText text={variant ? b.desc.split('\n<在场')[0] : b.desc} /></p>{/if}
     {/if}
   </div>
 {/if}

@@ -2,9 +2,25 @@ import { describe, expect, it, vi } from 'vitest';
 import { configSnapshot, defaultUniEquip, ensureAllBonds, ensureBonds, loadConfig, loadedConfig, resetBonds, resetBondsAndEquips, saveConfig, scheduleConfigSave, selectedUniEquip, setMech, applyInput, cfg, currentInput, rankInput, restoreCompare, selectOperator, setBond } from './state.svelte';
 import { bondById, bosses, equips, opById } from './data';
 import { headlineDelta } from './lib/headline';
+import { bondTiers } from './lib/bondTiers';
 
 describe('对比快照', () => {
   const input = currentInput();
+  it('从娜仁图亚切换到鸿雪后，计算器、排行与对比快照均保留萨尔贡策略', () => {
+    try {
+      selectOperator('char_4138_narant');
+      const tier = bondTiers(bondById.get('sargonShip')!).find(t => t.bandId === 'band_sargon')!;
+      const setting = { bondId: 'sargonShip', activeChars: tier.value, stacks: 10, bandId: tier.bandId };
+      setBond(setting);
+      selectOperator('char_4055_bgsnow');
+      const current = currentInput();
+      expect(current.charId).toBe('char_4055_bgsnow');
+      const [saved] = restoreCompare(JSON.stringify([current]));
+      for (const value of [current, rankInput(), saved]) expect(value.bonds).toContainEqual(setting);
+    } finally {
+      applyInput(input);
+    }
+  });
   it('轮换后只恢复本期可用干员的对比配置', () => {
     const choices = [
       ['char_4221_ju', 'skchr_ju_2'], ['char_4169_caledo', 'skchr_caledo_2'],

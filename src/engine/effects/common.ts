@@ -4,6 +4,8 @@ import type { DamageType, DerivationStep } from '../types.ts';
 
 export interface StackEffect {
   trigger: 'skill' | 'attack' | 'second';
+  /** 技能期每次攻击的叠层次数，缺省仍按一次攻击动作计。 */
+  perSkillAttack?: number;
   max: number;
   modifier: StatModifier;
 }

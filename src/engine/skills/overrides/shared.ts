@@ -28,6 +28,7 @@ export interface PhaseOptions {
   hits?: number;
   interval?: number;
   fixedInterval?: number;
+  returnInterval?: number;
   resReductionFixed?: number;
   resReductionPct?: number;
   resPenetrationFixed?: number;
@@ -49,6 +50,10 @@ export function phase(context: OverrideContext, external: BattleEffects, options
   if (options.fixedInterval !== undefined) {
     panel.attackInterval = options.fixedInterval;
     panel.derivation.attackInterval.push({label:'固定伤害间隔（不受攻速影响）',value:options.fixedInterval,op:'set',source:`skill:${skill.skillId}`});
+  }
+  if (options.returnInterval && options.returnInterval > panel.attackInterval) {
+    panel.attackInterval = options.returnInterval;
+    panel.derivation.attackInterval.push({ label: '等待回旋投射物全部回收（秒）', value: options.returnInterval, op: 'set', source: `skill:${skill.skillId}` });
   }
   const type = options.type ?? 'arts';
   const hits = options.hits ?? 1;

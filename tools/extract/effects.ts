@@ -89,7 +89,7 @@ export async function extractEffects(cache: string, garrisonIds: string[]): Prom
         const bond = bonds.find(b => b.effectId === replacement.key);
         if (!bond || !replacement.valueStr) continue;
         // 只导出引擎支持切换的策略，原表还有其他用途的替换效果。
-        if (band.bandId !== 'band_siracusa' && band.bandId !== 'band_kjerag2') continue;
+        if (!['band_siracusa', 'band_kjerag2', 'band_sargon'].includes(band.bandId)) continue;
         const effectId = replacement.valueStr;
         const buffs = buffsFor(effectId, 'bonds');
         const nums = Object.assign({}, ...buffs.map(b => b.blackboard.nums));

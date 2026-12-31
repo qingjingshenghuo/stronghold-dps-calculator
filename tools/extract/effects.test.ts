@@ -77,8 +77,13 @@ describe('真实卫戍协议效果数据', () => {
 
 it('本期默认盟约和策略变体从实际替换关系取效果和描述', () => {
   const variants = result.bonds.filter(b => b.variants);
-  expect(variants.map(b => b.bondId)).toEqual(['kjeragShip', 'siracusaShip']);
-  const [kjerag, siracusa] = variants;
+  expect(variants.map(b => b.bondId)).toEqual(['sargonShip', 'kjeragShip', 'siracusaShip']);
+  const [sargon, kjerag, siracusa] = variants;
+  expect(sargon!.effectId).toBe('bondeffect_sargon_2');
+  expect(sargon!.variants![0]).toMatchObject({
+    bandId: 'band_sargon', bandName: '娜仁图亚', effectId: 'bondeffect_sargon', desc: expect.stringContaining('攻击力+12%'),
+    buffs: [{ blackboard: { nums: { base_atk: .12, max_buff_stack_cnt: 25, base_attack_speed: 12, power_bond_char_cnt: 6 } } }],
+  });
   expect(kjerag!.effectId).toBe('bondeffect_kjerag');
   expect(kjerag!.variants![0]).toMatchObject({
     bandId: 'band_kjerag2', bandName: '耶拉', effectId: 'bondeffect_kjerag_2', desc: expect.stringContaining('不眠雪山'),

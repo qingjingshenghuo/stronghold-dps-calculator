@@ -17,6 +17,8 @@ export interface GenericModel {
   nativeRotation?: boolean;
   ownsBurning?: boolean;
   defendSp?: { interval: number; gain: number };
+  /** 普攻每完成 every 次额外回技，progress 记录本轮蓄技期已完成的攻击数（含部分间隔）。 */
+  attackSpBonus?: { every: number; gain: number; progress: number };
   customTimeline?: (durationSec: number, hp: number) => import('../timeline.ts').TimelineResult;
   /** 固定战斗条件下，按迅捷每次整笔回技的概率精确计算窗口总伤。 */
   expectedSwiftDamage?: (durationSec: number) => number;

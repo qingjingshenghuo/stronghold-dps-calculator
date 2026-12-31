@@ -10,7 +10,7 @@ export function stacked(n: Record<string, number>, name: string, stacks: number)
 }
 export const bondCoverage: Record<string, Coverage> = {
   yanShip: { status: '已建模', reason: '攻击百分比及全场元素爆发冷却加速；随机附加的元素损伤忽略并注明' },
-  sargonShip: { status: '已建模', reason: '成员从开场全程按攻速上限计，首次开技后计入自身一块常驻流沙的周期法伤和技能期额外法伤' },
+  sargonShip: { status: '已建模', reason: '攻速从开场按上限计。六人默认计自身一块常驻流沙，娜仁图亚策略改为从开场按攻击力加成上限计' },
   victoriaShip: { status: '已建模', reason: '带装备时增伤（与谢拉格分区相乘）；强化按普通/进阶装备数量进百分比加攻区；赠送装备不计' },
   kjeragShip: { status: '已建模', reason: '默认敌人始终寒冷或冻结，增伤取额外增伤并随层数提升；默认六人寒风沿用寒冷假设，耶拉策略的雪山巨人忽略' },
   egirShip: { status: '部分', reason: '吞噬基础攻击力由输入给定；生命/复活不计' },
@@ -119,7 +119,13 @@ export function applyBonds(e: BattleEffects, data: BondData[], settings: BondSet
         const speed = n.base_attack_speed * n.max_buff_stack_cnt;
         stat('attackSpeed', speed);
         assume(`萨尔贡从开场起按 ${n.max_buff_stack_cnt} 层攻速上限全程计算（直接按上限），每层 +${n.base_attack_speed}，合计 +${speed}`, speed, `攻击速度直接按叠满（+${speed}）计算`);
-        if (power) {
+        if (variant?.bandId === 'band_sargon') {
+          // bondeffect_sargon 替换六人流沙。缺少队友开技时刻，沿用三人攻速的满层假设。
+          const atk = n.base_atk * n.max_buff_stack_cnt;
+          stat('atk', atk);
+          assume(`娜仁图亚策略替换流沙：攻击力从开场起按 ${n.max_buff_stack_cnt} 层计算，每层 +${n.base_atk * 100}%，合计 +${atk * 100}%`,
+            atk, `攻击力直接按叠满（+${atk * 100}%）计算`);
+        } else if (power) {
           const root = 'act3autochess_bond_eff_sargon_power';
           const tile = b.buffs.find(buff => buff.blackboard.strs?.key === `${root}[tile_listener]`)!.blackboard.nums;
           const pulse = `${root}[tile_buff][mag_damage]`;

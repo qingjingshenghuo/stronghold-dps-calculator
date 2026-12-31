@@ -89,7 +89,7 @@ it('显式默认、缺省、无效（含别人的模组）逐项相同；普通�
 it('本期未选模组的全部结果匹配默认计算摘要，模组说明步骤不计入摘要', () => {
   const { bossId, modeId, cultivation, potential } = conditions;
   const baseline = { bossId, modeId, durationSec: 30, bonds: [], cultivation, potential };
-  const expected = { a: 'cb8fc775cbb160b1a0981ec5367b3bdf2757ffd35f250cc93cfdd1249dffd182', b: '0533d29c7f46a76241247c7b13fec7caf26b42b0b20a8d2ff6cafb1a298bad18' };
+  const expected = { a: '35fd3c46d8bc01aa6895f9d3fa96d356592836f43470c086461309cc19e86d2d', b: 'bfa41f7abe8d7c4fb7c6a1ced2aa218a717a406404de02ae123cdb9f449cc9c8' };
   for (const tier of ['a', 'b'] as const) {
     const digest = createHash('sha256');
     for (const { charId, skillIds } of roster) for (const skillId of skillIds) {

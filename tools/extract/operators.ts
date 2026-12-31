@@ -315,6 +315,7 @@ export async function extractOperators(cache: string) {
     ['char_4152_morphs', 'victoriaShip', 'uniequip_002_morphs'],
     // 新约能天使：龙门/企鹅物流（隐藏势力拉特兰），用户确认不属于【炎】，本赛季没有【拉特兰】盟约 → 协防干员。
     ['char_1041_angel2', fallback, 'uniequip_002_angel2'],
+    ['char_4138_narant', 'sargonShip', 'uniequip_002_narant'],
   ] as const;
   const entries: (Shop & { diyBond?: string })[] = [
     ...shops.filter(s => s.chessType !== 'DIY'),

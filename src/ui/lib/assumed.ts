@@ -7,7 +7,8 @@ import type { BondData, BondSetting } from '../../engine/types';
 const NOTES: { bondId: string; tier: 'active' | 'power'; text: string; bandId?: string }[] = [
   { bondId: 'yanShip', tier: 'power', text: '6 人随机元素损伤忽略' },
   { bondId: 'sargonShip', tier: 'active', text: '攻击速度直接按叠满（+300）计算' },
-  { bondId: 'sargonShip', tier: 'power', text: '默认敌人始终位于流沙上' },
+  { bondId: 'sargonShip', tier: 'power', text: '默认敌人始终位于流沙上', bandId: '' },
+  { bondId: 'sargonShip', tier: 'power', text: '娜仁图亚策略替换流沙，攻击力直接按叠满计算', bandId: 'band_sargon' },
   { bondId: 'kjeragShip', tier: 'active', text: '默认敌人始终处于寒冷或冻结' },
   { bondId: 'kjeragShip', tier: 'power', text: '仅统计干员输出，未计入不眠雪山的独立伤害', bandId: 'band_kjerag2' },
   { bondId: 'siracusaShip', tier: 'power', text: '默认敌人始终处于 2 种以上异常状态', bandId: 'band_siracusa' },
@@ -34,7 +35,9 @@ export function assumedNotes(settings: BondSetting[], byId: Map<string, BondData
     const s = set.get(n.bondId), b = byId.get(n.bondId);
     if (!s || !b || !relevant(n.bondId)) continue;
     const need = n.tier === 'power' ? b.powerCount ?? Infinity : b.activeCount;
-    if (s.activeChars < need || (n.bandId && s.bandId !== n.bandId)) continue;
+    // 空字符串专指默认强化档，未指定 bandId 的说明适用于所有版本。
+    const band = b.variants?.find(v => v.bandId === s.bandId)?.bandId ?? '';
+    if (s.activeChars < need || (n.bandId !== undefined && band !== n.bandId)) continue;
     out.push(`【${b.name}】${n.text}`);
   }
   return out;

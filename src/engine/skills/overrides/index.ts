@@ -40,6 +40,7 @@ import { bdhkgtOverride } from './char_4078_bdhkgt.ts';
 import { caledoOverride } from './char_4169_caledo.ts';
 import { morphsOverride } from './char_4152_morphs.ts';
 import { angel2Override } from './char_1041_angel2.ts';
+import { narantOverride } from './char_4138_narant.ts';
 import { batch as b01 } from './batches/b01.ts';
 import { batch as b02 } from './batches/b02.ts';
 import { batch as b03 } from './batches/b03.ts';
@@ -55,6 +56,7 @@ export const overrides: Readonly<Record<string, SkillOverride | undefined>> = {
   char_308_swire: swireOverride, char_4078_bdhkgt: bdhkgtOverride, char_4169_caledo: caledoOverride,
   ...b01, ...b02, ...b03, ...b04, ...b05, ...b06, ...b07, ...b08, ...b09, ...b10,
   char_1050_chen3: chen3Override, char_1035_wisdel: wisdelOverride,
+  char_4138_narant: narantOverride,
   char_2027_wang: wangOverride, char_4182_oblvns: oblvnsOverride, char_4152_morphs: morphsOverride, char_1041_angel2: angel2Override,
   char_1037_amiya3: amiya3Override,
   char_4179_monstr: monstrOverride,

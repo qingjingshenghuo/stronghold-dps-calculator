@@ -6,6 +6,14 @@ import { assumedNotes } from './assumed';
 const byId = new Map((bonds as BondData[]).map((b) => [b.bondId, b]));
 const s = (bondId: string, activeChars: number, bandId?: string) => ({ bondId, stacks: 0, activeChars, ...(bandId ? { bandId } : {}) });
 
+it('萨尔贡六人档只显示所选的强化效果', () => {
+  const notes = (n: number, band?: string) => assumedNotes([s('sargonShip', n, band)], byId).join(' ');
+  expect(notes(6)).toContain('位于流沙');
+  expect(notes(6, 'band_sargon')).not.toContain('位于流沙');
+  expect(notes(6, 'band_sargon')).toContain('攻击力');
+  expect(notes(3, 'band_sargon')).toBe(notes(3));
+});
+
 it('按档位列出生效的假设', () => {
   expect(assumedNotes([s('kjeragShip', 3), s('arcaneShip', 2), s('raidShip', 0), s('yanShip', 3)], byId)).toEqual(['【谢拉格】默认敌人始终处于寒冷或冻结']);
   expect(assumedNotes([s('arcaneShip', 3)], byId)).toEqual(['【奥术】默认敌人已叠满法术抗性降低']);

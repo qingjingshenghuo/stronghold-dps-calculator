@@ -247,6 +247,12 @@ export function phaseSegment(model: GenericModel, active: boolean, duration: num
 }
 
 function spGained(model: GenericModel, start: number, seconds: number, rate: number) {
+  const bonus = model.attackSpBonus;
+  if (bonus) {
+    const attacks = seconds / model.normal.stats.attackInterval;
+    const triggers = (n: number) => Math.floor(n / bonus.every + 1e-9);
+    return seconds * rate + (triggers(bonus.progress + attacks) - triggers(bonus.progress)) * bonus.gain;
+  }
   const clock = model.defendSp;
   if (!clock) return seconds * rate;
   const hits = Math.floor((start + seconds) / clock.interval + 1e-9) - Math.floor(start / clock.interval + 1e-9);
@@ -255,6 +261,18 @@ function spGained(model: GenericModel, start: number, seconds: number, rate: num
 function waitForSp(model: GenericModel, start: number, need: number, rate: number) {
   if (need <= 0) return 0;
   if (!(rate > 0)) return Infinity;
+  if (model.attackSpBonus) {
+    // 先算下一次回收奖励，再跳过完整的回收周期。直接解出等待时间，避免在跳点附近迭代误差。
+    const { every, gain, progress } = model.attackSpBonus;
+    const interval = model.normal.stats.attackInterval;
+    const next = ((Math.floor(progress / every + 1e-9) + 1) * every - progress) * interval;
+    const left = need - next * rate;
+    if (left <= 0) return need / rate;
+    const period = every * interval;
+    const perPeriod = gain + period * rate;
+    const cycles = Math.floor(left / perPeriod);
+    return next + cycles * period + Math.max(0, left - cycles * perPeriod - gain) / rate;
+  }
   const clock = model.defendSp;
   if (!clock || !clock.gain) return need / rate;
   const next = (Math.floor(start / clock.interval + 1e-9) + Math.ceil(need / clock.gain - 1e-9)) * clock.interval - start;
@@ -292,7 +310,7 @@ function stationary(model: GenericModel, level: SkillLevelData, deployed = false
     const capacity = cost * Math.max(1, level.maxChargeTime);
     let sp = Math.min(capacity, Math.max(0, level.initSp));
     const endSp = skillEndSp(model);
-    const wait = (need: number, from = origin) => waitForSp(model,from,need,rate);
+    const wait = (need: number) => waitForSp(model, origin, need, rate);
     firstCast = wait(cost - sp);
     // 初始库存可有多份充能，每次施放只消耗一份。
     while (cost > endSp && sp >= cost) {
@@ -305,7 +323,7 @@ function stationary(model: GenericModel, level: SkillLevelData, deployed = false
       const opening = wait(cost - sp);
       prefix.push(idle(opening));
       if (Number.isFinite(opening)) prefix.push(cast());
-      const recovery = wait(cost - endSp, origin + opening + model.duration);
+      const recovery = waitForSp(resetAttackBonus(model), origin + opening + model.duration, cost - endSp, rate);
       if (model.duration !== Infinity && recovery + repeatDuration > 0) {
         if (Number.isFinite(recovery)) {
           repeat = [idle(recovery), phaseSegment(model, true, repeatDuration)];
@@ -323,16 +341,23 @@ function stationary(model: GenericModel, level: SkillLevelData, deployed = false
   return { prefix, repeat, cycle, notes, caveats, firstCast };
 }
 
+function resetAttackBonus(model: GenericModel) {
+  return model.attackSpBonus ? { ...model, attackSpBonus: { ...model.attackSpBonus, progress: 0 } } : model;
+}
+
 function swiftPlan(model: GenericModel, level: SkillLevelData, atEnd = false, attackProgress = 0, deployed = false, drawOffset = 0) {
   const reward = skillEndSp(model);
   const e = model.battle;
   if (!e?.skillEndProbability || !reward) return;
   const rate = level.spType === 'INCREASE_WITH_TIME' ? Math.max(0,level.increment) : 0;
   const attack = level.spType==='ON_ATTACK' && model.normal.components.some(c=>c.hitsPerSec>0 && c.damageType!=='none');
-  const wait = (need: number) => need<=0 ? 0 : attack ? Math.ceil(need-1e-10)*model.normal.stats.attackInterval : waitForSp(model, model.duration, need, rate);
+  const recovery = resetAttackBonus(model);
+  const wait = (need: number) => need<=0 ? 0 : attack && !model.attackSpBonus ? Math.ceil(need-1e-10)*model.normal.stats.attackInterval
+    : waitForSp(recovery, model.duration, need, attack ? 1 / model.normal.stats.attackInterval : rate);
   const cost = level.spCost;
   const initial = Math.min(cost*Math.max(1,level.maxChargeTime),Math.max(0,level.initSp));
-  const firstCast = Math.max(0, (model.defendSp ? waitForSp(model,0,cost-initial,rate) : wait(cost - initial)) - (attack ? attackProgress * model.normal.stats.attackInterval : 0));
+  const firstCast = model.attackSpBonus ? waitForSp(model, 0, cost - initial, attack ? 1 / model.normal.stats.attackInterval : rate)
+    : Math.max(0, (model.defendSp ? waitForSp(model,0,cost-initial,rate) : wait(cost - initial)) - (attack ? attackProgress * model.normal.stats.attackInterval : 0));
   const steady = model.repeatDuration ?? model.duration;
   const openingDuration = deployed ? steady : model.duration;
   const plan: RenewalPlan = {
@@ -442,6 +467,7 @@ function dynamicTimeline(model: GenericModel, rawLevel: SkillLevelData, level: S
     let nextGround: Segment['ticks'];
     let nextSecond = Math.floor(time+1e-9)+1;
     let attackSpProgress = 0;
+    let chargingAttacks = 0;
     let active = false;
     let remainingSkill = 0;
     let current = model;
@@ -460,13 +486,17 @@ function dynamicTimeline(model: GenericModel, rawLevel: SkillLevelData, level: S
     const rebuild = () => {
       const oldInterval = current.skill?.stats.attackInterval;
       current = model.rebuild!(e.stacks.map((s, i) => ({ ...s.modifier, value: s.modifier.value * counts[i] })), time, damageEvents);
+      if (current.attackSpBonus) current = { ...current, attackSpBonus: { ...current.attackSpBonus, progress: chargingAttacks } };
       // 弹药/下次攻击按剩余攻击进度计时；攻速中途变化不能沿用开启瞬间的秒数。
       if (active && oldInterval && current.skill && (model.lifecycle === 'ammo' || (model.lifecycle === 'instant' || model.lifecycle === 'charge') && !model.burst && level.duration <= 0)) {
         remainingSkill *= current.skill.stats.attackInterval / oldInterval;
       }
     };
     const trigger = (kind: 'skill' | 'attack' | 'second') => {
-      e.stacks.forEach((s, i) => { if (s.trigger === kind) counts[i] = Math.min(s.max, counts[i] + 1); });
+      e.stacks.forEach((s, i) => {
+        const gain = active && kind === 'attack' ? s.perSkillAttack ?? 1 : 1;
+        if (s.trigger === kind) counts[i] = Math.min(s.max, counts[i] + gain);
+      });
       rebuild();
     };
     const canActivate = () => current.skill !== null && (model.lifecycle !== 'on_deploy' || !deployed) && time >= lockedUntil - 1e-9;
@@ -479,6 +509,7 @@ function dynamicTimeline(model: GenericModel, rawLevel: SkillLevelData, level: S
       castAt = Math.min(castAt, time);
       lastCast = time;
       attackSpProgress = 0;
+      chargingAttacks = 0;
       trigger('skill');
       if (!Number.isFinite(snap.firstCast) && firstCast === time && !phases.skill) phases.skill = current.skill ?? undefined;
       active = true;
@@ -533,7 +564,7 @@ function dynamicTimeline(model: GenericModel, rawLevel: SkillLevelData, level: S
       // 以后还有技能才可能出现攻击/开启叠层；不可到达的事件不无限等待。
       const rate = level.spType === 'INCREASE_WITH_TIME' ? Math.max(0,rawLevel.increment + (dynamic.spRecovery ?? 0))
         : level.spType === 'ON_ATTACK' && attacks ? 1/current.normal.stats.attackInterval : 0;
-      const discrete = dynamic.skillEndProbability>0 && dynamic.skillEndSp>0 && level.spType==='ON_ATTACK';
+      const discrete = !current.attackSpBonus && dynamic.skillEndProbability>0 && dynamic.skillEndSp>0 && level.spType==='ON_ATTACK';
       const skillReachable = !active && canActivate() && (rate>0 || sp>=level.spCost);
       // 回技足以立刻续开时，技能间没有普攻时间，不能等待普攻叠层。
       const normalReachable = active && Number.isFinite(remainingSkill) && (!canActivate() || (current.battle?.skillEndProbability ?? 0) > 0 && current.battle!.skillEndProbability < 1 || skillEndSp(current) < level.spCost - 1e-9);
@@ -579,7 +610,8 @@ function dynamicTimeline(model: GenericModel, rawLevel: SkillLevelData, level: S
       }
       const toAttack = attackCanChange ? (1-attackProgress)*phase.stats.attackInterval : Infinity;
       const unlock = !active && time < lockedUntil - 1e-9 && current.skill !== null ? lockedUntil - time : Infinity;
-      const toSkill = active ? remainingSkill : canActivate() && rate>0 ? waitForSp(model,time,discrete ? Math.ceil(level.spCost-sp-1e-10)-attackSpProgress : level.spCost-sp,rate) : unlock;
+      const clock = current.attackSpBonus ? current : model;
+      const toSkill = active ? remainingSkill : canActivate() && rate>0 ? waitForSp(clock,time,discrete ? Math.ceil(level.spCost-sp-1e-10)-attackSpProgress : level.spCost-sp,rate) : unlock;
       const toSecond = pendingSecond ? nextSecond-time : Infinity;
       const toGround = nextGround ? nextGround.first - time : Infinity;
       const toSkillTick = pendingDamage && active && phase.components.some(c => c.source === sandSkillSource)
@@ -596,7 +628,10 @@ function dynamicTimeline(model: GenericModel, rawLevel: SkillLevelData, level: S
         const gained = Math.floor(attackSpProgress+1e-9);
         sp = Math.min(capacity,sp+gained);
         attackSpProgress = Math.max(0,attackSpProgress-gained);
-      } else sp = Math.min(capacity, sp+spGained(model,time,delta,rate));
+      } else {
+        sp = Math.min(capacity, sp+spGained(clock,time,delta,rate));
+        if (current.attackSpBonus) chargingAttacks += delta / phase.stats.attackInterval;
+      }
       time = Math.abs(time + delta - expiry) < 1e-9 ? expiry : time + delta;
       if (toGround <= delta + 1e-9) {
         prefix.push({ duration: 0, dps: 0, burst: nextGround!.damage });
